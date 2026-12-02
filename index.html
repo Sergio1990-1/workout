@@ -1217,6 +1217,7 @@ function libFor(name){for(var i=0;i<LIB.length;i++)if(LIB[i].re.test(name))retur
    («Жим ногами (тип тренажёра не уточнён)» against the seated leg press) falls back to the exact name */
 function histRe(name){var lib=libFor(name),re=lib.hist||lib.re;return re&&re.test(name)?re:exactRe(name)}
 function exactRe(name){return new RegExp('^'+String(name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')}
+function catExact(name){var c=(S.boot.catalog||[]);for(var i=0;i<c.length;i++){if(c[i].name===name)return c[i]}return null}
 function catFor(name){var c=(S.boot.catalog||[]);for(var i=0;i<c.length;i++){if(c[i].name===name)return c[i]}var lib=libFor(name);for(var j=0;j<c.length;j++){if(lib.re&&lib.re.test(c[j].name))return c[j]}return null}
 
 var dayCache={};
@@ -1225,13 +1226,14 @@ function buildDay(day,items,key){
   if(dayCache[key])return dayCache[key];
   items=items||(S.boot.program.days[day]||[]);
   var exs=items.map(function(it){
-    var lib=libFor(it.name),cat=catFor(it.name),rr=parseRange(it.reps);
-    var wm=(cat&&cat.weightMeaning)||'';
+    // a swapped-in exercise is judged by its own name only: the plan note and a look-alike catalog row belong to the planned one
+    var sw=!!it.was,lib=libFor(it.name),cat=sw?catExact(it.name):catFor(it.name),rr=parseRange(it.reps);
+    var wm=(cat&&cat.weightMeaning)||'',pn=sw?'':(it.note||''),eq=sw&&!wm?String(swapEquip(it.name)||''):'';
     return {id:day+it.order,day:day,name:it.name,sets:it.sets,reps:it.reps,repLo:rr[0],repHi:rr[1],rest:String(it.rest||''),restSec:parseRest(it.rest),
-      group:it.group,superset:it.superset||'',note:it.note,img:lib.img,cues:lib.cues||[],tech:lib.img?TECH[lib.img]:null,hist:histRe(it.name),was:it.was||'',
+      group:it.group,superset:it.superset||'',note:pn,img:lib.img,cues:lib.cues||[],tech:lib.img?TECH[lib.img]:null,hist:histRe(it.name),was:it.was||'',
       unilateral:/одной рукой/i.test(it.name),cat:cat,
-      dumbbell:/ОДНОЙ гантели/i.test(wm)||/вес одной гантели/i.test(it.note||''),
-      addedWeight:/ДОПОЛНИТЕЛЬНОГО/i.test(wm)||/добавочн/i.test(it.note||''),
+      dumbbell:/ОДНОЙ гантели/i.test(wm)||/вес одной гантели/i.test(pn)||(sw&&!wm&&/гантел/i.test(eq||it.name)),
+      addedWeight:/ДОПОЛНИТЕЛЬНОГО/i.test(wm)||/добавочн/i.test(pn),
       counter:/ПРОТИВОВЕС/i.test(wm)};
   });
   // superset mates next to each other, in program order
@@ -2263,8 +2265,10 @@ function rawGroup(name){
   var g='',days=(S.boot.program&&S.boot.program.days)||{};
   Object.keys(days).forEach(function(d){(days[d]||[]).forEach(function(it){if(it.name===name&&it.group)g=it.group})});
   if(!g){var c=catFor(name);g=c&&c.group||''}
+  if(!g){var w=swapRow(name);g=w&&(w.muscles||w.move)||''} // a swap that is in neither the program nor the catalog: «Замены» knows its muscles
   return String(g);
 }
+function swapRow(name){var k=swapKey(name);return (S.boot.swaps||[]).filter(function(x){return swapKey(x.name)===k})[0]||null}
 function muscleWeek(){
   var t=todayISO(),from=isoAdd(t,-6),v=MM.map(function(){return 0}),n=0;
   workoutsList().forEach(function(w){if(w.date<from||w.date>t)return;
@@ -2272,7 +2276,8 @@ function muscleWeek(){
     Object.keys(by).forEach(function(ex){
       var p=mmIdx(rawGroup(ex).split(',')[0]);if(p<0)return;
       v[p]+=by[ex];n+=by[ex];
-      var c=catFor(ex);String(c&&c.secondary||'').split(/[,;]/).forEach(function(s){var i=mmIdx(s);if(i>=0&&i!==p)v[i]+=by[ex]/2});
+      var c=catFor(ex),w=c?null:swapRow(ex),sec=c?c.secondary:(w?String(w.muscles||'').split(',').slice(1).join(','):'');
+      String(sec||'').split(/[,;]/).forEach(function(s){var i=mmIdx(s);if(i>=0&&i!==p)v[i]+=by[ex]/2});
     });
   });
   return {v:v,n:n};
