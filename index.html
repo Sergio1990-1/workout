@@ -3181,6 +3181,18 @@ function sleepSync(){
     S.boot.sleep=Object.keys(by).sort().map(function(d){return by[d]}).slice(-90);lsSet(LS.boot,S.boot);
   }).withFailureHandler(function(){snSent=''}).saveSleep(todo);
 }
+/* Health's workouts of the last two days from the app: new ones, or ones whose pulse or calories came later, go to
+   «Apple Watch» now instead of with the nightly shortcut; «Сессии» picks up minutes, calories and pulse from there. */
+var wkSent='';
+function watchSync(){
+  var e=S.wk;if(!e||!S.boot||!Array.isArray(e.workouts))return;
+  var have={};(S.boot.watch||[]).concat(S.boot.cardio||[]).forEach(function(x){have[String(x.uuid).toUpperCase()]=x});
+  var todo=e.workouts.filter(function(w){if(!w||typeof w.id!=='string')return false;var h=have[w.id.toUpperCase()];
+    return !h||(h.hr==null&&w.avg_heart_rate_bpm!=null)||(h.kcal==null&&w.active_energy_kcal!=null)});
+  var sig=todo.map(function(w){return w.id+':'+w.avg_heart_rate_bpm+':'+w.active_energy_kcal}).join(',');if(!todo.length||sig===wkSent)return;wkSent=sig;
+  google.script.run.withSuccessHandler(function(r){if(r&&r.written)load()}).withFailureHandler(function(){wkSent=''})
+    .saveWatchWorkouts(JSON.stringify({schema_version:1,workouts:todo}));
+}
 function homeCta(){
   if(!S.session&&restDay())return '<div class="rest-cap">Сегодня отдых · следующая — Full Body '+esc(nextDay())+', '+whenText(nextTrainDate(todayISO()))+'</div><button class="cta ghost" data-act="start">Всё равно начать Full Body '+S.day+'</button>';
   if(!S.session){var pv=modePreview();if(pv)return '<div class="rest-cap">'+pv+'</div><button class="cta" data-act="start">Начать Full Body '+S.day+'</button>'}
@@ -3885,7 +3897,7 @@ function load(done){
     S.boot=b;dayCache={};S._wl=null;S.queue.forEach(function(it){if(it.op==='saveSet')mergeLog(it.p);else if(it.op==='deleteSet')unmergeLog(it.p)});lsSet(LS.boot,b);
     if(done)done(true);
     if(wbToday())nbPost({type:'wellbeing',date:todayISO()}); // marked earlier or elsewhere: no reminder today
-    setTimeout(function(){aiEnsure();aiReviewMaybe();weightsSync();stepsSync();sleepSync()},0);
+    setTimeout(function(){aiEnsure();aiReviewMaybe();weightsSync();stepsSync();sleepSync();watchSync()},0);
     if(S.view==='workout'&&($('#pager')||$('#wu')))return; // never redraw under the fingers mid-workout
     if(S.view==='home'&&document.activeElement&&document.activeElement.tagName==='INPUT')return;
     render();
@@ -4087,6 +4099,8 @@ if(NB){
       S.hs=list.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.date<todayISO()&&typeof x.steps==='number'&&x.steps>=0&&x.steps<=150000}).slice(-400);
       stepsSync();
     },
+    // the app's export of Health's workouts of the last two days (as the nightly shortcut sends them)
+    workouts:function(env){if(!env||!Array.isArray(env.workouts))return;S.wk=env;watchSync()},
     // the last nights from Health with stages; the newest may carry its stage timeline (segs)
     sleep:function(list){
       if(!Array.isArray(list))return;
