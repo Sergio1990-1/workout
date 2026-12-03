@@ -1552,6 +1552,15 @@ function aiReviewMaybe(){
   var have=aiGet('review',d.date,d.workout);if(have){d.review=have;lsSet(LS.last,d);aiRefresh();return}
   aiRequest('review','reviewSession',{date:d.date,workout:d.workout},function(r){if(r&&r.type==='review'&&S.lastDone&&S.lastDone.date===r.date){S.lastDone.review=r;lsSet(LS.last,S.lastDone)}aiRefresh()});
 }
+/* The latest strength session of the last 2 days (as long as «Тренер» shows a review) without a review: asked for
+   on every load, so a review the done screen could not get (no network, app closed, «На главную») is not lost. */
+function aiReviewCatchUp(){
+  if(!S.boot||!aiOn()||S.lastDone||S.session||S.queue.length||S.inflight||S.aiBusy.review||S.aiErr.review)return;
+  var from=isoAdd(todayISO(),-2),last=null;
+  (S.boot.sessions||[]).forEach(function(x){if(x&&x.date>=from&&x.workout&&x.kind==='Силовая'&&(x.sets||0)>0&&(!last||x.date>=last.date))last=x});
+  if(!last||aiGet('review',last.date,last.workout))return;
+  aiRequest('review','reviewSession',{date:last.date,workout:last.workout});
+}
 /* The coach writes recovery, food and today's focus as a few sentences; show each as its own row. */
 var PL_IC={
   rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>',
@@ -3897,7 +3906,7 @@ function load(done){
     S.boot=b;dayCache={};S._wl=null;S.queue.forEach(function(it){if(it.op==='saveSet')mergeLog(it.p);else if(it.op==='deleteSet')unmergeLog(it.p)});lsSet(LS.boot,b);
     if(done)done(true);
     if(wbToday())nbPost({type:'wellbeing',date:todayISO()}); // marked earlier or elsewhere: no reminder today
-    setTimeout(function(){aiEnsure();aiReviewMaybe();weightsSync();stepsSync();sleepSync();watchSync()},0);
+    setTimeout(function(){aiEnsure();aiReviewMaybe();aiReviewCatchUp();weightsSync();stepsSync();sleepSync();watchSync()},0);
     if(S.view==='workout'&&($('#pager')||$('#wu')))return; // never redraw under the fingers mid-workout
     if(S.view==='home'&&document.activeElement&&document.activeElement.tagName==='INPUT')return;
     render();
