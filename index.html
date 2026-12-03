@@ -784,6 +784,19 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .alc-cmp .h{font-size:11px;color:var(--mu2);text-align:right}
 .alc-cmp .k{color:var(--tx2)}.alc-cmp .a{color:var(--mu);text-align:right}.alc-cmp .ar{font-size:12px;color:var(--mu2)}.alc-cmp .b{font-weight:700;text-align:right;color:var(--tx2)}
 .alc-cmp .w{color:#FF7A33}
+.hab-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hab-chip{font:inherit;font-size:13px;font-weight:600;padding:7px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.06);color:var(--tx2)}
+.hab-chip small{color:var(--mu2);font-weight:500;margin-left:4px}
+.hab-chip.on{background:var(--acc,#D4FF3A);color:#111}.hab-chip.on small{color:#3a4a00}
+.hab-chip:disabled{opacity:.45}
+.hab-why{font-size:13px;color:var(--mu);margin-top:10px;line-height:1.4}
+.hab-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.hab-row:first-child{border-top:0}
+.hab-row .ic{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:16px}
+.hab-row .nm{font-size:15px;font-weight:600;color:var(--tx2);line-height:1.2}.hab-row .nm small{display:block;font-size:12px;font-weight:500;color:var(--mu2);margin-top:2px}
+.hab-row .v{font-size:14px;font-weight:700;text-align:right;color:var(--tx2)}.hab-row .v.w{color:#FF7A33}.hab-row .v.few{color:var(--mu2);font-weight:600;font-size:12px}
+.hab-dots{display:flex;gap:4px;margin-top:6px}.hab-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.12)}.hab-dots i.f{background:var(--acc,#D4FF3A)}
+.hab-foot{font-size:12px;color:var(--mu2);margin-top:14px;line-height:1.45}
 .alc-tl{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
 .alc-ev{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 4px;border-radius:10px}
 .alc-ev.sel{background:rgba(255,255,255,.07)}
@@ -2432,7 +2445,7 @@ function homeFood(){
 }
 function homeSleep(){
   var rec=recovery(),h=tabTitle('Сон и восстановление');
-  var alc='<div id="alc-card">'+alcCardHtml()+'</div>';
+  var alc='<div id="alc-card">'+alcCardHtml()+'</div><div id="hab-card">'+habCardHtml()+'</div>';
   if(!rec)return h+emptyNote('Сон, HRV и пульс покоя появятся после первой ночной выгрузки из Здоровья.')+alc;
   return h+recoveryCardHtml(rec,true)+sleepLastHtml(rec)+sleepRhythmHtml(rec)+sleepDebtHtml(rec)+sleepNightsHtml(rec)+alc;
 }
@@ -3151,6 +3164,77 @@ function alcFix(k){
     .saveHabits({date:d,tags:h.tags,alc:k,drinks:h.drinks||[]});
 }
 function alcRefresh(){var c=$('#alc-card');if(c)c.innerHTML=alcCardHtml()}
+
+/* ---- the other evening habits and the morning after: each habit's evenings against calm evenings (nothing marked).
+   Evening D is compared with the night into D+1 and the morning of D+1, like alcohol. A habit needs 3 evenings with
+   data before it gets a verdict; differences under the thresholds below are noise. ---- */
+// key, label, icon, «после …»
+var HAB_FX=[['late','Поздний ужин','🍽','позднего ужина'],['coffee','Кофе после 16:00','☕','кофе после 16:00'],['stress','Стресс','⚡','стрессового вечера'],['sauna','Баня','🔥','бани']];
+// key, label, digits (1 = one decimal), better direction (+1 higher, −1 lower), noise threshold, unit
+var HAB_M=[['sleep','Сон',1,1,1/3,' ч'],['deep','Глубокий сон',0,1,10,' мин'],['bed','Отбой',0,-1,20,''],['hrv','Вариабельность',0,1,3,' мс'],['rhr','Пульс покоя',0,-1,2,''],['score','Оценка утра',1,1,.5,'']];
+function habData(){
+  var B=S.boot||{},wb={},hr={},sn={};(B.wellbeing||[]).forEach(function(x){wb[x.date]=x});healthRows().forEach(function(x){hr[x.date]=x});sleepNightsAll().forEach(function(x){sn[x.date]=x});
+  return (B.habits||[]).map(function(h){var m=isoAdd(h.date,1),w=wb[m],r=hr[m]||{},n=sn[m]||{};
+    return {ev:h.date,tags:h.tags||[],score:w?w.energy+w.mood:null,sleep:r.sleep!=null?r.sleep:null,hrv:r.hrv!=null?r.hrv:null,rhr:r.rhr!=null?r.rhr:null,
+      deep:n.deep!=null?n.deep:null,bed:clockMin(n.bed)}});
+}
+function habMean(l,k){var v=l.map(function(x){return x[k]}).filter(function(x){return x!=null});return v.length>=3?v.reduce(function(a,b){return a+b},0)/v.length:null}
+/* evenings with the habit that have a morning, the calm ones, and per metric [calm, habit, bad?, meaningful?] */
+function habCmp(D,k){
+  var on=D.filter(function(x){return x.tags.indexOf(k)>=0}),calm=D.filter(function(x){return !x.tags.length}),out={on:on,n:on.filter(function(x){return x.sleep!=null||x.score!=null}).length,m:{}};
+  HAB_M.forEach(function(m){var a=habMean(calm,m[0]),b=habMean(on,m[0]);if(a==null||b==null)return;var big=Math.abs(b-a)>=m[4];out.m[m[0]]=[a,b,big&&(b-a)*m[3]<0,big]});
+  return out;
+}
+function habFmt(k,v){if(k==='bed')return minClock(v);var m=HAB_M.filter(function(x){return x[0]===k})[0];return (m[2]?fmtN(Math.round(v*10)/10):Math.round(v))+m[5]}
+/* the short verdict of one habit: sleep first, then HRV, then the morning score */
+function habShort(c){
+  var s=c.m.sleep,h=c.m.hrv,q=c.m.score;
+  if(s&&s[3]){var d=Math.round((s[1]-s[0])*60);return [(d>0?'+':'−')+Math.abs(d)+' мин сна',s[2]]}
+  if(h&&h[3]){var e=Math.round(h[1]-h[0]);return [(e>0?'+':'−')+Math.abs(e)+' мс HRV',h[2]]}
+  if(q&&q[3])return [(q[1]>q[0]?'+':'−')+fmtN(Math.round(Math.abs(q[1]-q[0])*10)/10)+' к утру',q[2]];
+  return ['без разницы',false];
+}
+function habLead(C){
+  var best=null;HAB_FX.forEach(function(f){var c=C[f[0]],s=c.m.sleep;if(c.n>=3&&s&&s[3]&&(!best||Math.abs(s[1]-s[0])>Math.abs(best.s[1]-best.s[0])))best={f:f,c:c,s:s}});
+  if(best){var d=Math.round((best.s[1]-best.s[0])*60),nm=best.f[1],af=best.f[3];
+    return '<div class="alc-big">'+(d<0?esc(nm)+' стоит тебе <em>−'+(-d)+' мин сна</em>':'После '+esc(af)+' спишь на '+d+' мин дольше')+'</div>'+
+      '<div class="alc-sub">После '+esc(af)+' спишь в среднем '+fmtHM(best.s[1])+', после спокойного вечера — '+fmtHM(best.s[0])+'. По '+plural(best.c.n,'вечеру','вечерам','вечерам')+'.</div>'}
+  var ready=HAB_FX.filter(function(f){return C[f[0]].n>=3});
+  if(ready.length)return '<div class="alc-big">Заметной разницы со спокойными вечерами пока нет</div><div class="alc-sub">Сон после '+ready.map(function(f){return f[3]}).join(', ')+' — в пределах 20 мин от обычного.</div>';
+  return '<div class="alc-big">Пока собираю вечера</div><div class="alc-sub">Вывод по привычке появится, когда наберётся хотя бы 3 вечера с ней и 3 спокойных вечера.</div>';
+}
+function habWhy(c){
+  var s=c.m.sleep,b=c.m.bed,q=c.m.score,t=[];
+  if(s&&s[2]&&b&&b[2])t.push('Сон короче в основном потому, что ложишься на '+Math.round(b[1]-b[0])+' мин позже.');
+  if(s&&s[2]&&q)t.push(q[2]?'И утро хуже: −'+fmtN(Math.round((q[0]-q[1])*10)/10)+' к оценке.':'Самочувствие утром при этом не хуже.');
+  return t.length?'<div class="hab-why">'+t.join(' ')+'</div>':'';
+}
+function habCardHtml(){
+  var D=habData();if(!D.length)return '';
+  var C={};HAB_FX.forEach(function(f){C[f[0]]=habCmp(D,f[0])});
+  var calmN=D.filter(function(x){return !x.tags.length}).length;
+  var sel=S.habSel&&C[S.habSel]&&C[S.habSel].on.length?S.habSel:null;
+  if(!sel){var top=HAB_FX.slice().sort(function(a,b){return C[b[0]].n-C[a[0]].n})[0];sel=C[top[0]].on.length?top[0]:null}
+  var h='<div class="glass alc-card"><div class="eyebrow">Привычки и следующее утро</div>'+habLead(C);
+  if(sel){
+    var c=C[sel],nm=HAB_FX.filter(function(f){return f[0]===sel})[0][1],rows='';
+    HAB_M.forEach(function(m){var v=c.m[m[0]];if(!v)return;
+      rows+='<span class="k">'+m[1]+'</span><span class="a">'+habFmt(m[0],v[0])+'</span><span class="ar'+(v[2]?' w':'')+'">→</span><span class="b'+(v[2]?' w':'')+'">'+habFmt(m[0],v[1])+'</span>'});
+    h+='<div class="alc-l2"><span>Что меняется наутро</span><span>нажми на привычку</span></div><div class="hab-chips">'+
+      HAB_FX.map(function(f){var n=C[f[0]].on.length;return '<button class="hab-chip'+(f[0]===sel?' on':'')+'" data-act="hab-sel" data-k="'+f[0]+'"'+(n?'':' disabled')+'>'+f[1].replace(':00','')+'<small>'+n+'</small></button>'}).join('')+'</div>'+
+      (rows?'<div class="alc-cmp"><span></span><span class="h">спокойно</span><span></span><span class="h">'+esc(nm.toLowerCase())+'</span>'+rows+'</div>'+habWhy(c)
+        :'<div class="hab-why">'+esc(nm)+': пока '+plural(c.on.length,'вечер','вечера','вечеров')+' — сравнение появится с 3 вечеров.</div>');
+  }
+  h+='<div class="alc-l2"><span>Все привычки</span><span>против спокойного вечера</span></div><div>'+HAB_FX.map(function(f){
+    var c=C[f[0]],n=c.on.length,sub,v;
+    if(!n){sub='ни разу не отмечали';v='<span class="v few">—</span>'}
+    else if(c.n<3){sub=plural(n,'вечер','вечера','вечеров')+(3-c.n>0?' · нужно ещё '+(3-c.n):'');v='<span class="v few">мало данных</span>'}
+    else{var s=habShort(c);sub=plural(n,'вечер','вечера','вечеров');v='<span class="v'+(s[1]?' w':'')+'">'+s[0]+'</span>'}
+    var dots=c.n<3?'<span class="hab-dots">'+[0,1,2].map(function(i){return '<i'+(i<c.n?' class="f"':'')+'></i>'}).join('')+'</span>':'';
+    return '<div class="hab-row"><span class="ic">'+f[2]+'</span><span class="nm">'+f[1]+'<small>'+sub+'</small>'+dots+'</span>'+v+'</div>'}).join('')+'</div>';
+  return h+'<div class="hab-foot">Сравниваю со спокойными вечерами — без единой отметки (их '+calmN+'). Вывод показываю с 3 вечеров; разницу меньше 20 мин сна или 3 мс HRV считаю шумом.</div></div>';
+}
+function habRefresh(){var c=$('#hab-card');if(c)c.innerHTML=habCardHtml()}
 /* New or changed Health weighings go to «Тело» once per page; weights typed into the sheet are never replaced. */
 var hwSent='';
 function weightsSync(){
@@ -3409,6 +3493,7 @@ document.addEventListener('click',function(e){
     case 'alc-dr':alcPickDr(a.dataset.k);break;
     case 'alc-ev':S.alcEv=S.alcEv===a.dataset.d?null:a.dataset.d;alcRefresh();break;
     case 'alc-fix':alcFix(a.dataset.k);break;
+    case 'hab-sel':S.habSel=a.dataset.k;habRefresh();break;
   }
 });
 function pickOn(btn,off){$$('.choice',btn.parentNode).forEach(function(x){x.classList.toggle('on',!off&&x===btn)})}
