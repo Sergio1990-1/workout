@@ -2677,6 +2677,26 @@ function friShort(){
   var m=function(a){return a.reduce(function(p,c){return p+c},0)/a.length};
   return {fri:m(F),wk:m(K),n:F.length};
 }
+/* Evening reminder about sleep debt (in the app only): when the last 7 nights are 1 h or more short of the sleep
+   need, the app shows a notification 30 minutes before tonight's bedtime goal. Sent again on every load and when
+   fresh sleep arrives, so a repaid debt cancels it. */
+var BED_DEBT_MIN=1,BED_LEAD_MIN=30;
+function bedtimePlan(now){
+  var rec=recovery(),x=rec&&sleepDebt(rec),wt=x&&wakeTarget(rec);
+  if(!x||!wt||x.debt<BED_DEBT_MIN)return null;
+  // the bedtime goal is minutes from an evening's midnight (0:55 → 1495): tonight's is the next one ahead within 20 h
+  var d0=dObj(todayISO()).getTime(),m=wt.bed-BED_LEAD_MIN,at=null;
+  [d0-864e5,d0].forEach(function(b){var t=b+m*6e4;if(at==null&&t>now+6e4&&t-now<20*36e5)at=t});
+  if(at==null)return null;
+  var train=TRAIN_DAYS.indexOf(new Date(at+12*36e5).getDay())>=0;
+  return {at:at,title:'Недосып за неделю — '+fmtHM(x.debt),
+    body:'Ляг до '+minClock(wt.bed)+', чтобы встать в '+minClock(wt.wake)+' и поспать '+fmtHM(x.need)+'.'+(train?' Завтра силовая — Full Body '+nextDay()+'.':'')};
+}
+function bedtimeSync(){
+  if(!NB||!S.boot)return;
+  var p=bedtimePlan(Date.now());
+  nbPost(p?{type:'bedtime',at:p.at,title:p.title,body:p.body}:{type:'bedtime',off:true});
+}
 /* Friday from 17:00 on «Сегодня»: the bedtime that keeps Saturday's wake-up on the goal. */
 function fridayBedHtml(rec){
   var d=new Date();if(d.getDay()!==5||d.getHours()<17)return '';
@@ -3991,7 +4011,7 @@ function load(done){
     S.boot=b;dayCache={};S._wl=null;S.queue.forEach(function(it){if(it.op==='saveSet')mergeLog(it.p);else if(it.op==='deleteSet')unmergeLog(it.p)});lsSet(LS.boot,b);
     if(done)done(true);
     if(wbToday())nbPost({type:'wellbeing',date:todayISO()}); // marked earlier or elsewhere: no reminder today
-    setTimeout(function(){aiEnsure();aiReviewMaybe();aiReviewCatchUp();weightsSync();stepsSync();sleepSync();watchSync()},0);
+    setTimeout(function(){aiEnsure();aiReviewMaybe();aiReviewCatchUp();weightsSync();stepsSync();sleepSync();watchSync();bedtimeSync()},0);
     if(S.view==='workout'&&($('#pager')||$('#wu')))return; // never redraw under the fingers mid-workout
     if(S.view==='home'&&document.activeElement&&document.activeElement.tagName==='INPUT')return;
     render();
@@ -4179,6 +4199,7 @@ if(NB){
       S.hn={date:x.date,sleep:num(x.sleep,0,16),hrv:num(x.hrv,1,300),rhr:num(x.rhr,25,150),steps:num(x.steps,0,150000),at:Date.now()};lsSet('wf1.hn',S.hn);
       if(S.view==='home')render();
       if(S.boot)setTimeout(aiEnsure,0); // fresh sleep may change the morning advice
+      bedtimeSync();
     },
     weights:function(list){
       if(!Array.isArray(list))return;
@@ -4200,7 +4221,7 @@ if(NB){
       if(!Array.isArray(list))return;
       S.sn=list.map(sleepClean).filter(Boolean).slice(-90);lsSet('wf1.sn',S.sn);
       if(S.view==='home'&&S.tab==='sleep')render();
-      sleepSync();
+      sleepSync();bedtimeSync();
     }
   };
   nbPost({type:'ready'});
