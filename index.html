@@ -648,7 +648,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .sl-bw{display:flex;gap:18px;text-align:right}
 .sl-bw div{font-size:11px;color:var(--mu2)}
 .sl-bw b{display:block;font-size:20px;font-weight:600;color:var(--tx);letter-spacing:-.01em;margin-bottom:2px;font-variant-numeric:tabular-nums}
-.sl-hy{display:block;width:100%;height:auto;margin-top:16px}
 .sl-bar{display:flex;gap:3px;height:14px;margin-top:16px}
 .sl-bar i{border-radius:4px}
 .sl-st{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mu2)}
@@ -657,7 +656,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .sl-st b{display:block;font-size:20px;font-weight:600;color:var(--tx);margin:3px 0 1px;letter-spacing:-.01em}
 .sl-st b small{font-size:12px;font-weight:500;color:var(--mu);margin:0 3px 0 2px}
 .sl-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.sl-ex span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mu)}
+.sl-ex span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mu);white-space:nowrap}
 .sl-ex b{color:var(--tx);font-weight:600}
 .sl-rt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;font-size:12px;color:var(--mu2)}
 .sl-rt span{display:block;color:var(--mu)}
@@ -2586,10 +2585,9 @@ function sleepLastHtml(rec){
   var h='<div class="glass sl"><div class="row-b"><span class="eyebrow">'+(x.date===t?'Последняя ночь':'Ночь на '+esc(fmtDay(x.date)))+'</span><span class="nb-cap">'+wd(isoAdd(x.date,-1))+' → '+wd(x.date)+'</span></div>';
   h+='<div class="wt-main"><div class="wt-v">'+unitsSmall(fmtHM(x.asleep))+'<small>сна</small></div>'+
     (x.bed&&x.wake?'<div class="sl-bw"><div><b>'+x.bed+'</b>отбой</div><div><b>'+x.wake+'</b>подъём</div></div>':'')+'</div>';
-  var b=clockMin(x.bed),w=clockMin(x.wake);
-  if(x.segs&&x.segs.length&&b!=null)h+=hypnoHtml(x.segs,b);
-  else{var tot=['d','c','r','a'].reduce(function(a,k){return a+(x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0)},0);
-    if(tot>0)h+='<div class="sl-bar">'+['d','c','r','a'].map(function(k){var v=x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0;return v?'<i style="flex:'+v+';background:'+SLEEP_ST[k][1]+'"></i>':''}).join('')+'</div>'}
+  // one bar of the night's stages, each as wide as its minutes (the same whether the night came from the app or the sheet)
+  var tot=['d','c','r','a'].reduce(function(a,k){return a+(x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0)},0);
+  if(tot>0)h+='<div class="sl-bar">'+['d','c','r','a'].map(function(k){var v=x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0;return v?'<i style="flex:'+v+';background:'+SLEEP_ST[k][1]+'"></i>':''}).join('')+'</div>';
   var asleepMin=(x.deep||0)+(x.core||0)+(x.rem||0);
   var cell=function(k,f){var v=x[f];if(v==null)return '';var u=sleepAvg(P,f);
     var sub=k==='a'?(x.wakes!=null?plural(x.wakes,'пробуждение','пробуждения','пробуждений'):''):(asleepMin?Math.round(v/asleepMin*100)+'%':'');
@@ -2598,27 +2596,13 @@ function sleepLastHtml(rec){
   var cells=cell('d','deep')+cell('r','rem')+cell('c','core')+cell('a','awake');
   if(cells)h+='<div class="sl-st">'+cells+'</div>';
   var ex=[],tu=sleepAvg(P,'temp');
-  if(x.resp!=null)ex.push('Дыхание <b>'+fmtN(x.resp)+'</b> в мин');
+  // short enough for one line: breaths per minute, SpO2, wrist temperature against the norm (or as measured)
+  if(x.resp!=null)ex.push('Дыхание <b>'+fmtN(x.resp)+'</b>');
   if(x.spo2!=null)ex.push('SpO₂ <b>'+Math.round(x.spo2)+'%</b>');
-  if(x.temp!=null)ex.push(tu!=null?'Запястье <b>'+(x.temp-tu>=0.05?'+':x.temp-tu<=-0.05?'−':'±')+fmtN(Math.round(Math.abs(x.temp-tu)*10)/10)+'°</b> к норме':'Запястье <b>'+fmtN(Math.round(x.temp*10)/10)+'°</b>');
+  if(x.temp!=null)ex.push(tu!=null?'Запястье <b>'+(x.temp-tu>=0.05?'+':x.temp-tu<=-0.05?'−':'±')+fmtN(Math.round(Math.abs(x.temp-tu)*10)/10)+'°</b>':'Запястье <b>'+fmtN(Math.round(x.temp*10)/10)+'°</b>');
   if(x.dist!=null)ex.push('Нарушения дыхания <b>'+fmtN(x.dist)+'</b> в час');
   if(ex.length)h+='<div class="sl-ex">'+ex.map(function(e){return '<span>'+e+'</span>'}).join('')+'</div>';
   return h+'</div>';
-}
-/* Stage timeline: four lanes (awake on top, deep at the bottom), thin risers between stages, clock under it. */
-function hypnoHtml(segs,bed){
-  var W=300,LB=62,PW=W-LB,lane=16,gap=6,H0=4*lane+3*gap,H=H0+20,row={a:0,r:1,c:2,d:3},nm=['Бодрств.','REM','Базовый','Глубокий'],
-    end=segs[segs.length-1][1],k=PW/end,s='',prev=null;
-  for(var i=0;i<4;i++){var ly=i*(lane+gap);
-    s+='<text x="0" y="'+(ly+lane/2+3.5)+'" font-size="10" style="fill:var(--mu)">'+nm[i]+'</text><rect x="'+LB+'" y="'+ly+'" width="'+PW+'" height="'+lane+'" rx="5" fill="rgba(255,255,255,.035)"/>'}
-  segs.forEach(function(q){var x=LB+q[0]*k,wd=Math.min(W-x,Math.max(1.5,(q[1]-q[0])*k)),y=row[q[2]]*(lane+gap);
-    if(prev&&prev[2]!==q[2]){var y0=row[prev[2]]*(lane+gap)+lane/2,y1=y+lane/2;s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+y0+'" y2="'+y1+'" stroke="rgba(255,255,255,.22)" stroke-width="1"/>'}
-    s+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+wd.toFixed(1)+'" height="'+lane+'" rx="4" fill="'+SLEEP_ST[q[2]][1]+'"/>';prev=q});
-  // clock under the lanes: bedtime at the left edge, wake-up at the right, even hours between unless they would touch either end
-  var ty=H0+15,tx=function(x,t,a){return '<text x="'+x.toFixed(1)+'" y="'+ty+'" font-size="10" text-anchor="'+a+'" style="fill:var(--mu2)">'+t+'</text>'};
-  s+=tx(LB,minClock(bed),'start')+tx(W,minClock(bed+end),'end');
-  for(var m=Math.ceil(bed/120)*120;m<bed+end;m+=120){var px=LB+(m-bed)*k;if(px-LB<36||W-px<36)continue;s+=tx(px,minClock(m),'middle')}
-  return '<svg class="sl-hy" viewBox="0 0 '+W+' '+H+'" aria-label="Фазы сна за ночь">'+s+'</svg>';
 }
 /* «Режим · 14 ночей»: each night from bedtime to wake-up on a clock axis, with the average bedtime and wake-up
    and how much they swing (standard deviation). Nights that reached the sleep goal glow. */
