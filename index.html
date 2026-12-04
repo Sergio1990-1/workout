@@ -191,6 +191,7 @@ svg{display:block}
 .ci-plan.light b,.ci-plan.deload b{color:var(--warn)}
 .ai{margin-top:12px}
 .ai .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ai .co-err{margin-top:14px}.ai .co-err .tx{display:block}.ai .co-err .btn2{margin-top:12px}
 .ai .tag2{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--volt)}
 .ai .tx{font-size:15px;line-height:1.45;color:var(--tx2)}
 .ai ul{margin:8px 0 0;padding:0;list-style:none}
@@ -921,15 +922,29 @@ var BODY={"front": {"chest": ["M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     if (ctl) opts.signal = ctl.signal;
     // while the page is being hidden the write must still reach the server
     if (document.visibilityState === 'hidden' && opts.body.length < 60000) opts.keepalive = true;
+    // iOS cuts a request off when the app goes to the background; such a failure is not «no internet»
+    var hidden = document.visibilityState === 'hidden';
+    function onVis() { if (document.visibilityState === 'hidden') hidden = true; }
+    document.addEventListener('visibilitychange', onVis);
+    function err(msg, net) { var e = new Error(msg); if (net) e.net = 1; return e; }
     fetch(API, opts)
-      .then(function (r) { if (!r.ok) throw new Error('сервер ответил ' + r.status); return r.json(); })
-      .then(function (res) {
-        clearTimeout(timer);
-        if (res && res.ok) { ok && ok(res.result); return; }
-        var msg = res && res.error === 'unauthorized' ? 'ключ доступа не подошёл' : (res && res.error) || 'ошибка сервера';
-        fail && fail(new Error(msg));
+      .then(function (r) {
+        if (!r.ok) throw err('сервер ответил ' + r.status);
+        return r.text().then(function (t) { try { return JSON.parse(t); } catch (x) { throw err('сервер вернул страницу ошибки вместо ответа'); } });
       })
-      .catch(function (e) { clearTimeout(timer); fail && fail(new Error(e && e.name === 'AbortError' ? 'нет ответа от сервера' : 'нет связи')); });
+      .then(function (res) {
+        if (res && res.ok) return { ok: res.result };
+        return { fail: err(res && res.error === 'unauthorized' ? 'ключ доступа не подошёл' : (res && res.error) || 'ошибка сервера') };
+      }, function (e) {
+        if (e && e.message && !(e instanceof TypeError) && e.name !== 'AbortError') return { fail: e };
+        if (e && e.name === 'AbortError' && !hidden) return { fail: err('нет ответа от сервера', 1) };
+        return { fail: err(hidden ? 'запрос прервался, пока приложение было свёрнуто' : 'нет связи', 1) };
+      })
+      .then(function (out) {
+        clearTimeout(timer); document.removeEventListener('visibilitychange', onVis);
+        // handlers run outside the promise chain: an error inside them must not be reported as «no connection»
+        setTimeout(function () { if ('ok' in out) ok && ok(out.ok); else fail && fail(out.fail); }, 0);
+      });
   }
 
   function runner(ok, fail) {
@@ -1217,7 +1232,7 @@ function short(n){return String(n).replace(/\s*\(.*\)/,'')}
 function plural(n,a,b,c){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c))}
 
 /* ================= state ================= */
-var S={boot:lsGet(LS.boot,null),view:'home',day:null,session:lsGet(LS.session,null),queue:lsGet(LS.queue,[]),inflight:null,syncErr:null,retryT:null,lastDone:lsGet(LS.last,null),fin:lsGet(LS.fin,[]),aiBusy:{},aiErr:{},ciUpd:null,hw:lsGet('wf1.hw',null),hn:lsGet('wf1.hn',null),sn:lsGet('wf1.sn',null)};
+var S={boot:lsGet(LS.boot,null),view:'home',day:null,session:lsGet(LS.session,null),queue:lsGet(LS.queue,[]),inflight:null,syncErr:null,retryT:null,lastDone:lsGet(LS.last,null),fin:lsGet(LS.fin,[]),aiBusy:{},aiErr:{},aiNet:{},ciUpd:null,hw:lsGet('wf1.hw',null),hn:lsGet('wf1.hn',null),sn:lsGet('wf1.sn',null)};
 
 function saveSession(){if(S.session){if(!lsSet(LS.session,S.session))toast('Память телефона переполнена — данные могут не сохраниться','bad')}else lsDel(LS.session)}
 function saveQueue(){if(!lsSet(LS.queue,S.queue)&&S.queue.length)toast('Память телефона переполнена — не закрывай форму, пока не сохранится','bad')}
@@ -1519,7 +1534,12 @@ function aiRequest(slot,fn,p,done,tries){
     if(r&&r.type)aiPut(r);
     if(r&&r.off&&S.boot.ai)S.boot.ai.enabled=false;
     aiRefresh();done&&done(r);
-  }).withFailureHandler(function(e){S.aiBusy[slot]=0;S.aiErr[slot]=(e&&e.message)||'нет связи';aiRefresh();done&&done(null)})[fn](p);
+  }).withFailureHandler(function(e){S.aiBusy[slot]=0;S.aiErr[slot]=(e&&e.message)||'нет связи';S.aiNet[slot]=!!(e&&e.net);aiRefresh();done&&done(null)})[fn](p);
+}
+/* Back in the app after a request was cut off: the server usually finished it meanwhile and keeps the answer, so ask again. */
+function aiRetryNet(){
+  var any=0;Object.keys(S.aiNet).forEach(function(k){if(S.aiNet[k]&&S.aiErr[k]&&!S.aiBusy[k]){S.aiErr[k]=null;S.aiNet[k]=0;any=1}});
+  if(any){aiRefresh();aiEnsure();aiReviewCatchUp()}
 }
 /* Training days: Monday, Wednesday, Friday (Date.getDay numbers). Any other day is a rest day. */
 var TRAIN_DAYS=[1,3,5];
@@ -1701,11 +1721,11 @@ function aiCardHtml(){
       if(S.aiBusy.day)foot+=AI_FRESH;
       h+='<div class="glass ai coach">'+dh+(d.recovery&&d.food&&d.focus?plRowsHtml([{k:'rec',t:[d.recovery]},{k:'food',t:[d.food]},{k:'focus',t:[d.focus]}]):aiPlanHtml(dy.text))+foot+'</div>'}
     else if(S.aiBusy.day)h+='<div class="glass ai coach">'+dh+'<div class="wait" style="margin-top:12px"><i></i>Смотрю сон и питание — это до минуты</div></div>';
-    else if(S.aiErr.day)h+='<div class="glass ai coach"><div class="hd">'+dh+'<button class="btn2" data-act="ai-retry">Повторить</button></div><div class="tx muc">Не ответил: '+esc(S.aiErr.day)+'.</div></div>';
+    else if(S.aiErr.day)h+='<div class="glass ai coach">'+dh+'<div class="co-err"><span class="tx muc">Не ответил: '+esc(S.aiErr.day)+'.</span><button class="btn2" data-act="ai-retry">Повторить</button></div></div>';
   }
   else if(plan)h+='<div class="glass ai coach">'+hd+aiPlanHtml(plan.text)+(S.aiBusy.plan?AI_FRESH:'')+'<div class="note-s" style="margin-top:14px">Цифры на каждое упражнение уже ждут в тренировке — режим подберу по самочувствию перед стартом.</div></div>';
   else if(S.aiBusy.plan)h+='<div class="glass ai coach">'+hd+'<div class="wait" style="margin-top:12px"><i></i>Смотрю тренировки, сон и питание — это до минуты</div></div>';
-  else if(S.aiErr.plan)h+='<div class="glass ai coach"><div class="hd">'+hd+'<button class="btn2" data-act="ai-retry">Повторить</button></div><div class="tx muc">Не ответил: '+esc(S.aiErr.plan)+'. Без него цели посчитаю по правилам методики.</div></div>';
+  else if(S.aiErr.plan)h+='<div class="glass ai coach">'+hd+'<div class="co-err"><span class="tx muc">Не ответил: '+esc(S.aiErr.plan)+'. Без него цели посчитаю по правилам методики.</span><button class="btn2" data-act="ai-retry">Повторить</button></div></div>';
   return h;
 }
 /* The coach card head and a one-line verdict computed here from the schedule and recovery, so it costs no AI call. */
@@ -3811,7 +3831,7 @@ function keepAwake(){
 function letSleep(){if(wakeLock){try{wakeLock.release()}catch(e){}}var v=$('#nosleep');if(v)v.pause()}
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='hidden'){if(S.session)saveSession();flushNow();return}
-  if(S.view==='workout')keepAwake();if(S.session&&S.session.rest)runRest();flushNow();
+  if(S.view==='workout')keepAwake();if(S.session&&S.session.rest)runRest();flushNow();aiRetryNet();
 });
 window.addEventListener('pagehide',function(){if(S.session)saveSession();flushNow()});
 
