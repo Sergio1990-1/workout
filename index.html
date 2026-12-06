@@ -217,6 +217,17 @@ svg{display:block}
 .wst-v{font-size:13px;color:var(--mu2)}.wst-v b{color:var(--tx);font-weight:600}
 .wst{display:flex;gap:8px;margin-top:10px}
 .wst input{flex:1;min-width:0;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font:inherit;font-size:16px;padding:0 12px}
+.ms-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ms-hd>span{display:flex;flex:none}
+.ms-lk{font-size:13px;color:var(--volt);padding:6px 0 6px 12px;white-space:nowrap}
+.ms-tb{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px 12px;margin-top:10px;font-size:13px;align-items:baseline;font-variant-numeric:tabular-nums}
+.ms-tb .h{font-size:11px;color:var(--mu);text-align:right}.ms-tb .h:first-child{text-align:left}
+.ms-tb b{font-weight:600;color:var(--tx)}.ms-tb .v,.ms-tb .d{text-align:right;color:var(--mu2);white-space:nowrap}
+.ms-r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ms-r .n{flex:1;min-width:0}.ms-r .n b{display:block;font-size:15px}.ms-r .n span{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.ms-r input{width:96px;flex:none;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font:inherit;font-size:16px;padding:0 12px;text-align:right}
+.ms-how{font-size:14px;color:var(--tx2);line-height:1.45}.ms-how ul{margin:8px 0 0;padding-left:18px}.ms-how li{margin:4px 0}
+.ms-how summary{font-size:14px;color:var(--volt);cursor:pointer;padding:6px 0}
 .wt-main{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px}
 .wt-v{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:proportional-nums}
 .wt-v small{font-size:15px;font-weight:500;color:var(--mu);margin-left:4px;letter-spacing:0}
@@ -904,7 +915,7 @@ var BODY={"front": {"chest": ["M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
    The access key comes from the link (#k=...) once and is kept in this page's own storage. */
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbzcbmUZZP3RrPeqQHUzEDnt28Gj98l1pHzzgB9dKVgNqT05DQZvrfOsPBgcLOKQ7TXt5A/exec';
-  var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'saveWeights', 'saveWaist', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'suggestMeal'];
+  var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'saveWeights', 'saveWaist', 'saveMeasures', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'suggestMeal'];
   var SLOW = { getCoachPlan: 1, getCoachDay: 1, reviewSession: 1, weeklyReview: 1 }; // the coach thinks for up to a couple of minutes
   var key = null;
   try {
@@ -2262,7 +2273,7 @@ function homeToday(){
   if(aiOn())h+='<div id="ai-card">'+aiCardHtml()+'</div>';
   if(rec)h+='<button class="tap-card" data-act="tab" data-tab="sleep">'+recoveryCardHtml(rec,false)+'</button>';
   h+=fridayBedHtml(rec);
-  h+='<div id="wb-card">'+wbCardHtml()+'</div>';
+  h+='<div id="wb-card">'+wbCardHtml()+'</div><div id="ms-card">'+measHomeHtml()+'</div>';
   if(aiOn())h+='<div id="tk-card">'+tasksCardHtml()+'</div>';
   h+='<div id="hab-card">'+habitsCardHtml()+'</div>';
   unloggedWatch().forEach(function(w){h+=watchNotice(w)});
@@ -2798,7 +2809,85 @@ function weightCardHtml(){
   }else h+='<div class="note-s" style="margin-top:12px">Динамика появится после следующих взвешиваний.</div>';
   // the trend and the calorie check need 2–3 weighings a week; one a month says nothing about fat
   if(age>=3)h+='<div class="note-s" style="margin-top:10px">Взвешивайся 2–3 раза в неделю утром, после туалета и до еды — иначе тренд и пересчёт калорий не работают.</div>';
-  return h+waistHtml()+tdeeHtml(W)+'</div>';
+  return h+measHtml()+tdeeHtml(W)+'</div>';
+}
+/* Weekly tape measurements («Замеры»): the week is Monday–Sunday, due until a row dated in it exists. An old server
+   without `measures` keeps the waist-only box. */
+var MEAS=[['neck','Шея','под кадыком'],['chest','Грудь','по соскам, на спокойном выдохе, руки опущены'],
+  ['waist','Талия','самое узкое место между рёбрами и пупком, на выдохе, живот не втягивать'],['belly','Живот','по пупку, на выдохе'],
+  ['hips','Ягодицы','по самой выступающей точке, стопы вместе'],['thigh','Бедро','самое широкое место под ягодичной складкой'],
+  ['arm','Плечо','самое широкое место, рука расслаблена и опущена'],['calf','Голень','самое широкое место, стоя']];
+var MEAS_RNG={neck:[25,70],chest:[60,180],waist:[50,200],belly:[50,200],hips:[60,180],thigh:[30,100],arm:[18,70],calf:[20,70]};
+function measDue(){
+  var t=todayISO(),mon=isoAdd(t,-((dObj(t).getDay()+6)%7));
+  return !(S.boot.measures||[]).some(function(x){return x.date>=mon&&x.date<=t});
+}
+function measHowHtml(){
+  return '<div class="ms-how"><ul><li>Утром натощак, после туалета и до тренировки.</li>'+
+    '<li>Лента горизонтально, плотно прилегает, но не врезается в кожу.</li>'+
+    '<li>Мышцы расслаблены, плечо тоже: рука опущена, мерь в самом широком месте. Руки и ноги — правая сторона.</li>'+
+    '<li>Каждый раз одинаково: то же место, та же поза, то же время.</li>'+
+    '<li>Сомневаешься — измерь дважды и запиши среднее.</li></ul></div>';
+}
+function measHtml(){
+  if(!Array.isArray(S.boot&&S.boot.measures))return waistHtml();
+  var ms=S.boot.measures,f1=function(v){return fmtN(Math.round(v*10)/10)},sg=function(d){return (d>0?'+':d<0?'−':'±')+f1(Math.abs(d))};
+  var due=measDue(),h='<div class="ms-hd"><div class="note-s" style="margin:0">'+(due?'Замеры за неделю':'Замеры · '+esc(fmtDay(ms[ms.length-1].date)))+'</div>'+
+    '<span><button class="ms-lk" data-act="ms-how">Как мерить?</button>'+(due?'':'<button class="ms-lk" data-act="ms-open">Внести заново</button>')+'</span></div>';
+  if(due)h+='<div class="wst"><button class="btn2 volt" style="flex:1" data-act="ms-open">Записать замеры</button></div>';
+  if(ms.length){
+    var first=ms[0].date,rows='<div class="h">Замер, см</div><div class="h">сейчас</div><div class="h">за 4 нед.</div><div class="h">с начала</div>';
+    MEAS.forEach(function(m){
+      var k=m[0],L=ms.filter(function(x){return x[k]!=null}),last=L[L.length-1];
+      if(!last){rows+='<div>'+m[1]+'</div><div class="v">—</div><div class="d"></div><div class="d"></div>';return}
+      var lim=isoAdd(last.date,-28),b4=null;L.forEach(function(x){if(x.date<=lim)b4=x});
+      var f0=L[0],d4=b4?sg(last[k]-b4[k]):'—',d0=f0.date<last.date&&(!b4||f0.date<b4.date)?sg(last[k]-f0[k]):'';
+      if(!b4&&f0.date<last.date)d4='—';
+      rows+='<div>'+m[1]+'</div><div class="v"><b>'+f1(last[k])+'</b></div><div class="d">'+(L.length>1?d4:'')+'</div><div class="d">'+d0+'</div>';
+    });
+    h+='<div class="ms-tb">'+rows+'</div>';
+    if(ms.length<2)h+='<div class="note-s" style="margin-top:8px">Изменения появятся со второй недели.</div>';
+  }
+  return '<div class="wst-box">'+h+'</div>';
+}
+function measHomeHtml(){
+  if(!S.boot||!Array.isArray(S.boot.measures)||!measDue())return '';
+  return '<div class="glass wb"><div class="row-b"><span class="eyebrow">Замеры за неделю</span><button class="ms-lk" style="padding-right:0" data-act="ms-how">Как мерить?</button></div>'+
+    '<div class="wb-read"><div class="wb-rt"><span>8 замеров лентой, 3–4 минуты</span></div><button class="btn2 volt" data-act="ms-open">Записать</button></div></div>';
+}
+function openMeasSheet(how){
+  if(how){openSheet('<h3>Как мерить</h3><p class="sub">Лента, утром, всегда одинаково.</p><div style="margin-top:10px">'+measHowHtml()+
+    '</div><div style="height:18px"></div><button class="cta ghost" data-act="close-sheet">Закрыть</button>');return}
+  var ms=S.boot.measures||[],h='<h3>Замеры</h3><p class="sub">Сантиметры, можно не всё сразу. Пустое не записывается.</p>'+
+    '<details class="ms-how"><summary>Как мерить?</summary>'+measHowHtml()+'</details><div style="margin-top:6px">';
+  MEAS.forEach(function(m){
+    var k=m[0],pv=null;ms.forEach(function(x){if(x[k]!=null)pv=x[k]});
+    h+='<div class="ms-r"><label class="n" for="ms-'+k+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></label>'+
+      '<input id="ms-'+k+'" data-k="'+k+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(pv!=null?esc(fmtN(pv)):'см')+'" aria-label="'+m[1]+', см"></div>';
+  });
+  openSheet(h+'</div><div style="height:16px"></div><button class="cta" data-act="ms-save">Сохранить</button>');
+}
+function measSave(btn){
+  var m={},bad=null,n=0;
+  MEAS.forEach(function(c){
+    var el=$('#ms-'+c[0]),raw=String(el&&el.value||'').trim().replace(',','.');if(!raw)return;
+    var v=Number(raw),r=MEAS_RNG[c[0]];
+    if(!(v>=r[0]&&v<=r[1])){if(!bad)bad=c[1]+' — число от '+r[0]+' до '+r[1]+' см';return}
+    m[c[0]]=Math.round(v*10)/10;n++;
+  });
+  if(bad){toast(bad,'bad');return}
+  if(!n){toast('Впиши хотя бы один замер','bad');return}
+  var t=todayISO();btn.disabled=true;btn.textContent='Записываю…';
+  google.script.run.withSuccessHandler(function(r){
+    var v=r&&r.m||m,ms=S.boot.measures=(S.boot.measures||[]).slice(),row=null;
+    ms.forEach(function(x){if(x.date===t)row=x});
+    if(!row){row={date:t};MEAS.forEach(function(c){row[c[0]]=null});ms.push(row);ms.sort(function(a,c){return a.date<c.date?-1:1})}
+    for(var k in v)row[k]=v[k];
+    if(v.waist!=null){var body=S.boot.body=(S.boot.body||[]).slice(),b=null;
+      body.forEach(function(x){if(x.date===t)b=x});
+      if(b)b.waist=v.waist;else{body.push({date:t,kg:null,waist:v.waist,hk:false});body.sort(function(a,c){return a.date<c.date?-1:1})}}
+    lsSet(LS.boot,S.boot);closeSheet();goalRefresh();var mc=$('#ms-card');if(mc)mc.innerHTML=measHomeHtml();toast('Замеры записаны','volt');
+  }).withFailureHandler(function(e){btn.disabled=false;btn.textContent='Сохранить';toast('Не записалось: '+((e&&e.message)||'нет связи'),'bad')}).saveMeasures({date:t,m:m});
 }
 /* Waist from «Тело»: the last measurement and its change over 3+ weeks. Asked for once a week: the field shows when
    the last measurement is 7+ days old. Weight alone cannot tell fat from water and muscle. */
@@ -3508,6 +3597,9 @@ document.addEventListener('click',function(e){
     case 'tk-tap':tkToggle(+a.dataset.i);break;
     case 'goal-ok':goalAccept(+a.dataset.kcal,a);break;
     case 'waist-save':waistSave(a);break;
+    case 'ms-open':openMeasSheet(false);break;
+    case 'ms-how':openMeasSheet(true);break;
+    case 'ms-save':measSave(a);break;
     case 'goal-skip':lsSet(LS.goalSkip,todayISO());goalRefresh();break;
     case 'meal-ai':S.aiErr.meal=null;aiRequest('meal','suggestMeal',{date:todayISO()});break;
     case 'hab-t':habToggle(a.dataset.k);break;
