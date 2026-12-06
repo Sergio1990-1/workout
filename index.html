@@ -2813,11 +2813,11 @@ function weightCardHtml(){
 }
 /* Weekly tape measurements («Замеры»): the week is Monday–Sunday, due until a row dated in it exists. An old server
    without `measures` keeps the waist-only box. */
-var MEAS=[['neck','Шея','под кадыком'],['chest','Грудь','по соскам, на спокойном выдохе, руки опущены'],
+var MEAS=[['neck','Шея','под кадыком'],['shoulders','Плечи','через самые выступающие точки дельт, руки опущены, на спокойном выдохе'],['chest','Грудь','по соскам, на спокойном выдохе, руки опущены'],
   ['waist','Талия','самое узкое место между рёбрами и пупком, на выдохе, живот не втягивать'],['belly','Живот','по пупку, на выдохе'],
   ['hips','Ягодицы','по самой выступающей точке, стопы вместе'],['thigh','Бедро','самое широкое место под ягодичной складкой'],
-  ['arm','Плечо','самое широкое место, рука расслаблена и опущена'],['calf','Голень','самое широкое место, стоя']];
-var MEAS_RNG={neck:[25,70],chest:[60,180],waist:[50,200],belly:[50,200],hips:[60,180],thigh:[30,100],arm:[18,70],calf:[20,70]};
+  ['arm','Бицепс','правая рука: самое широкое место, рука расслаблена и опущена'],['calf','Голень','самое широкое место, стоя']];
+var MEAS_RNG={neck:[25,70],shoulders:[80,180],chest:[60,180],waist:[50,200],belly:[50,200],hips:[60,180],thigh:[30,100],arm:[18,70],calf:[20,70]};
 function measDue(){
   var t=todayISO(),mon=isoAdd(t,-((dObj(t).getDay()+6)%7));
   return !(S.boot.measures||[]).some(function(x){return x.date>=mon&&x.date<=t});
@@ -2825,7 +2825,7 @@ function measDue(){
 function measHowHtml(){
   return '<div class="ms-how"><ul><li>Утром натощак, после туалета и до тренировки.</li>'+
     '<li>Лента горизонтально, плотно прилегает, но не врезается в кожу.</li>'+
-    '<li>Мышцы расслаблены, плечо тоже: рука опущена, мерь в самом широком месте. Руки и ноги — правая сторона.</li>'+
+    '<li>Мышцы расслаблены, руки опущены вдоль тела. Бицепс, бедро и голень — правая сторона.</li>'+
     '<li>Каждый раз одинаково: то же место, та же поза, то же время.</li>'+
     '<li>Сомневаешься — измерь дважды и запиши среднее.</li></ul></div>';
 }
@@ -2853,7 +2853,7 @@ function measHtml(){
 function measHomeHtml(){
   if(!S.boot||!Array.isArray(S.boot.measures)||!measDue())return '';
   return '<div class="glass wb"><div class="row-b"><span class="eyebrow">Замеры за неделю</span><button class="ms-lk" style="padding-right:0" data-act="ms-how">Как мерить?</button></div>'+
-    '<div class="wb-read"><div class="wb-rt"><span>8 замеров лентой, 3–4 минуты</span></div><button class="btn2 volt" data-act="ms-open">Записать</button></div></div>';
+    '<div class="wb-read"><div class="wb-rt"><span>9 замеров лентой, 3–4 минуты</span></div><button class="btn2 volt" data-act="ms-open">Записать</button></div></div>';
 }
 function openMeasSheet(how){
   if(how){openSheet('<h3>Как мерить</h3><p class="sub">Лента, утром, всегда одинаково.</p><div style="margin-top:10px">'+measHowHtml()+
