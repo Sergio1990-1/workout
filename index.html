@@ -191,6 +191,19 @@ svg{display:block}
 .ci-plan.light b,.ci-plan.deload b{color:var(--warn)}
 .ai{margin-top:12px}
 .ai .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.blk{margin-top:12px}.blk .co-h{position:relative}.blk-x{margin-left:auto;font-size:13px;color:var(--mu2);padding:6px 0 6px 10px}
+.blk-b{margin-top:12px;width:100%;background:var(--s2);color:var(--tx)}
+.blk-l{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:16px 0 8px}
+.blk-g{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}
+.blk-m{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--tx2)}.blk-m b{font-weight:700;color:var(--tx);white-space:nowrap}
+.blk-m i{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.blk-m.low b,.blk-m.low i{color:var(--org)}.blk-m.high b,.blk-m.high i{color:var(--warn)}
+.blk-r{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:var(--tx2)}.blk-r>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk-r em{font-style:normal;color:var(--mu2);font-size:13px;white-space:nowrap}.blk-r .chip{height:24px;padding:0 9px;font-size:12px}
+.blk-t{font-size:14px;line-height:1.4;color:var(--tx2)}.blk-t.warn{color:var(--org)}
+.blk-ai{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.blk-p{padding:10px 0;border-top:1px solid var(--line)}
+.blk-p b{display:block;font-size:15px;font-weight:700;line-height:1.35}.blk-p span{display:block;font-size:14px;line-height:1.4;color:var(--mu2);margin-top:3px}
 .ai .co-err{margin-top:14px}.ai .co-err .tx{display:block}.ai .co-err .btn2{margin-top:12px}
 .ai .tag2{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--volt)}
 .ai .tx{font-size:15px;line-height:1.45;color:var(--tx2)}
@@ -915,8 +928,8 @@ var BODY={"front": {"chest": ["M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
    The access key comes from the link (#k=...) once and is kept in this page's own storage. */
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbzcbmUZZP3RrPeqQHUzEDnt28Gj98l1pHzzgB9dKVgNqT05DQZvrfOsPBgcLOKQ7TXt5A/exec';
-  var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'saveWeights', 'saveWaist', 'saveMeasures', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'setWeighFrom', 'suggestMeal'];
-  var SLOW = { getCoachPlan: 1, getCoachDay: 1, reviewSession: 1, weeklyReview: 1 }; // the coach thinks for up to a couple of minutes
+  var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'blockReview', 'saveWeights', 'saveWaist', 'saveMeasures', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'setWeighFrom', 'suggestMeal'];
+  var SLOW = { getCoachPlan: 1, getCoachDay: 1, reviewSession: 1, weeklyReview: 1, blockReview: 1 }; // the coach thinks for up to a couple of minutes
   var key = null;
   try {
     var m = /[#&]k=([A-Za-z0-9_-]{32,128})/.exec(location.hash);
@@ -1425,7 +1438,7 @@ function recovery(){
   var t={hrv:stat(tr,'hrv'),rhr:stat(tr,'rhr'),sleep:stat(tr,'sleep')},b={hrv:stat(base,'hrv'),rhr:stat(base,'rhr'),sleep:stat(base,'sleep')};
   var issues=[],notes=[];
   if(t.hrv&&b.hrv&&b.hrv.n>=7&&t.hrv.m<b.hrv.m-b.hrv.sd)issues.push('HRV ниже твоей нормы');
-  if(t.rhr&&b.rhr&&b.rhr.n>=7&&t.rhr.m>b.rhr.m+b.rhr.sd)issues.push('пульс покоя выше нормы');
+  if(t.rhr&&b.rhr&&b.rhr.n>=7&&t.rhr.m>b.rhr.m+b.rhr.sd)issues.push('пульс ночью выше нормы');
   if(t.sleep&&b.sleep&&b.sleep.n>=7&&t.sleep.m<b.sleep.m-b.sleep.sd)issues.push('сна меньше нормы');
   var nightShort=night!=null&&b.sleep&&b.sleep.n>=7&&night<b.sleep.m-b.sleep.sd;
   if(nightShort)notes.push('короткая ночь — '+fmtN(Math.round(night*10)/10)+' ч');
@@ -1586,7 +1599,7 @@ function aiEnsure(){
   else aiWeekMaybe();
 }
 function aiWeekMaybe(){
-  if(!aiOn())return;var today=todayISO(),wd=dObj(today).getDay();if(wd!==0&&wd!==1)return;
+  if(!aiOn())return;aiBlockMaybe();var today=todayISO(),wd=dObj(today).getDay();if(wd!==0&&wd!==1)return;
   var last=aiGet('week');if(last&&last.date>isoAdd(today,-6))return;
   if(!S.aiErr.week)aiRequest('week','weeklyReview',{date:today});
 }
@@ -1777,6 +1790,7 @@ function aiRefresh(){
   if(S.view==='home'){var mc=$('#meal-ai');if(mc)mc.innerHTML=mealAiHtml()}
   if(S.view==='done'){var r=$('#ai-review');if(r)r.innerHTML=aiReviewHtml()}
   if(S.view==='home'){var wc=$('#wk-card');if(wc)wc.innerHTML=weekCardHtml()}
+  if(S.view==='home'){var bc=$('#blk-card');if(bc)bc.innerHTML=blkCardHtml()}
   if(S.view==='hist'){var sc=$('#hist-scroll'),t=sc?sc.scrollTop:0;renderHist();sc=$('#hist-scroll');if(sc)sc.scrollTop=t}
   if(S.view==='week'){var ws=$('#week-scroll'),wt=ws?ws.scrollTop:0;renderWeek();ws=$('#week-scroll');if(ws)ws.scrollTop=wt}
   if(S.ciUpd)S.ciUpd();
@@ -1963,7 +1977,7 @@ function renderHist(){
   var hr=(S.boot.health||[]).filter(function(x){return x.date===w.date})[0];
   if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var base=(S.boot.health||[]).filter(function(x){return x.date<w.date});
     var bs=function(k){var t=stat(base,k);return t&&t.n>=5?t:null};
-    h+='<div class="sec"><h2>Восстановление</h2><span>утро тренировки</span></div><div class="glass"><div class="gauges">'+gauge('Сон',hr.sleep,'ч',1,bs('sleep'),true)+gauge('HRV',hr.hrv,'мс',0,bs('hrv'),true)+gauge('Пульс покоя',hr.rhr,'',0,bs('rhr'),false)+'</div><div class="note-s" style="margin-top:14px">Риска сверху — твоя норма за прошлые дни.</div></div>'}
+    h+='<div class="sec"><h2>Восстановление</h2><span>утро тренировки</span></div><div class="glass"><div class="gauges">'+gauge('Сон',hr.sleep,'ч',1,bs('sleep'),true)+gauge('HRV',hr.hrv,'мс',0,bs('hrv'),true)+gauge('Пульс ночью',hr.rhr,'',0,bs('rhr'),false)+'</div><div class="note-s" style="margin-top:14px">Риска сверху — твоя норма за прошлые дни.</div></div>'}
   h+='<div style="height:32px"></div></div></div></div>';
   $('#app').innerHTML=h;
 }
@@ -2048,7 +2062,7 @@ function renderWeek(){
   // recovery: the week's averages against the three weeks before
   var WH=H.filter(function(x){return x.date>=ws&&x.date<=wd.we});
   if(WH.length){var wm=function(k){var t=stat(WH,k);return t?t.m:null};
-    h+='<div class="sec"><h2>Восстановление</h2><span>среднее за неделю</span></div><div class="glass"><div class="gauges">'+gauge('Сон',wm('sleep'),'ч',1,bs('sleep'),true)+gauge('HRV',wm('hrv'),'мс',0,bs('hrv'),true)+gauge('Пульс покоя',wm('rhr'),'',0,bs('rhr'),false)+'</div><div class="note-s" style="margin-top:14px">Риска сверху — твоя норма за 3 недели до этой.</div></div>'}
+    h+='<div class="sec"><h2>Восстановление</h2><span>среднее за неделю</span></div><div class="glass"><div class="gauges">'+gauge('Сон',wm('sleep'),'ч',1,bs('sleep'),true)+gauge('HRV',wm('hrv'),'мс',0,bs('hrv'),true)+gauge('Пульс ночью',wm('rhr'),'',0,bs('rhr'),false)+'</div><div class="note-s" style="margin-top:14px">Риска сверху — твоя норма за 3 недели до этой.</div></div>'}
   if(!wd.list.length&&!N.length&&!WH.length)h+='<div class="glass" style="margin-top:12px;color:var(--mu)">За эту неделю пока нет данных.</div>';
   h+='<div style="height:32px"></div></div></div></div>';
   $('#app').innerHTML=h;
@@ -2321,8 +2335,10 @@ function rawGroup(name){
   return String(g);
 }
 function swapRow(name){var k=swapKey(name);return (S.boot.swaps||[]).filter(function(x){return swapKey(x.name)===k})[0]||null}
-function muscleWeek(){
-  var t=todayISO(),from=isoAdd(t,-6),v=MM.map(function(){return 0}),n=0;
+function muscleWeek(){var t=todayISO();return muscleVol(isoAdd(t,-6),t)}
+/* sets per muscle between two dates (inclusive): the program group is the main muscle, a secondary one gets half a set */
+function muscleVol(from,t){
+  var v=MM.map(function(){return 0}),n=0;
   workoutsList().forEach(function(w){if(w.date<from||w.date>t)return;
     var by={};w.rows.forEach(function(r){if(rowReps(r)>0||r.kg>0)by[r.exercise]=(by[r.exercise]||0)+1});
     Object.keys(by).forEach(function(ex){
@@ -2333,6 +2349,99 @@ function muscleWeek(){
     });
   });
   return {v:v,n:n};
+}
+/* ================= 4-week block review =================
+   Blocks are 28 days from the program's date (the same calendar as the deload week) or, without one, from the first
+   logged workout. blockStats(end) is plain numbers for the 28 days ending on `end` against the 28 before; the coach
+   gets the same object and writes recommendations only: the program is changed by Сергей. */
+var BLK_DAYS=28,BLK_SHOW=14,BLK_SHORT={'Квадрицепсы':'Квадры','Ягодицы и бицепс бедра':'Зад бедра'};
+function blkFirstDate(){var f=null;(S.boot.log||[]).forEach(function(r){if(r.date&&r.exercise&&r.setNo&&(f==null||r.date<f))f=r.date});return f}
+/* the last finished block's end date (null before the first block is over) */
+function blkLastEnd(today){
+  var st=blockStart()||blkFirstDate();if(!st||st>today)return null;
+  var k=Math.floor(Math.round((dObj(today)-dObj(st))/864e5)/BLK_DAYS);
+  return k<1?null:isoAdd(st,k*BLK_DAYS-1);
+}
+/* the block card appears once the block is over and stays for two weeks */
+function blkDueEnd(){var t=todayISO(),e=blkLastEnd(t);return e&&t<=isoAdd(e,BLK_SHOW)?e:null}
+function blkR1(v){return Math.round(v*10)/10}
+function blockStats(end){
+  var W=4,from=isoAdd(end,-(BLK_DAYS-1)),pFrom=isoAdd(end,-(2*BLK_DAYS-1)),pTo=isoAdd(end,-BLK_DAYS);
+  var rows=(S.boot.log||[]).filter(function(r){return r.date&&r.date<=end&&r.exercise&&r.setNo&&(rowReps(r)>0||r.kg>0)});
+  var cur=rows.filter(function(r){return r.date>=from});
+  var mc=muscleVol(from,end),mp=muscleVol(pFrom,pTo);
+  var muscles=MM.map(function(m,i){var c=Math.round(mc.v[i]/W*10)/10,p=Math.round(mp.v[i]/W*10)/10;
+    return {name:m.name,cur:c,prev:p,lo:mmLo(i),hi:mmHi(i),flag:c<mmLo(i)?'low':(c>mmHi(i)?'high':'')}});
+  var all={},ex={};
+  rows.forEach(function(r){var e=all[r.exercise]||(all[r.exercise]={});(e[r.date]=e[r.date]||[]).push(r)});
+  cur.forEach(function(r){var e=ex[r.exercise]||(ex[r.exercise]={sets:0,d:{}});e.sets++;
+    if(!isCounter(r.exercise)&&r.kg>0&&r.reps>0&&r.reps<=12){var v=e1rm(r.kg,r.reps);if(!(e.d[r.date]>=v))e.d[r.date]=v}});
+  var e1=Object.keys(ex).map(function(k){var ds=Object.keys(ex[k].d).sort();return {name:k,n:ds.length,sets:ex[k].sets,ds:ds,d:ex[k].d}})
+    .filter(function(x){return x.n>=2}).sort(function(a,b){return b.n-a.n||b.sets-a.sets}).slice(0,6).map(function(x){
+      var a=x.d[x.ds[0]],b=x.d[x.ds[x.ds.length-1]];
+      return {name:x.name,n:x.n,first:blkR1(a),last:blkR1(b),pct:Math.round((b/a-1)*100)}});
+  var stalled=[];
+  Object.keys(ex).forEach(function(k){
+    var ds=Object.keys(all[k]).sort().reverse();if(ds.length<4)return; // newest first, three sessions and the one before them
+    var cnt=isCounter(k),m=ds.slice(0,4).map(function(d){return exMetrics(all[k][d],cnt)}),b=m[3],moved=false;
+    for(var i=0;i<3;i++)if(exStatus(m[i],b,cnt).k==='up'||(b.vol>0&&m[i].vol>=b.vol*(1+VOL_DROP)))moved=true;
+    if(!moved)stalled.push({name:k,sessions:3,last:ds[0]});
+  });
+  var planW=0,days=(S.boot.program&&S.boot.program.days)||{};
+  Object.keys(days).forEach(function(d){(days[d]||[]).forEach(function(it){planW+=it.sets||0})});
+  var sess=workoutsList().filter(function(w){return w.date>=from&&w.date<=end}).length;
+  var adherence={sessions:sess,plannedSessions:planPerWeek()*W,sets:cur.length,plannedSets:planW?planW*W:null,pct:planW?Math.round(cur.length/(planW*W)*100):null};
+  var body={weight:null,measures:[]},tr=weightTrend(weights()),a=null,b=null;
+  tr.forEach(function(x){if(x.date<from)a=x;if(x.date<=end)b=x});
+  if(!a)tr.forEach(function(x){if(!a&&x.date>=from&&x.date<=end)a=x});
+  if(a&&b&&b.date>a.date&&b.date>=from){var wk=Math.max(1,(dObj(b.date)-dObj(a.date))/6048e5);
+    body.weight={from:blkR1(a.kg),to:blkR1(b.kg),delta:blkR1(b.kg-a.kg),pctWeek:Math.round((b.kg/a.kg-1)*100/wk*100)/100}}
+  var ms=(S.boot.measures||[]).filter(function(x){return x.date>=from&&x.date<=end});
+  MEAS.forEach(function(m){var L=ms.filter(function(x){return x[m[0]]!=null});
+    if(L.length>=2){var f=L[0][m[0]],l=L[L.length-1][m[0]];body.measures.push({key:m[0],name:m[1],from:blkR1(f),to:blkR1(l),delta:blkR1(l-f)})}});
+  return {end:end,from:from,weeks:W,ok:cur.length>0,muscles:muscles,e1rm:e1,stalled:stalled,adherence:adherence,body:body};
+}
+function blkD(iso){return iso.slice(8)+'.'+iso.slice(5,7)}
+function blkSgn(d,u){return (d>0?'+':d<0?'−':'±')+fmtN(Math.abs(d))+(u||'')}
+function blkStatsHtml(st){
+  var h='<div class="blk-l">Подходов в неделю</div><div class="blk-g">'+st.muscles.map(function(m){
+    var d=m.cur-m.prev,ar=m.prev>0&&Math.abs(d)>=1?(d>0?' ↑':' ↓'):'';
+    return '<div class="blk-m'+(m.flag?' '+m.flag:'')+'"><span>'+esc(BLK_SHORT[m.name]||m.name)+'</span><b>'+fmtN(m.cur)+ar+(m.flag?' <i>'+(m.flag==='low'?'мало':'много')+'</i>':'')+'</b></div>'}).join('')+'</div>';
+  if(st.e1rm.length)h+='<div class="blk-l">Оценка максимума (1ПМ)</div>'+st.e1rm.map(function(x){
+    return '<div class="blk-r"><span>'+esc(short(x.name))+'</span><em>'+fmtN(x.first)+' → '+fmtN(x.last)+' кг</em><span class="chip '+(x.pct>0?'up':x.pct<0?'down':'')+'">'+(x.pct>0?'+':x.pct<0?'−':'')+Math.abs(x.pct)+'%</span></div>'}).join('');
+  if(st.stalled.length)h+='<div class="blk-l">Застой · 3 занятия без прироста</div><div class="blk-t warn">'+st.stalled.map(function(x){return esc(short(x.name))}).join(', ')+'</div>';
+  var ad=st.adherence;
+  h+='<div class="blk-l">Выполнение</div><div class="blk-t">Тренировок '+ad.sessions+' из '+ad.plannedSessions+(ad.plannedSets?' · подходов '+ad.sets+' из '+ad.plannedSets+' ('+ad.pct+'%)':' · подходов '+ad.sets)+'</div>';
+  var bd=st.body,bl=[];
+  if(bd.weight)bl.push('<div class="blk-r"><span>Вес, тренд</span><em>'+fmtN(bd.weight.from)+' → '+fmtN(bd.weight.to)+' кг</em><span class="chip">'+blkSgn(bd.weight.delta,' кг')+'</span></div>');
+  bd.measures.forEach(function(m){bl.push('<div class="blk-r"><span>'+esc(m.name)+'</span><em>'+fmtN(m.from)+' → '+fmtN(m.to)+' см</em><span class="chip'+(m.key==='waist'&&m.delta>=1?' down':'')+'">'+blkSgn(m.delta)+'</span></div>')});
+  if(bl.length)h+='<div class="blk-l">Тело</div>'+bl.join('');
+  return h;
+}
+function blkAiHtml(end){
+  var x=aiGet('block',end),d=x&&x.data;
+  if(d&&d.items&&d.items.length)return '<div class="blk-ai"><div class="ttl" style="-webkit-line-clamp:unset;font-size:17px">'+esc(d.title||'')+'</div>'+
+    '<div class="blk-l">Предложения на следующий блок</div>'+d.items.map(function(it){return '<div class="blk-p"><b>'+esc(it.what)+'</b><span>'+esc(it.why)+'</span></div>'}).join('')+
+    '<div class="note-s" style="margin-top:12px">Это рекомендации: программу меняешь ты.</div></div>';
+  if(S.aiBusy.block)return '<div class="wait" style="margin-top:14px"><i></i>Тренер разбирает блок — это до минуты</div>';
+  if(S.aiErr.block)return '<div class="co-err"><span class="tx muc">Не ответил: '+esc(S.aiErr.block)+'.</span><button class="btn2" data-act="ai-retry-block">Повторить</button></div>';
+  return '';
+}
+function blkCardHtml(){
+  if(!S.boot||!(S.boot.log||[]).length)return '';
+  var end=S.blkEnd||blkDueEnd(),btn='<button class="btn2 blk-b" data-act="blk-open">Разобрать последние 4 недели</button>';
+  if(!end)return btn;
+  var st=blockStats(end);
+  if(!st.ok)return S.blkEnd?'<div class="glass blk"><div class="note-s" style="margin:0">За эти 4 недели нет записанных подходов — разбирать нечего.</div><button class="btn2 blk-b" data-act="blk-close">Закрыть</button></div>':btn;
+  return '<div class="glass ai coach blk"><div class="co-h"><span class="co-mark"><i>'+CO_IC+'</i></span><span class="co-t"><b>Итоги блока</b><span>'+blkD(st.from)+' – '+blkD(end)+' · 4 недели</span></span>'+
+    (S.blkEnd?'<button class="ms-lk blk-x" data-act="blk-close">Свернуть</button>':'')+'</div>'+blkStatsHtml(st)+(aiOn()?blkAiHtml(end):'')+'</div>'+(S.blkEnd?'':btn);
+}
+/* ask the coach once per block end date (the server keeps the answer, so asking again is free) */
+function aiBlockMaybe(){
+  if(!aiOn()||!S.boot)return;
+  var end=S.blkEnd||blkDueEnd();if(!end||aiGet('block',end)||S.aiErr.block||S.aiBusy.block)return;
+  var st=blockStats(end);if(!st.ok)return;
+  aiRequest('block','blockReview',{end:end,stats:st});
 }
 function shortEx(name){return String(name).replace(/\s*\([^)]*\)\s*$/,'')}
 /* the muscle furthest below the zone, and the nearest program day that has an exercise for it */
@@ -2476,13 +2585,13 @@ function homeFood(){
 function homeSleep(){
   var rec=recovery(),h=tabTitle('Сон и восстановление');
   var alc='<div id="alc-card">'+alcCardHtml()+'</div><div id="hab-card">'+habCardHtml()+'</div>';
-  if(!rec)return h+emptyNote('Сон, HRV и пульс покоя появятся после первой ночной выгрузки из Здоровья.')+alc;
+  if(!rec)return h+emptyNote('Сон, HRV и пульс ночью появятся после первой ночной выгрузки из Здоровья.')+alc;
   return h+recoveryCardHtml(rec,true)+sleepLastHtml(rec)+sleepRhythmHtml(rec)+sleepDebtHtml(rec)+sleepNightsHtml(rec)+alc;
 }
 function homeCoach(){
   var h=tabTitle('Тренер'),rv=aiOn()?aiReviewCardHtml():'',wk=weekCardHtml();
   if(!rv&&!wk)return h+emptyNote('Разборы тренировок и итоги недели появятся здесь после первой тренировки.');
-  return h+'<div id="ai-rv">'+rv+'</div><div id="wk-card">'+wk+'</div>';
+  return h+'<div id="ai-rv">'+rv+'</div><div id="wk-card">'+wk+'</div><div id="blk-card">'+blkCardHtml()+'</div>';
 }
 
 /* Recovery gauges against the personal norm; the full card (tab «Сон») adds the sentence about the signals. */
@@ -2492,7 +2601,7 @@ function recoveryCardHtml(rec,full){
   var h='<div class="glass rec-card"><div class="row-b"><span class="eyebrow">Восстановление</span><span class="status '+lvl[0]+'" style="font-size:13px"><i></i>'+lvl[1]+'</span></div><div class="gauges" style="margin-top:14px">';
   var slv=rec.night!=null?rec.night:mv('sleep');
   var sg={m:sleepNeed(rec),sd:rec.b.sleep?rec.b.sleep.sd:0.6};
-  h+=gauge(rec.night!=null?'Сон ночью':'Сон, 3 дня',slv,'ч',1,sg,true,'к цели')+gauge('HRV',mv('hrv'),'мс',0,rec.b.hrv,true)+gauge('Пульс покоя',mv('rhr'),'',0,rec.b.rhr,false)+'</div>';
+  h+=gauge(rec.night!=null?'Сон ночью':'Сон, 3 дня',slv,'ч',1,sg,true,'к цели')+gauge('HRV',mv('hrv'),'мс',0,rec.b.hrv,true)+gauge('Пульс ночью',mv('rhr'),'',0,rec.b.rhr,false)+'</div>';
   if(!full){var sd=sleepDebt(rec);if(sd&&sd.debt>=3)h+='<div class="rc-debt"><span>Долг сна за неделю</span><b>'+fmtHM(sd.debt)+'</b></div>'}
   if(full){var sig=rec.issues.concat(rec.notes);
     h+='<div class="note-s" style="margin-top:14px">'+(sig.length?esc(sig.join('; ').replace(/^./,function(x){return x.toUpperCase()}))+'. ':'')+(rec.night!=null?'Сон — прошлая ночь'+(rec.app?' прямо из Здоровья':'')+'; HRV и пульс — среднее за 3 дня по ':'Среднее за 3 дня по ')+esc(fmtDay(rec.last))+' против твоей нормы'+(rec.ready?' за 28 дней':' — она ещё собирается ('+rec.baseDays+' из 28 дней), поэтому нагрузку пока решает твоё самочувствие перед стартом')+'.'+(rec.night!=null?'':' Данных за сегодня с часов пока нет — перед стартом спрошу только самочувствие.')+'</div>'}
@@ -2501,7 +2610,7 @@ function recoveryCardHtml(rec,full){
 /* Early sign of illness: resting pulse above and HRV below the personal norm on the same day, two days running,
    or one day by a wide margin. Norm = the days before the last three (14+ needed). A hint, not a diagnosis:
    alcohol, a sauna, a hard day or a short night move both numbers the same way. */
-var ILL_WHY='пульс покоя выше и HRV ниже нормы — похоже на начало болезни';
+var ILL_WHY='пульс ночью выше и HRV ниже нормы — похоже на начало болезни';
 function illness(){
   var today=todayISO(),H=healthRows().filter(function(x){return x.date<=today&&(x.rhr!=null||x.hrv!=null)});
   var base=H.slice(-31,-3),bR=stat(base,'rhr'),bH=stat(base,'hrv');
@@ -2523,8 +2632,8 @@ function illnessHtml(x){
     :'Так бывает в начале простуды, после сильного стресса, недосыпа или алкоголя. Сегодня лучше отдых или лёгкий день, больше воды и сна. Если появятся насморк, горло или температура — без тренировки.';
   return '<button class="tap-card" data-act="tab" data-tab="sleep"><div class="glass ill"><div class="row-b"><span class="eyebrow">Восстановление</span><span class="status warnc" style="font-size:13px"><i></i>'+(x.days>1?'2 дня подряд':'сегодня')+'</span></div>'+
     '<div class="ill-t">Похоже, организм <span>с чем-то борется</span></div>'+
-    '<div class="ill-m"><div><b>+'+s(x.rhr)+'</b>пульс покоя к норме</div><div><b>−'+s(x.hrv)+'<small>мс</small></b>HRV к норме</div></div>'+
-    '<div class="tdee-t">'+why+'</div><div class="nb-n" style="margin-top:8px">Это не диагноз: сравниваю пульс покоя и HRV с твоей нормой за последние недели.</div></div></button>';
+    '<div class="ill-m"><div><b>+'+s(x.rhr)+'</b>пульс ночью к норме</div><div><b>−'+s(x.hrv)+'<small>мс</small></b>HRV к норме</div></div>'+
+    '<div class="tdee-t">'+why+'</div><div class="nb-n" style="margin-top:8px">Это не диагноз: сравниваю пульс ночью и HRV с твоей нормой за последние недели.</div></div></button>';
 }
 /* Sleep debt over the last 7 nights against the need (the personal norm, at least 7.5 h). Extra sleep pays off
    shortfalls of the same week; the debt never goes below zero. Nights without data are skipped. */
@@ -3331,7 +3440,7 @@ function alcLadderHtml(G,unk){
 }
 function alcCmpHtml(D){
   var s=D.filter(function(x){return x.g===0}),a=D.filter(function(x){return x.on}),rows='';
-  [['energy','Силы',1,1,.3],['mood','Настроение',1,1,.3],['sleep','Сон',1,1,.3,' ч'],['hrv','Вариабельность',0,1,3,' мс'],['rhr','Пульс покоя',0,-1,2]].forEach(function(m){
+  [['energy','Силы',1,1,.3],['mood','Настроение',1,1,.3],['sleep','Сон',1,1,.3,' ч'],['hrv','Вариабельность',0,1,3,' мс'],['rhr','Пульс ночью',0,-1,2]].forEach(function(m){
     var vs=s.filter(function(x){return x[m[0]]!=null}),va=a.filter(function(x){return x[m[0]]!=null});if(vs.length<3||va.length<3)return;
     var x=alcMean(vs,m[0]),y=alcMean(va,m[0]),f=function(v){return (m[2]?alcF1(v):Math.round(v))+(m[5]||'')},bad=(y-x)*m[3]<0&&Math.abs(y-x)>=m[4];
     rows+='<span class="k">'+m[1]+'</span><span class="a">'+f(x)+'</span><span class="ar'+(bad?' w':'')+'">→</span><span class="b'+(bad?' w':'')+'">'+f(y)+'</span>';
@@ -3376,7 +3485,7 @@ function alcRefresh(){var c=$('#alc-card');if(c)c.innerHTML=alcCardHtml()}
 // key, label, icon, «после …»
 var HAB_FX=[['late','Поздний ужин','🍽','позднего ужина'],['coffee','Кофе после 16:00','☕','кофе после 16:00'],['stress','Стресс','⚡','стрессового вечера'],['sauna','Баня','🔥','бани']];
 // key, label, digits (1 = one decimal), better direction (+1 higher, −1 lower), noise threshold, unit
-var HAB_M=[['sleep','Сон',1,1,1/3,' ч'],['deep','Глубокий сон',0,1,10,' мин'],['bed','Отбой',0,-1,20,''],['hrv','Вариабельность',0,1,3,' мс'],['rhr','Пульс покоя',0,-1,2,''],['score','Оценка утра',1,1,.5,'']];
+var HAB_M=[['sleep','Сон',1,1,1/3,' ч'],['deep','Глубокий сон',0,1,10,' мин'],['bed','Отбой',0,-1,20,''],['hrv','Вариабельность',0,1,3,' мс'],['rhr','Пульс ночью',0,-1,2,''],['score','Оценка утра',1,1,.5,'']];
 function habData(){
   var B=S.boot||{},wb={},hr={},sn={};(B.wellbeing||[]).forEach(function(x){wb[x.date]=x});healthRows().forEach(function(x){hr[x.date]=x});sleepNightsAll().forEach(function(x){sn[x.date]=x});
   return (B.habits||[]).map(function(h){var m=isoAdd(h.date,1),w=wb[m],r=hr[m]||{},n=sn[m]||{};
@@ -3672,6 +3781,9 @@ document.addEventListener('click',function(e){
     case 'copy':copyReport();break;
     case 'ai-retry':S.aiErr.plan=null;S.aiErr.day=null;aiEnsure();break;
     case 'ai-retry-review':S.aiErr.review=null;aiReviewMaybe();break;
+    case 'ai-retry-block':S.aiErr.block=null;S.aiNet.block=0;aiBlockMaybe();aiRefresh();break;
+    case 'blk-open':S.blkEnd=todayISO();S.aiErr.block=null;S.aiNet.block=0;aiBlockMaybe();aiRefresh();break;
+    case 'blk-close':S.blkEnd=null;aiRefresh();break;
     case 'to-home':S.view='home';S.lastDone=null;lsDel(LS.last);render();break;
     case 'hist':openHist(a.dataset.key);break;
     case 'hist-go':if(S.hist&&a.dataset.key!==S.hist.key){S.hist.key=a.dataset.key;render();var hs=$('#hist-scroll');if(hs)hs.scrollTop=0}break;
