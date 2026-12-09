@@ -915,7 +915,7 @@ var BODY={"front": {"chest": ["M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
    The access key comes from the link (#k=...) once and is kept in this page's own storage. */
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbzcbmUZZP3RrPeqQHUzEDnt28Gj98l1pHzzgB9dKVgNqT05DQZvrfOsPBgcLOKQ7TXt5A/exec';
-  var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'saveWeights', 'saveWaist', 'saveMeasures', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'suggestMeal'];
+  var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'saveWeights', 'saveWaist', 'saveMeasures', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'setWeighFrom', 'suggestMeal'];
   var SLOW = { getCoachPlan: 1, getCoachDay: 1, reviewSession: 1, weeklyReview: 1 }; // the coach thinks for up to a couple of minutes
   var key = null;
   try {
@@ -2273,7 +2273,7 @@ function homeToday(){
   if(aiOn())h+='<div id="ai-card">'+aiCardHtml()+'</div>';
   if(rec)h+='<button class="tap-card" data-act="tab" data-tab="sleep">'+recoveryCardHtml(rec,false)+'</button>';
   h+=fridayBedHtml(rec);
-  h+='<div id="wb-card">'+wbCardHtml()+'</div><div id="ms-card">'+measHomeHtml()+'</div>';
+  h+='<div id="wb-card">'+wbCardHtml()+'</div><div id="ms-card">'+measHomeHtml()+'</div><div id="wt-nudge">'+wtNudgeHtml()+'</div>';
   if(aiOn())h+='<div id="tk-card">'+tasksCardHtml()+'</div>';
   h+='<div id="hab-card">'+habitsCardHtml()+'</div>';
   unloggedWatch().forEach(function(w){h+=watchNotice(w)});
@@ -2855,6 +2855,13 @@ function measHomeHtml(){
   return '<div class="glass wb"><div class="row-b"><span class="eyebrow">Замеры за неделю</span><button class="ms-lk" style="padding-right:0" data-act="ms-how">Как мерить?</button></div>'+
     '<div class="wb-read"><div class="wb-rt"><span>9 замеров лентой, 3–4 минуты</span></div><button class="btn2 volt" data-act="ms-open">Записать</button></div></div>';
 }
+/* Calorie maths needs regular weighings: nudge on the home tab when the last one is 3+ days old (or none). */
+function wtNudgeHtml(){
+  var W=weights(),last=W[W.length-1],age=last?Math.round((dObj(todayISO())-dObj(last.date))/864e5):null;
+  if(last&&age<3)return '';
+  return '<div class="glass wb"><span class="eyebrow">Взвешивание</span><div class="note-s" style="margin-top:10px">'+(last?'Последний раз — '+plural(age,'день','дня','дней')+' назад ('+fmtDay(last.date)+'). ':'Пока нет ни одного взвешивания. ')+
+    'Для расчёта калорий нужно 2–3 взвешивания в неделю, лучше утром натощак и всегда в одно время.</div></div>';
+}
 function openMeasSheet(how){
   if(how){openSheet('<h3>Как мерить</h3><p class="sub">Лента, утром, всегда одинаково.</p><div style="margin-top:10px">'+measHowHtml()+
     '</div><div style="height:18px"></div><button class="cta ghost" data-act="close-sheet">Закрыть</button>');return}
@@ -2918,37 +2925,61 @@ function waistSave(btn){
   }).withFailureHandler(function(e){btn.disabled=false;btn.textContent='Записать';toast('Не записалось: '+((e&&e.message)||'нет связи'),'bad')}).saveWaist({date:t,cm:cm});
 }
 /* Real daily burn from the person's own data: average logged intake minus the energy of the weight trend
-   (7700 kcal per kg) over the last 28 days up to yesterday. A suggestion only: the goals in «Прогресс» stay. */
-var TDEE_DAYS=28,KCAL_PER_KG=7700;
+   (7700 kcal per kg) over the last 28 days up to yesterday. A suggestion only: the goals in «Прогресс» stay.
+   Goal is a lean gain: target +0.2% body weight a week, acceptable band 0.1–0.35%. Needs 10+ weighings over 14+ days.
+   Weighings before S.boot.weighFrom (the evening ones at the gym, 1–1.5 kg heavier) are not used, and the estimate
+   waits 14 days after the switch to morning weighings. */
+var TDEE_DAYS=28,KCAL_PER_KG=7700,GAIN_PCT=0.002,GAIN_LO=0.001,GAIN_HI=0.0035,TDEE_WEIGHS=10,TDEE_SPAN=14,WF_WAIT=14;
 function tdeeCalc(W){
-  var t=todayISO(),end=isoAdd(t,-1),start=isoAdd(end,1-TDEE_DAYS);
+  var t=todayISO(),end=isoAdd(t,-1),start=isoAdd(end,1-TDEE_DAYS),wf=(S.boot&&S.boot.weighFrom)||'';
   var food=(S.boot.nutrition||[]).filter(function(x){return x.date>=start&&x.date<=end&&x.kcal>0});
-  var ws=W.filter(function(x){return x.date>=start&&x.date<=t}); // this morning's weighing reflects yesterday's food
+  var ws=W.filter(function(x){return x.date>=start&&x.date<=t&&(!wf||x.date>=wf)}); // this morning's weighing reflects yesterday's food
   var span=ws.length?Math.round((dObj(ws[ws.length-1].date)-dObj(ws[0].date))/864e5):0;
   var res={food:food.length,weighs:ws.length,span:span};
-  if(food.length<10||ws.length<4||span<10)return res;
+  if(wf){var passed=Math.round((dObj(t)-dObj(wf))/864e5);if(passed<WF_WAIT){res.paused=true;res.wf=wf;res.passed=Math.max(0,passed);return res}}
+  if(food.length<10||ws.length<TDEE_WEIGHS||span<TDEE_SPAN)return res;
   var x0=dObj(ws[0].date)-0,xs=ws.map(function(w){return (dObj(w.date)-x0)/864e5}),n=xs.length;
   var mx=xs.reduce(function(a,b){return a+b},0)/n,my=ws.reduce(function(a,w){return a+w.kg},0)/n,sxy=0,sxx=0;
   xs.forEach(function(x,i){sxy+=(x-mx)*(ws[i].kg-my);sxx+=(x-mx)*(x-mx)});
   var slope=sxy/sxx,intake=food.reduce(function(a,x){return a+x.kcal},0)/food.length,tdee=intake-slope*KCAL_PER_KG;
   if(!(tdee>=1200&&tdee<=5000))return res;
-  var kg=ws[ws.length-1].kg,pace=Math.max(0.2,Math.round(kg*0.005*10)/10); // ~0.5% of body weight a week keeps muscle
-  res.ok=true;res.intake=intake;res.week=slope*7;res.tdee=tdee;res.pace=pace;res.eat=tdee-pace*KCAL_PER_KG/7;res.days=TDEE_DAYS;
+  var kg=ws[ws.length-1].kg,pace=Math.round(kg*GAIN_PCT*100)/100; // kg a week
+  res.ok=true;res.intake=intake;res.week=slope*7;res.tdee=tdee;res.pace=pace;res.lo=kg*GAIN_LO;res.hi=kg*GAIN_HI;res.eat=tdee+pace*KCAL_PER_KG/7;res.days=TDEE_DAYS;
   return res;
 }
+/* Waist change over about a month: the latest waist (from «Тело» and «Замеры») against the one closest to 28 days
+   before it, at least 21 days apart; null when there is no such pair or the latest one is over 4 weeks old. */
+function waistChange(){
+  var m={};((S.boot&&S.boot.body)||[]).forEach(function(x){if(x.waist!=null)m[x.date]=x.waist});
+  ((S.boot&&S.boot.measures)||[]).forEach(function(x){if(x.waist!=null)m[x.date]=x.waist});
+  var ds=Object.keys(m).sort();if(ds.length<2)return null;
+  var last=ds[ds.length-1],t=todayISO();
+  if(Math.round((dObj(t)-dObj(last))/864e5)>28)return null;
+  var aim=isoAdd(last,-28),base=null,bd=1e9;
+  ds.forEach(function(d){if(d<=isoAdd(last,-21)){var g=Math.abs(dObj(d)-dObj(aim));if(g<bd){bd=g;base=d}}});
+  if(!base)return null;
+  return {cm:Math.round((m[last]-m[base])*10)/10,from:base,to:last};
+}
+function weighFromHtml(paused){
+  var wf=S.boot&&S.boot.weighFrom;
+  if(wf)return '<div class="nb-n" style="margin-top:8px">Утренние взвешивания с '+wf.slice(8)+'.'+wf.slice(5,7)+(paused?'':' · старые вечерние не считаются')+' <button data-act="wf-clear" style="font-size:12px;color:var(--mu);text-decoration:underline;padding:0 0 0 4px">отменить</button></div>';
+  return '<div style="margin-top:10px"><button class="btn2 ghost" data-act="wf-ask" style="height:34px;padding:0 14px;font-size:13px">Перешёл на утренние взвешивания</button></div>';
+}
 function tdeeHtml(W){
-  var r=tdeeCalc(W),r50=function(v){return (Math.round(v/50)*50).toLocaleString('ru-RU')},f1=function(v){return fmtN(Math.round(v*10)/10)};
+  var r=tdeeCalc(W),r50=function(v){return (Math.round(v/50)*50).toLocaleString('ru-RU')},f1=function(v){return fmtN(Math.round(v*10)/10)},f2=function(v){return fmtN(Math.round(v*100)/100)};
+  if(r.paused)return '<div class="tdee"><div class="tdee-h"><span>Реальный расход</span></div><div class="tdee-t">Перешёл на утренние взвешивания '+r.wf.slice(8)+'.'+r.wf.slice(5,7)+' — жду '+WF_WAIT+' дней новых замеров (прошло '+r.passed+'), до этого калории не двигаю.</div>'+weighFromHtml(true)+'</div>';
   if(!r.ok){
-    var need=[];if(r.weighs<4||r.span<10)need.push('взвешивания хотя бы 4 раза за 10+ дней (сейчас '+plural(r.weighs,'раз','раза','раз')+')');
+    var need=[];if(r.weighs<TDEE_WEIGHS||r.span<TDEE_SPAN)need.push('взвешивания хотя бы '+TDEE_WEIGHS+' раз за '+TDEE_SPAN+'+ дней (сейчас '+plural(r.weighs,'раз','раза','раз')+')');
     if(r.food<10)need.push('записи питания за 10+ дней (сейчас '+r.food+')');
     if(!need.length)return '';
-    return '<div class="tdee"><div class="tdee-h"><span>Реальный расход</span></div><div class="tdee-t">Посчитаю по твоим данным, когда будут '+need.join(' и ')+'.</div></div>';
+    return '<div class="tdee"><div class="tdee-h"><span>Реальный расход</span></div><div class="tdee-t">Посчитаю по твоим данным, когда будут '+need.join(' и ')+'.</div>'+weighFromHtml()+'</div>';
   }
-  var goal=curGoal();
+  var goal=curGoal(),wc=waistChange();
   var wk=Math.round(r.week*10)/10,trend=wk===0?'вес стоит на месте':'вес '+(wk<0?'снижается':'растёт')+' на '+f1(Math.abs(wk))+' кг в неделю';
   var h='<div class="tdee"><div class="tdee-h"><span>Реальный расход</span><span><b>~'+r50(r.tdee)+'</b> ккал/день</span></div>';
-  h+='<div class="tdee-t">За последние '+r.days+' дней в дни с записями ты ел в среднем '+r50(r.intake)+' ккал, а '+trend+'. Чтобы худеть на '+f1(r.pace)+' кг в неделю без потери мышц, ешь <b>~'+r50(r.eat)+' ккал</b>'+(goal?' — цель в таблице '+Math.round(goal).toLocaleString('ru-RU'):'')+'.</div>';
-  h+='<div class="nb-n" style="margin-top:8px">По '+plural(r.food,'дню','дням','дням')+' с записями еды и '+plural(r.weighs,'взвешиванию','взвешиваниям','взвешиваниям')+'. Если часть еды не записываешь, реальный расход выше.</div></div>';
+  h+='<div class="tdee-t">За последние '+r.days+' дней ты ел в среднем '+r50(r.intake)+' ккал, а '+trend+'. Для набора ~'+f2(r.pace)+' кг в неделю ешь <b>~'+r50(r.eat)+' ккал</b>'+(goal?' — цель сейчас '+Math.round(goal).toLocaleString('ru-RU'):'')+'.</div>';
+  if(wc&&wc.cm>=1)h+='<div class="tdee-t">Талия +'+f1(wc.cm)+' см за месяц — калории не повышаю, пока не остановится.</div>';
+  h+='<div class="nb-n" style="margin-top:8px">По '+plural(r.food,'дню','дням','дням')+' с записями еды и '+plural(r.weighs,'взвешиванию','взвешиваниям','взвешиваниям')+'. Если часть еды не записываешь, реальный расход выше.</div>'+weighFromHtml()+'</div>';
   return h;
 }
 /* Smoothed weight: each weighing moves the trend 10% of the way (more after a gap of several days), so one
@@ -2969,29 +3000,77 @@ function curGoal(){
   var a=lsGet(LS.goalAt,null);if(a&&a.kcal&&a.date>=d)g=a.kcal;
   return g;
 }
+/* The P/F/C goals in force (latest «Прогресс» row that has all three, or the ones accepted here if newer), or null. */
+function curMacros(){
+  var m=null,d='';(S.boot.nutrition||[]).forEach(function(x){if(x.pGoal&&x.fGoal&&x.cGoal){m={p:x.pGoal,f:x.fGoal,c:x.cGoal};d=x.date}});
+  var a=lsGet(LS.goalAt,null);if(a&&a.p&&a.f&&a.c&&a.date>=d)m={p:a.p,f:a.f,c:a.c};
+  return m;
+}
+function round5(v){return Math.round(v/5)*5}
+/* Macros that move with the calories (kg = latest weight). Protein follows 1.9 g/kg once the weight moved 3+ kg
+   since the goal was set. Extra kcal go to carbs up to 5 g/kg, above that half to carbs and half to fat (fat <= 35%
+   of kcal). A cut comes from carbs down to 3 g/kg, then fat down to 0.7 g/kg; protein is never cut. A protein change
+   is balanced in carbs. Returns {kcal,p,f,c,dp,df,dc,limited}, {kcal} without current macros, or {warn:true} when a
+   needed cut is impossible. */
+function macroPlan(cur,kcal,kg){
+  var m=curMacros();if(!m||!(kg>0))return {kcal:kcal};
+  var d=kcal-cur,np=Math.abs(kg-m.p/1.9)>=3?round5(1.9*kg):m.p,dp=np-m.p,df=0,limited=false;
+  if(d>0){
+    var e=d-4*dp,room=Math.max(0,round5(5*kg)-m.c);
+    if(e>4*room){var fMax=Math.max(m.f,Math.floor(0.35*kcal/9/5)*5);df=Math.max(0,Math.min(round5((e-4*room)/2/9),fMax-m.f))}
+  }else{
+    var need=4*dp-d,cMin=round5(3*kg),fMin=round5(0.7*kg);
+    if(need>0){
+      var fromC=Math.min(need,Math.max(0,m.c-cMin)*4),fromF=Math.min(need-fromC,Math.max(0,m.f-fMin)*9);
+      if(fromC+fromF<need){ // not enough room: cut only what the carbs and fat can give
+        kcal=cur+Math.round((4*dp-fromC-fromF)/10)*10;d=kcal-cur;limited=true;
+        if(Math.abs(d)<100)return {warn:true};
+      }
+      df=-round5(fromF/9);
+    }
+  }
+  var nc=round5(m.c+(d-4*dp-9*df)/4);
+  if(d<0)nc=Math.max(nc,Math.min(m.c,round5(3*kg)));
+  return {kcal:kcal,p:np,f:m.f+df,c:nc,dp:dp,df:df,dc:nc-m.c,limited:limited};
+}
 /* A new daily goal from the real burn (tdeeCalc): at most 200 kcal away from the current one, offered only when it
-   differs by 100+ and nothing was accepted or put off in the last 6 days. */
+   differs by 100+ and nothing was accepted in the last 14 days or put off in the last 6. Not raised while the waist
+   grows (waistChange). Carries the P/F/C goals (macroPlan); a cut that is impossible gives {warn:true}. */
 function goalProposal(){
   var r=tdeeCalc(weights()),cur=curGoal();if(!r.ok||!cur)return null;
   var want=Math.round(r.eat/50)*50,kcal=Math.max(1200,Math.min(5000,Math.max(cur-200,Math.min(cur+200,want))));
-  if(Math.abs(kcal-cur)<100)return null;
+  if(r.week>=r.lo&&r.week<=r.hi)return null; // weight already gains at the right pace
+  if(Math.abs(kcal-cur)<100||(r.week<r.lo&&kcal<cur)||(r.week>r.hi&&kcal>cur))return null;
   var t=todayISO(),lim=isoAdd(t,-6),a=lsGet(LS.goalAt,null),s=lsGet(LS.goalSkip,null);
-  if((a&&a.date>lim)||(s&&s>lim))return null;
-  return {r:r,cur:cur,kcal:kcal,want:want};
+  if((a&&a.date>isoAdd(t,-14))||(s&&s>lim))return null;
+  if(kcal>cur){var wc=waistChange();if(wc&&wc.cm>=1)return null}
+  var W=weights(),mp=macroPlan(cur,kcal,W.length?W[W.length-1].kg:0);
+  if(mp.warn)return {r:r,cur:cur,warn:true};
+  return {r:r,cur:cur,kcal:mp.kcal,want:want,m:mp.p?mp:null};
+}
+function macroLine(m,bold){
+  var sg=function(d){return d?' ('+(d>0?'+':'−')+Math.abs(d)+')':''};
+  return 'Углеводы '+m.c+' г'+sg(m.dc)+' · Жиры '+m.f+' г'+sg(m.df)+' · Белок '+m.p+' г'+sg(m.dp);
 }
 function goalCardHtml(){
-  if(S.goalJust)return '<div class="glass goal"><div class="row-b"><span class="eyebrow">Цель на неделю</span><span class="status good" style="font-size:13px"><i></i>Принято</span></div>'+
-    '<div class="goal-v">'+fmtK(S.goalJust)+'<small>ккал в день</small></div><div class="tdee-t">Записал в «Прогресс» с сегодняшнего дня и в заметку с целями — новые дни чат запишет уже с ней. Пересчитаю через неделю.</div></div>';
+  if(S.goalJust){var j=S.goalJust;return '<div class="glass goal"><div class="row-b"><span class="eyebrow">Цель на неделю</span><span class="status good" style="font-size:13px"><i></i>Принято</span></div>'+
+    '<div class="goal-v">'+fmtK(j.kcal)+'<small>ккал в день</small></div>'+(j.p?'<div class="tdee-t">'+macroLine({c:j.c,f:j.f,p:j.p})+'</div>':'')+
+    '<div class="tdee-t">Записал в «Прогресс» с сегодняшнего дня и в заметку с целями — новые дни чат запишет уже с ней. Пересчитаю не раньше чем через 2 недели.</div></div>'}
   var g=goalProposal();if(!g)return '';
-  var r=g.r,f1=function(v){return fmtN(Math.round(v*10)/10)},wk=Math.round(r.week*10)/10,d=g.kcal-g.cur;
+  if(g.warn)return '<div class="glass goal"><div class="row-b"><span class="eyebrow">Цель на неделю</span></div>'+
+    '<div class="tdee-t">Вес растёт быстрее цели, но калории уже на нижней границе по углеводам и жирам — не снижаю. Сначала убери алкоголь и жирные блюда из ресторанов.</div>'+
+    '<div class="goal-act"><button class="goal-skip" data-act="goal-skip">Понятно</button></div></div>';
+  var r=g.r,f1=function(v){return fmtN(Math.round(v*10)/10)},f2=function(v){return fmtN(Math.round(v*100)/100)},wk=Math.round(r.week*10)/10,d=g.kcal-g.cur;
   var trend=wk===0?'стоит на месте':(wk<0?'снижается':'растёт')+' на '+f1(Math.abs(wk))+' кг в неделю';
-  var why=d<0?'Вес '+trend+' при реальном расходе ~'+fmtK(Math.round(r.tdee/50)*50)+' ккал. Чтобы худеть на '+f1(r.pace)+' кг в неделю, ешь чуть меньше.'
-    :'Вес '+trend+' — быстрее, чем '+f1(r.pace)+' кг. Немного больше еды сбережёт мышцы и силу.';
-  if(g.kcal!==g.want)why+=' Сдвигаю не больше чем на 200 ккал за раз — через неделю посмотрю снова.';
+  var why=d<0?'Сначала убери алкоголь и жирную ресторанную еду — это самый дешёвый способ. Вес растёт на '+f1(Math.abs(wk))+' кг в неделю — быстрее цели '+f2(r.pace)+' кг: лишнее уходит в жир. Если не помогло, чуть меньше еды.'
+    :'Вес '+trend+' — медленнее цели +'+f2(r.pace)+' кг в неделю. Без избытка калорий мышцы не растут, добавь немного еды.';
+  if(g.kcal!==g.want)why+=' Сдвигаю не больше чем на 200 ккал за раз — через 2 недели посмотрю снова.';
+  var m=g.m,at=m?' data-p="'+m.p+'" data-f="'+m.f+'" data-c="'+m.c+'"':'';
   return '<div class="glass goal"><div class="row-b"><span class="eyebrow">Цель на неделю</span><span class="nb-cap">по весу и еде за '+r.days+' дней</span></div>'+
     '<div class="goal-row"><div class="goal-v">'+fmtK(g.kcal)+'<small>ккал в день</small></div><div class="goal-was"><s>'+fmtK(g.cur)+'</s><span class="'+(d<0?'dn':'up')+'">'+(d<0?'−':'+')+fmtK(Math.abs(d))+'</span></div></div>'+
+    (m?'<div class="tdee-t">'+macroLine(m)+'</div>':'')+
     '<div class="tdee-t">'+why+'</div>'+
-    '<div class="goal-act"><button class="btn2 volt" data-act="goal-ok" data-kcal="'+g.kcal+'">Принять</button><button class="goal-skip" data-act="goal-skip">Не сейчас</button></div></div>';
+    '<div class="goal-act"><button class="btn2 volt" data-act="goal-ok" data-kcal="'+g.kcal+'"'+at+'>Принять</button><button class="goal-skip" data-act="goal-skip">Не сейчас</button></div></div>';
 }
 function goalRefresh(){
   var g=$('#goal-card');if(g)g.innerHTML=goalCardHtml();
@@ -2999,12 +3078,25 @@ function goalRefresh(){
 }
 function goalAccept(kcal,btn){
   if(!(kcal>0))return;btn.disabled=true;btn.textContent='Записываю…';
-  var t=todayISO();
+  var t=todayISO(),p=+btn.dataset.p||0,f=+btn.dataset.f||0,c=+btn.dataset.c||0,mac=p&&f&&c,arg={kcal:kcal,date:t};
+  if(mac){arg.p=p;arg.f=f;arg.c=c}
   google.script.run.withSuccessHandler(function(){
-    lsSet(LS.goalAt,{date:t,kcal:kcal});
-    (S.boot.nutrition||[]).forEach(function(x){if(x.date>=t)x.kcalGoal=kcal});lsSet(LS.boot,S.boot);
-    S.goalJust=kcal;goalRefresh();toast('Цель '+fmtK(kcal)+' ккал записана в таблицу','volt');
-  }).withFailureHandler(function(e){btn.disabled=false;btn.textContent='Принять';toast('Не записалось: '+((e&&e.message)||'нет связи'),'bad')}).setKcalGoal({kcal:kcal,date:t});
+    var at={date:t,kcal:kcal};if(mac){at.p=p;at.f=f;at.c=c}
+    lsSet(LS.goalAt,at);
+    (S.boot.nutrition||[]).forEach(function(x){if(x.date>=t){x.kcalGoal=kcal;if(mac){x.pGoal=p;x.fGoal=f;x.cGoal=c}}});lsSet(LS.boot,S.boot);
+    S.goalJust={kcal:kcal,p:p,f:f,c:c};goalRefresh();toast('Цель '+fmtK(kcal)+' ккал записана в таблицу','volt');
+  }).withFailureHandler(function(e){btn.disabled=false;btn.textContent='Принять';toast('Не записалось: '+((e&&e.message)||'нет связи'),'bad')}).setKcalGoal(arg);
+}
+/* Moving to morning weighings: the old evening ones stop counting (server property weighFrom). */
+function weighFromAsk(){
+  openSheet('<h3>Перешёл на утренние взвешивания?</h3><p class="sub" style="margin-bottom:20px">Вечерние взвешивания в зале на 1–1,5 кг тяжелее утренних, поэтому старые в расчёте калорий считаться не будут. Расчёт встанет на 14 дней, пока не накопятся новые утренние замеры — за это время цель по калориям не меняется. График и карточка веса показывают все взвешивания.</p>'+
+    '<button class="cta" data-act="wf-do">Да, с сегодняшнего дня</button><div style="height:10px"></div><button class="cta ghost" data-act="close-sheet">Отмена</button>');
+}
+function weighFromSet(date,btn){
+  if(btn)btn.disabled=true;
+  google.script.run.withSuccessHandler(function(){
+    S.boot.weighFrom=date||null;lsSet(LS.boot,S.boot);goalRefresh();toast(date?'Считаю по утренним взвешиваниям с '+fmtDay(date):'Вернул все взвешивания в расчёт','volt');
+  }).withFailureHandler(function(e){if(btn)btn.disabled=false;toast('Не записалось: '+((e&&e.message)||'нет связи'),'bad')}).setWeighFrom({date:date||''});
 }
 /* «Питание»: the dishes of today (or the last day with records this week), grouped by meal. */
 function mealsCardHtml(){
@@ -3596,6 +3688,9 @@ document.addEventListener('click',function(e){
     case 'cardio-all':S.cardioAll=!S.cardioAll;render();break;
     case 'tk-tap':tkToggle(+a.dataset.i);break;
     case 'goal-ok':goalAccept(+a.dataset.kcal,a);break;
+    case 'wf-ask':weighFromAsk();break;
+    case 'wf-do':closeSheet();weighFromSet(todayISO());break;
+    case 'wf-clear':weighFromSet('',a);break;
     case 'waist-save':waistSave(a);break;
     case 'ms-open':openMeasSheet(false);break;
     case 'ms-how':openMeasSheet(true);break;
@@ -4301,6 +4396,7 @@ if(NB){
       if(!Array.isArray(list))return;
       S.hw=list.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.kg>0}).slice(-400);lsSet('wf1.hw',S.hw);
       var wc=S.view==='home'&&$('#wt-card');if(wc)wc.innerHTML=weightCardHtml();
+      var wn=S.view==='home'&&$('#wt-nudge');if(wn)wn.innerHTML=wtNudgeHtml();
       var tl=S.view==='home'&&$('#tiles');if(tl)tl.innerHTML=todayTilesHtml();
       weightsSync();
     },
