@@ -22,7 +22,7 @@
   --bg:#0B0B0C; --s1:#161618; --s2:#1F1F22; --s3:#2B2B2F; --line:rgba(255,255,255,.08);
   --tx:#F4F4F5; --tx2:#D4D4D8; --mu:#A1A1AA; --mu2:#71717A;
   --volt:#D4FF3A; --ink:#0B0B0C; --volt-dim:rgba(212,255,58,.13);
-  --warn:#FFB35C; --bad:#FF5A5F; --blue:#8AB4FF;
+  --warn:#FFB35C; --bad:#FF5A5F; --blue:#8AB4FF; --blue-b:#7AA7FF;
   --f:'Onest',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   --pad:20px; --sb:max(calc(env(safe-area-inset-bottom) - 10px),12px); /* buttons sit just above the home indicator */ --st:env(safe-area-inset-top,0px);
 }
@@ -192,18 +192,33 @@ svg{display:block}
 .ai{margin-top:12px}
 .ai .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .blk{margin-top:12px}.blk .co-h{position:relative}.blk-x{margin-left:auto;font-size:13px;color:var(--mu2);padding:6px 0 6px 10px}
-.blk-b{margin-top:12px;width:100%;background:var(--s2);color:var(--tx)}
+.blk-b{margin-top:12px;width:100%;height:48px;font-size:16px}
+.blk-b.volt{box-shadow:0 0 26px rgba(212,255,58,.3)}
 .blk-l{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:16px 0 8px}
-.blk-g{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}
-.blk-m{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--tx2)}.blk-m b{font-weight:700;color:var(--tx);white-space:nowrap}
-.blk-m i{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.blk-m.low b,.blk-m.low i{color:var(--org)}.blk-m.high b,.blk-m.high i{color:var(--warn)}
+.blk-g{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+.blk-m{font-size:13px;color:var(--tx2)}
+.blk-mh{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.blk-mh span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk-mh b{font-size:14px;font-weight:700;color:var(--tx);white-space:nowrap}.blk-mh b s{text-decoration:none;font-size:12px;color:var(--mu2);margin-left:2px}
+.blk-bar{position:relative;height:5px;margin-top:5px;border-radius:3px;background:rgba(255,255,255,.07)}
+.blk-bar u{position:absolute;top:0;bottom:0;border-radius:3px;background:rgba(255,255,255,.12)}
+.blk-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--volt)}
+.blk-m.low .blk-bar i{background:var(--org)}.blk-m.low .blk-mh b{color:var(--org)}
+.blk-m.high .blk-bar i{background:var(--blue-b)}.blk-m.high .blk-mh b{color:var(--blue-b)}
 .blk-r{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:var(--tx2)}.blk-r>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .blk-r em{font-style:normal;color:var(--mu2);font-size:13px;white-space:nowrap}.blk-r .chip{height:24px;padding:0 9px;font-size:12px}
+.blk-fn{font-size:12px;color:var(--mu2);margin-top:4px}
 .blk-t{font-size:14px;line-height:1.4;color:var(--tx2)}.blk-t.warn{color:var(--org)}
 .blk-ai{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.blk-p{padding:10px 0;border-top:1px solid var(--line)}
-.blk-p b{display:block;font-size:15px;font-weight:700;line-height:1.35}.blk-p span{display:block;font-size:14px;line-height:1.4;color:var(--mu2);margin-top:3px}
+.blk-hero{font-family:var(--d);font-weight:600;font-size:16px;letter-spacing:-.03em;line-height:1.3;text-wrap:balance;padding:2px 0 2px 12px;border-left:3px solid var(--volt);box-shadow:-8px 0 18px -10px rgba(212,255,58,.5)}
+.blk-p{margin-top:8px;padding:12px 14px 13px;border-radius:16px;background:var(--s2)}
+.blk-ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.blk-k{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--kc);background:var(--kb)}
+.blk-k svg{width:13px;height:13px}
+.blk-n{font-size:12px;font-weight:700;color:var(--mu2)}
+.blk-p b{display:block;font-size:16px;font-weight:700;line-height:1.3;margin-top:9px}
+.blk-cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.blk-c{display:inline-block;height:26px;line-height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:13px;font-weight:600;color:var(--tx2);white-space:nowrap}.blk-c span{color:var(--volt);font-weight:800}
+.blk-p>span{display:block;font-size:14px;line-height:1.4;color:var(--mu2);margin-top:9px}
 .ai .co-err{margin-top:14px}.ai .co-err .tx{display:block}.ai .co-err .btn2{margin-top:12px}
 .ai .tag2{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--volt)}
 .ai .tx{font-size:15px;line-height:1.45;color:var(--tx2)}
@@ -1304,16 +1319,43 @@ function histRows(ex){
   var re=ex.hist; if(!re)return [];
   return (S.boot.log||[]).filter(function(r){return r.exercise&&re.test(r.exercise)&&r.setNo});
 }
-function prevSession(ex,beforeIso){
-  var rows=histRows(ex).filter(function(r){return r.date<beforeIso});
-  if(!rows.length)return null;
-  var last=rows.reduce(function(m,r){return r.date>m?r.date:m},'');
-  var sets=rows.filter(function(r){return r.date===last}).sort(function(a,b){return a.setNo-b.setNo});
-  return {date:last,sets:sets};
+/* The «Сессии» row of a logged workout: its day mode (normal / push / light / deload; '' = older rows and hand entries,
+   which count as normal), whether it was entered afterwards and which exercises were swapped in (subs). */
+function sessOf(date,wk){
+  var a=(S.boot.sessions||[]).filter(function(x){return x.date===date});
+  if(!a.length)return null;
+  var b=baseName(wk),l=dayLetter(wk),f=null;
+  a.forEach(function(x){if(!f&&wk&&baseName(x.workout)===b)f=x});
+  a.forEach(function(x){if(!f&&l&&dayLetter(x.workout)===l)f=x});
+  return f||(a.length===1?a[0]:null);
 }
-function historyList(ex,beforeIso,n){
+function sessMode(date,wk){var x=sessOf(date,wk);return x&&x.mode?x.mode:'normal'}
+/* a session that is not a baseline for the next targets: a light or deload day, or one where this exercise was
+   a substitute for another (its numbers are not this exercise's own work) */
+function skipSess(ex,sets){
+  var x=sets.length?sessOf(sets[0].date,sets[0].workout):null;if(!x)return false;
+  if(x.mode==='light'||x.mode==='deload')return true;
+  return !!(x.subs&&x.subs.length&&sets.some(function(r){return x.subs.indexOf(r.exercise)>=0&&r.exercise!==ex.name}));
+}
+/* sessions of the exercise before the date, newest first, each {date, sets, skip} */
+function histSess(ex,beforeIso){
   var by={};histRows(ex).filter(function(r){return r.date<beforeIso}).forEach(function(r){(by[r.date]=by[r.date]||[]).push(r)});
-  return Object.keys(by).sort().reverse().slice(0,n).map(function(d){return {date:d,sets:by[d].sort(function(a,b){return a.setNo-b.setNo})}});
+  return Object.keys(by).sort().reverse().map(function(d){var sets=by[d].sort(function(a,b){return a.setNo-b.setNo});return {date:d,sets:sets,skip:skipSess(ex,sets)}});
+}
+/* mode: 'all' — every session; 'strict' — normal sessions only; default — normal sessions, or all of them when the
+   only history is light days (then those are the best baseline there is) */
+function baseSess(ex,beforeIso,mode){
+  var h=histSess(ex,beforeIso);if(mode==='all')return h;
+  var n=h.filter(function(x){return !x.skip});
+  return mode==='strict'?n:(n.length?n:h);
+}
+function prevSession(ex,beforeIso){
+  var h=histSess(ex,beforeIso),n=h.filter(function(x){return !x.skip}),b=n.length?n[0]:h[0];
+  if(!b)return null;
+  return {date:b.date,sets:b.sets,newer:h[0]!==b?h[0].date:null}; // newer: a later light/deload day that is not the baseline
+}
+function historyList(ex,beforeIso,n,mode){
+  return baseSess(ex,beforeIso,mode).slice(0,n).map(function(x){return {date:x.date,sets:x.sets,skip:x.skip}});
 }
 function bestE1(ex,beforeIso){var b=0;histRows(ex).forEach(function(r){if(r.date<beforeIso)b=Math.max(b,e1rm(r.kg,r.reps))});return b}
 function setsStr(sets){return sets.map(function(s){return (s.kg!=null?fmtN(s.kg):'—')+' × '+(s.reps!=null?fmtN(s.reps):'—')}).join(',  ')}
@@ -1327,23 +1369,64 @@ function lastRir(prev){var r=null;prev.sets.forEach(function(s){var v=num(s.rir)
 function stepOf(ex){var m=/^\s*(\d+(?:[.,]\d+)?)/.exec(String((ex.cat&&ex.cat.step)||''));return m?Number(m[1].replace(',','.')):null}
 function topKg(sets){var k=sets.map(function(s){return s.kg}).filter(function(v){return v!=null});return k.length?Math.max.apply(null,k):null}
 function stalled(ex,beforeIso){return stalledN(ex,beforeIso,2)}
-function stalledN(ex,beforeIso,n){ // none of the last n sessions beat the one before them, by strength or by volume
-  var h=historyList(ex,beforeIso,n+1);if(h.length<n+1)return false;
-  var m=h.map(function(x){return exMetrics(x.sets,!!ex.counter)});
-  // going lighter into the range with clearly more work (12,5×10 → 10×13×3) is a deliberate reset, not a stall
-  var b=m[n],moved=function(a){return exStatus(a,b,!!ex.counter).k==='up'||(b.vol>0&&a.vol>=b.vol*(1+VOL_DROP))};
-  for(var i=0;i<n;i++)if(moved(m[i]))return false;
+/* Stall = the exercise missed its target in each of the last n NORMAL sessions (light, deload and substituted
+   sessions do not count). A session that met its target, even exactly, is progress; so is a clear gain in strength
+   or work (exStatus) and a deliberate reset (lighter weight, clearly more work). Each session is judged against the
+   one before it, so n sessions need n+1 normal ones. */
+function stalledN(ex,beforeIso,n){return missedRun(ex,historyList(ex,beforeIso,n+1,'strict'),n)}
+function missedRun(ex,list,n){ // list: normal sessions, newest first
+  if(list.length<n+1)return false;
+  for(var i=0;i<n;i++)if(sessMoved(ex,list[i],list[i+1]))return false;
   return true;
 }
-/* Three sessions without progress: the coach's fix is a longer rest (+30 s) and 1–2 reps in reserve, not more effort.
+function sessMoved(ex,a,b){ // did session a (after b) make progress?
+  if(metTarget(ex,a,b))return true;
+  var cnt=!!ex.counter,ma=exMetrics(a.sets,cnt),mb=exMetrics(b.sets,cnt);
+  return exStatus(ma,mb,cnt,{ex:ex}).k==='up'||(mb.vol>0&&ma.vol>=mb.vol*(1+VOL_DROP));
+}
+/* Was the target of session `sess` met? Targets are not stored, so the rule target (normal day) is recomputed from
+   the session before it: every set at the target weight (at most, on a counterweight) with at least the target reps
+   (both sides on one-arm work). prog: that target asked for more than the session before did.
+   No data to judge by counts as met, so a gap in the log never flags a stall. */
+function metInfo(ex,sess,prev){
+  var r={met:true,prog:false};
+  if(!sess||!prev||!sess.sets||!prev.sets||!sess.sets.length||!prev.sets.length)return r;
+  var t=coachTarget(ex,prev,'normal',{quiet:1,before:sess.date});
+  if(!t||!t.sets)return r;
+  var sideMin=function(x){var lr=ex.unilateral?parseLR(x.note):null;return lr?Math.min(num(lr[0]),num(lr[1])):x.reps};
+  for(var i=0;i<Math.min(t.sets.length,sess.sets.length);i++){
+    var q=t.sets[i],a=sess.sets[i],p=prev.sets[Math.min(i,prev.sets.length-1)],lr=ex.unilateral?parseLR(a.note):null,
+        L=lr?num(lr[0]):a.reps,R=lr?num(lr[1]):a.reps;
+    if(q.kg>0&&a.kg!=null&&(ex.counter?a.kg>q.kg+0.001:a.kg<q.kg-0.001))r.met=false;
+    if(ex.unilateral){if(L!=null&&R!=null&&((q.left!=null&&L<q.left)||(q.right!=null&&R<q.right)))r.met=false}
+    else if(q.reps!=null&&a.reps!=null&&a.reps<q.reps)r.met=false;
+    var pr=sideMin(p);
+    if((q.kg>0&&p.kg!=null&&(ex.counter?q.kg<p.kg-0.001:q.kg>p.kg+0.001))||(q.reps!=null&&pr!=null&&q.reps>pr))r.prog=true;
+  }
+  return r;
+}
+function metTarget(ex,sess,prev){return metInfo(ex,sess,prev).met}
+/* Three sessions in a row without the target: the coach's fix is a longer rest (+30 s) and 1–2 reps in reserve; the
+   target itself keeps rising by the normal rules. Five in a row: lower the weight one step (advice only).
    A strong day keeps its own push, so it gets no extra rest. */
 var STALL_REST=30;
-function stall3(ex){var s=S.session;return !!(s&&!s.backfill&&!(s.coach&&(s.coach.mode==='push'||s.coach.mode==='deload'))&&stalledN(ex,s.date,3))}
+function stallOn(){var s=S.session;return !!(s&&!s.backfill&&!(s.coach&&(s.coach.mode==='push'||s.coach.mode==='deload')))}
+function stall3(ex){return stallOn()&&stalledN(ex,S.session.date,3)}
+function stall5(ex){return stallOn()&&stalledN(ex,S.session.date,5)}
 function restFor(ex){return (ex.restSec||0)+(stall3(ex)?STALL_REST:0)}
 /* every set at least 3 reps above the top of the range (both sides on one-arm work) */
 function overTop(ex,sets){return !!ex.repHi&&sets.length>0&&sets.every(function(x){
   var r=ex.unilateral?Math.min.apply(null,[x.reps||0].concat((parseLR(x.note)||[]).map(Number))):(x.reps||0);return r>=ex.repHi+3})}
-function coachTarget(ex,prev,mode){
+/* Isolation work (no catalog type exists): a top of 15+ reps, or a single-joint movement by name. At the top of the
+   range such an exercise may go to the weight step from RIR 0; a compound one needs RIR 1+. */
+var ISO_RE=/сгибани|разгибани|махи|разведени|сведени|канат|face pull|молотков|гиперэкстенз|икр|пулловер|шраг|на носки/i;
+function isoEx(ex){return (ex.repHi||0)>=15||ISO_RE.test(ex.name||'')}
+/* the goal line of a target that is a floor: «60 кг × 11+ / 11+ / 10+» */
+function goalMin(sets,uni){var same=sets.every(function(q){return q.kg===sets[0].kg});
+  var rp=sets.map(function(q){return uni?'Л'+q.left+'+ П'+q.right+'+':q.reps+'+'});
+  return same?(sets[0].kg!=null?fmtN(sets[0].kg)+' кг × ':'')+rp.join(' / '):sets.map(function(q,i){return (q.kg!=null?fmtN(q.kg)+'×':'')+rp[i]}).join(', ')}
+/* opt (internal): {quiet:1} skips the stall advice (used to recompute past targets), {before:iso} the session date */
+function coachTarget(ex,prev,mode,opt){
   if(!prev||!prev.sets.length)return {sets:null,text:'Первый раз — подбери вес так, чтобы в запасе оставалось 2–3 повтора.'};
   var src=[];
   for(var i=0;i<ex.sets;i++){var p=prev.sets[i]||prev.sets[prev.sets.length-1],lr=ex.unilateral?parseLR(p.note):null;
@@ -1366,43 +1449,55 @@ function coachTarget(ex,prev,mode){
     return {sets:src,goal:goalStr(src),text:'В прошлый раз в '+(all.length===1?all[0]+'-м подходе':'подходах '+all.join(', '))+' вышло меньше '+lo+' повторов — это ниже диапазона '+ex.reps+'. '+
       (low.length?'Сбавь вес до того, с которым диапазон получился.':'Сбавь вес на шаг тренажёра и работай от '+lo+' повторов.')+(mode==='light'?' Лёгкий день: запас 2–3 повтора.':'')}}
   var w=topKg(prev.sets),same=prev.sets.every(function(x){return x.kg===prev.sets[0].kg}),kgTxt=w!=null&&same?fmtN(w)+' кг':'веса как в прошлый раз';
-  if(mode==='light')return {sets:src,goal:kgTxt+', повторы как в прошлый раз',text:'Лёгкий день: без попытки прогресса, запас 2–3 повтора.'};
+  // Light day = one cut: the same weight and reps as the last NORMAL session (prevSession never returns a light one
+  // while a normal one exists), RIR 2–3, one set fewer (cutPlan, 3+ set exercises). No weight or rep reduction.
+  if(mode==='light')return {sets:src,goal:goalStr(src)+', запас 2–3',text:'Лёгкий день: те же вес и повторы, что в обычную тренировку '+fmtShort(prev.date)+', без попытки прогресса, запас 2–3 повтора (RIR 2–3). Подходов на один меньше, если в плане их 3+.'};
   if(mode==='deload'){if(ex.repLo)src.forEach(function(q){q.reps=ex.repLo;q.left=ex.repLo;q.right=ex.repLo});
     return {sets:src,goal:kgTxt+(ex.repLo?' × '+ex.repLo:'')+', запас 3–4 повтора',text:'Разгрузка: веса как в прошлый раз, повторы от низа диапазона, запас 3–4 повтора. Так уходит накопленная усталость — на следующей неделе сила вернётся.'}}
-  var reps=prev.sets.map(function(s){return ex.unilateral?Math.min.apply(null,[s.reps||0].concat((parseLR(s.note)||[]).map(Number))):(s.reps||0)});
-  var top=ex.repHi&&reps.every(function(r){return r>=ex.repHi}),rir=lastRir(prev),t,goal;
-  if(!top&&mode!=='push'&&stall3(ex))return {sets:src,goal:kgTxt+', повторы как в прошлый раз',
-    text:'Три занятия без прогресса. Сегодня не дожимай: отдых на '+STALL_REST+' с дольше (таймер уже прибавил), запас 1–2 повтора во всех подходах, цифры как в прошлый раз. Если и это не сдвинет — разберём технику, сон и еду.'};
-  if(top&&rir===0){t='Все подходы дошли до '+ex.repHi+', но на пределе (RIR 0). Сначала повтори те же цифры с запасом хотя бы 1 повтор.';goal=kgTxt+', как в прошлый раз'}
+  var quiet=!!(opt&&opt.quiet),before=(opt&&opt.before)||(S.session?S.session.date:todayISO());
+  var reps=prev.sets.map(function(s){return ex.unilateral?Math.min.apply(null,[s.reps||0].concat((parseLR(s.note)||[]).map(Number))):(s.reps||0)}),
+      rs=reps.slice(0,src.length);
+  var top=!!ex.repHi&&rs.length>0&&rs.every(function(r){return r>=ex.repHi}),rir=lastRir(prev),iso=isoEx(ex),t,goal,min=0,prog=0;
+  // sets below `cap` (the top of the range, or the over-top mark) gain +1 rep; push gives +2 to sets 2+ below it
+  var raise=function(cap,push){var n=0;src.forEach(function(q,k){
+    var r=reps[k]!=null?reps[k]:reps[reps.length-1],gap=cap?cap-r:1;if(gap<=0)return;
+    var inc=push&&gap>=2?2:1;q.reps=(q.reps||0)+inc;if(ex.unilateral){q.left=(q.left||0)+inc;q.right=(q.right||0)+inc}n++});return n};
+  if(top&&rir===0&&!iso){t='Все подходы дошли до '+ex.repHi+', но на пределе (RIR 0). Сначала повтори те же цифры с запасом хотя бы 1 повтор.';goal=kgTxt+', как в прошлый раз'}
   else if(top){
     // the step is the catalog's, else the smallest jump between weights already used on this machine
-    var st=stp,stCat=!!stepOf(ex);
+    var st=stp,stCat=!!stepOf(ex),lim=rir===0?' (изолирующее упражнение — отказ на верху допустим)':(rir!=null?' с запасом':'');
     // A step should land at the bottom of the range: from the top reps that allows (1+hi/30)/(1+lo/30) more weight —
     // about 10% for 8–12, 12% for 10–15, 19% for 12–20. A bigger step (20 → 25 kg curls) drops the reps far below
-    // the range, so the weight stays and the reps get harder.
+    // the range, so the weight stays and the reps keep rising (+1 in every set below hi+3) until every set is
+    // at hi+3 (overTop); only then the step is taken and the reps restart from lo−2.
     var room=ex.repLo&&ex.repHi?(1+ex.repHi/30)/(1+ex.repLo/30)-1:0.1;
-    var h2=historyList(ex,S.session?S.session.date:todayISO(),2),outgrown=h2.length===2&&h2.every(function(x){return overTop(ex,x.sets)});
-    if(st&&w>0&&st/w>room+0.005&&outgrown){var nw2=Math.round((w+st)*100)/100,r2=Math.max(1,(ex.repLo||1)-2);
-      src.forEach(function(s){s.kg=nw2;s.reps=r2;s.left=r2;s.right=r2});
-      goal=fmtN(nw2)+' кг × от '+r2;
-      t='Две тренировки подряд все подходы на 3+ повтора выше '+ex.repHi+' — вес перерос диапазон. Бери +'+fmtN(st)+' кг, даже если шаг большой: сегодня нормально начать с '+r2+' повторов, дальше снова набирай до '+ex.repHi+'.'}
-    else if(st&&w>0&&st/w>room+0.005){goal=fmtN(w)+' кг, повторы как в прошлый раз, медленнее';
-      t='Все подходы дошли до '+ex.repHi+', но следующий вес +'+fmtN(st)+' кг — это +'+Math.round(st/w*100)+'%, слишком много за раз. Оставь '+fmtN(w)+' кг и опускай за 3 секунды с паузой внизу; если есть маленькие блины или гантели с шагом 1–2 кг — возьми их.'}
+    if(st&&w>0&&st/w>room+0.005){
+      if(overTop(ex,prev.sets.slice(0,src.length))){var nw2=Math.round((w+st)*100)/100,r2=Math.max(1,(ex.repLo||1)-2);
+        src.forEach(function(s){s.kg=nw2;s.reps=r2;s.left=r2;s.right=r2});
+        goal=fmtN(nw2)+' кг × от '+r2;
+        t='Все подходы на 3+ повтора выше '+ex.repHi+' — вес перерос диапазон. Бери +'+fmtN(st)+' кг, даже если шаг большой: сегодня нормально начать с '+r2+' повторов, дальше снова набирай до '+ex.repHi+'.'}
+      else{raise(ex.repHi+3,false);goal=goalMin(src,ex.unilateral);min=1;prog=1;
+        t='Все подходы дошли до '+ex.repHi+lim+', но шаг +'+fmtN(st)+' кг — это +'+Math.round(st/w*100)+'%, поэтому сначала добираем повторы до '+(ex.repHi+3)+', потом шаг. Вес '+fmtN(w)+' кг тот же, +1 повтор в каждом подходе; если есть маленькие блины или гантели с шагом 1–2 кг — возьми их, шаг получится мельче.'}}
     else if(st&&w!=null){var nw=Math.round((w+st)*100)/100;src.forEach(function(s){s.kg=nw;s.reps=ex.repLo;s.left=ex.repLo;s.right=ex.repLo});
-      goal=fmtN(nw)+' кг × от '+ex.repLo;t='Все подходы дошли до '+ex.repHi+(rir!=null?' с запасом':'')+' — сегодня +'+fmtN(st)+' кг'+(stCat?'':' (наименьший шаг из твоей истории на этом тренажёре)')+', повторы снова от '+ex.repLo+'.'}
+      goal=fmtN(nw)+' кг × от '+ex.repLo;t='Все подходы дошли до '+ex.repHi+lim+' — сегодня +'+fmtN(st)+' кг'+(stCat?'':' (наименьший шаг из твоей истории на этом тренажёре)')+', повторы снова от '+ex.repLo+'.'}
     else{goal='+ шаг веса, повторы от '+ex.repLo;t='Все подходы дошли до '+ex.repHi+' — добавь минимальный шаг веса на этом тренажёре и начни снова от '+ex.repLo+' повторов. Шаг тренажёра ещё не записан в справочнике, поэтому вес поставь сам.'}
   }else{
-    if(mode==='push'){
-      var up=[];src.forEach(function(q,k){if(!ex.repHi||(reps[k]!=null?reps[k]:reps[reps.length-1])<ex.repHi){q.reps=(q.reps||0)+1;if(ex.unilateral){q.left=(q.left||0)+1;q.right=(q.right||0)+1}up.push(k+1)}});
-      return {sets:src,goal:'+1 повтор '+(up.length===src.length?'в каждом подходе':(up.length===1?'в '+up[0]+'-м подходе':'в подходах '+up.join(', ')))+', вес тот же',text:'Много сил: добавь повтор везде, где не дошёл до верха, но без отказа — запас хотя бы 1 повтор.'+(stalled(ex,S.session?S.session.date:todayISO())?' Два занятия без прогресса — сегодня хороший день это исправить.':'')};
-    }
-    // +1 rep goes to the weakest set still below the top (47×11, 47×9 → the second set), first one on a tie
-    var j=-1;reps.forEach(function(r,k){if(k<src.length&&(!ex.repHi||r<ex.repHi)&&(j<0||r<reps[j]))j=k});if(j<0)j=0;
-    var s=src[j];s.reps=(s.reps||0)+1;if(ex.unilateral){s.left=(s.left||0)+1;s.right=(s.right||0)+1}
-    goal=(j+1)+'-й подход: '+(s.kg!=null?fmtN(s.kg)+' кг × ':'')+(ex.unilateral?'Л '+s.left+' / П '+s.right:s.reps)+' (+1 повтор), остальные как в прошлый раз';t='Двойная прогрессия: вес тот же, добавь повтор хотя бы в одном подходе.'+(rir===0?' В прошлый раз был предел (RIR 0) — если не идёт, повтори прошлые цифры.':'');
+    // Double progression, every set that is below the top gains a rep (push: +2 where it is 2+ below the top).
+    // The target is a minimum, not a ceiling.
+    var gained=raise(ex.repHi,mode==='push');min=1;prog=1;
+    if(!gained){goal=kgTxt+', как в прошлый раз';t='Все подходы уже на верху диапазона — повтори прошлые цифры.';min=0;prog=0}
+    else{goal=goalMin(src,ex.unilateral);
+      t=mode==='push'
+        ?'Много сил: +1 повтор в каждом подходе ниже '+(ex.repHi||'верха')+' и +2 там, где ты на 2+ ниже верха, вес тот же. Без отказа — запас хотя бы 1 повтор.'
+        :'Двойная прогрессия: вес тот же, +1 повтор в каждом подходе, где ты ещё ниже '+(ex.repHi?ex.repHi:'верха диапазона')+'.'+(rir===0?' В прошлый раз был предел (RIR 0) — если не идёт, повтори прошлые цифры.':'')}
   }
-  if(stalled(ex,S.session?S.session.date:todayISO()))t+=' Два занятия без прогресса — стоит разобрать причины (техника, сон, еда). Это ещё не застой.';
-  return {sets:src,goal:goal,text:t};
+  if(prog&&!quiet){
+    if(mode!=='push'&&stall3(ex)){
+      t+=' Три занятия подряд цель не выполнена. Цифры прежние, но отдыхай на '+STALL_REST+' с дольше (таймер уже прибавил) и оставляй 1–2 повтора в запасе во всех подходах. Если и это не сдвинет — разберём технику, сон и еду.';
+      if(stall5(ex))t+=' Пять занятий подряд без цели — снизь вес на один шаг'+(stp?' ('+fmtN(stp)+' кг)':'')+' и набери повторы заново.'}
+    else if(stalled(ex,before))t+=' Два занятия подряд цель не выполнена — стоит разобрать причины (техника, сон, еда).'+(mode==='push'?' Сегодня хороший день это исправить.':' Это ещё не застой.');
+  }
+  return {sets:src,goal:goal,text:t,min:min};
 }
 
 /* recovery per «Методика v2.1»: 3-day trend vs the personal baseline (up to 28 days before it).
@@ -1538,10 +1633,12 @@ function aiTarget(ex,prev,mode){
     var q=m.sets[Math.min(i,m.sets.length-1)],kg=q.kg==null?null:Math.round(Number(q.kg)*100)/100,r=Math.round(Number(q.reps));
     if(!(r>=1&&r<=hi)||(ex.repLo&&r<ex.repLo-1))return {rej:1};
     if(kg!=null&&!ok[kg])return {rej:1};
-    if(W!=null&&(kg==null||kg<W*0.6||(kg>W*1.1+0.01&&!(st&&kg<=W+st+0.01))))return {rej:1};
+    // a light day keeps the last normal weight: anything under 90% of it (a cut disguised as «light») falls back to the rules
+    if(W!=null&&(kg==null||kg<W*(mode==='light'?0.9:0.6)||(kg>W*1.1+0.01&&!(st&&kg<=W+st+0.01))))return {rej:1};
     out.push({kg:kg,reps:r,left:r,right:r});
   }
-  return {sets:out,goal:goalStr(out),text:m.why||'',ai:1};
+  var mn=mode==='normal'||mode==='push'; // their numbers are floors, like the rule targets
+  return {sets:out,goal:mn?goalMin(out,ex.unilateral):goalStr(out),text:m.why||'',ai:1,min:mn?1:0};
 }
 function target(ex,prev,mode){
   if(mode==='deload')return coachTarget(ex,prev,mode);
@@ -1864,7 +1961,13 @@ function baseName(w){return String(w||'').replace(/ · .*/,'')}
 function dayLetter(w){var m=/Full Body ([ABC])/.exec(w||'');return m?m[1]:''}
 function rowReps(r){var lr=parseLR(r.note);return lr?(num(lr[0])||0)+(num(lr[1])||0):(r.reps||0)}
 function isCounter(name){var c=catFor(name);return !!(c&&/ПРОТИВОВЕС/i.test(c.weightMeaning||''))}
-function exHist(name){return {hist:histRe(name)}}
+/* the program's exercise of that name (or a bare one for a swapped-in / dropped exercise), for ranges and targets */
+function exByName(name){
+  var days=(S.boot.program&&S.boot.program.days)||{},f=null;
+  Object.keys(days).forEach(function(d){if(!f)buildDay(d).forEach(function(x){if(!f&&x.name===name)f=x})});
+  if(f)return f;
+  return {name:name,sets:3,repLo:null,repHi:null,hist:histRe(name),unilateral:/одной рукой/i.test(name),cat:catFor(name),counter:isCounter(name)};
+}
 /* one entry per date + workout, newest first, with the «Сессии» row (minutes, pulse) when there is one */
 function workoutsList(){
   if(S._wl)return S._wl;
@@ -1874,22 +1977,36 @@ function workoutsList(){
     .sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0)}));
 }
 function exMetrics(rows,cnt){
-  var top=null,reps=0,e1=0,topReps=0,topSets=0,vol=0;
-  rows.forEach(function(r){reps+=rowReps(r);if(r.kg!=null&&(top==null||(cnt?r.kg<top:r.kg>top)))top=r.kg;if(!cnt){e1=Math.max(e1,e1rm(r.kg,r.reps));vol+=(r.kg>0?r.kg:0)*rowReps(r)}});
-  rows.forEach(function(r){if(r.kg===top){topReps+=rowReps(r);topSets++}});
-  return {top:top,reps:reps,e1:e1,topReps:topReps,topSets:topSets,vol:vol};
+  var top=null,reps=0,e1=0,topReps=0,topSets=0,vol=0,rir=null;
+  rows.forEach(function(r){reps+=rowReps(r);if(r.kg!=null&&(top==null||(cnt?r.kg<top:r.kg>top)))top=r.kg;if(!cnt){e1=Math.max(e1,e1rm(r.kg,r.reps));vol+=(r.kg>0?r.kg:0)*rowReps(r)}
+    var q=num(r.rir);if(q!=null)rir=Math.max(0,Math.min(4,q))}); // RIR is kept on the last set: it applies to every set of the exercise (capped at 4)
+  var e1r=0,topMin=null;
+  rows.forEach(function(r){if(!cnt&&rir!=null)e1r=Math.max(e1r,e1rm(r.kg,(r.reps||0)+rir));
+    if(r.kg===top){topReps+=rowReps(r);topSets++;var x=r.reps;if(x!=null&&(topMin==null||x<topMin))topMin=x}});
+  return {top:top,reps:reps,e1:e1,e1r:e1r,rir:rir,topReps:topReps,topSets:topSets,topMin:topMin,vol:vol};
 }
-/* Against the previous time. With weights: strength is the best set's estimated max (Epley), work is kg × reps.
-   Within ±2.5% strength is the same (day-to-day noise), and then the work decides: 90×10/9/8 after
+/* Against the previous NORMAL time. With weights: strength is the best set's estimated max (Epley), work is kg × reps.
+   Up, whichever comes first: more reps at the same or a higher top weight (+1 is enough); e1RM with reps+RIR up 2%
+   (plain Epley when RIR is missing on either day); the weight went up with every top set inside the range; the day met
+   its target (o.met, with o.prog: the target asked for more than last time).
+   Otherwise within ±2.5% strength is the same (day-to-day noise), and then the work decides: 90×10/9/8 after
    90×11, 100×6, 110×4 is more work at the same strength — progress, not a 20 kg drop.
    A drop only when strength fell more than 5% without extra work, or the work fell 10% without extra strength.
-   Without weights or with a counterweight (lighter is harder): weight, then sets, then reps, as before. */
-var ST_SAME=0.025,ST_DROP=0.05,VOL_UP=0.05,VOL_DROP=0.10;
+   Without weights or with a counterweight (lighter is harder): weight, then sets, then reps, as before.
+   o: {ex: exercise (the range), met, prog} — all optional. */
+var ST_SAME=0.025,ST_DROP=0.05,VOL_UP=0.05,VOL_DROP=0.10,E1_UP=0.02;
 function pctTxt(x){return (x>0?'+':'−')+Math.round(Math.abs(x)*100)+'%'}
-function exStatus(c,p,cnt){
+function exStatus(c,p,cnt,o){
   if(!p)return {k:'new',t:'впервые'};
+  o=o||{};
   if(!cnt&&c.e1>0&&p.e1>0&&c.vol>0&&p.vol>0){
-    var de=c.e1/p.e1-1,dv=c.vol/p.vol-1,dvTxt='объём '+pctTxt(dv);
+    var ce=c.rir!=null&&p.rir!=null?c.e1r:c.e1,pe=c.rir!=null&&p.rir!=null?p.e1r:p.e1,
+        de=c.e1/p.e1-1,dr=ce/pe-1,dv=c.vol/p.vol-1,dvTxt='объём '+pctTxt(dv),at0=c.top>0?' с '+fmtN(c.top)+' кг':'';
+    var dt=c.topReps-p.topReps;
+    if(c.top>=p.top-0.005&&dt>=1)return {k:'up',t:'+'+plural(dt,'повтор','повтора','повторов')+at0};
+    if(dr>=E1_UP)return {k:'up',t:'сила '+pctTxt(dr)+(dv>=VOL_UP?', '+dvTxt:'')};
+    if(o.ex&&o.ex.repLo&&c.top>p.top&&c.topMin!=null&&c.topMin>=o.ex.repLo)return {k:'up',t:'+'+fmtN(c.top-p.top)+' кг'};
+    if(o.met&&o.prog)return {k:'up',t:'цель выполнена'};
     if(de>=ST_SAME)return {k:'up',t:'сила '+pctTxt(de)+(dv>=VOL_UP?', '+dvTxt:'')};
     if(dv>=VOL_UP&&de>-ST_DROP)return {k:'up',t:dvTxt+(de>-ST_SAME?', сила на уровне':', сила '+pctTxt(de))};
     if(de<=-ST_DROP&&dv<VOL_DROP)return {k:'down',t:'сила '+pctTxt(de)+(dv<=-VOL_UP?', '+dvTxt:'')};
@@ -1899,9 +2016,9 @@ function exStatus(c,p,cnt){
   if(c.top!=null&&p.top!=null&&c.top!==p.top){var d=c.top-p.top;return {k:(cnt?d<0:d>0)?'up':'down',t:(d>0?'+':'−')+fmtN(Math.abs(d))+' кг'+(cnt?' противовеса':'')}}
   var at=c.top>0?' с '+fmtN(c.top)+' кг':'',ds=c.top!=null?c.topSets-p.topSets:0;
   if(ds)return {k:ds>0?'up':'down',t:(ds>0?'+':'−')+plural(Math.abs(ds),'подход','подхода','подходов')+at};
-  var dr=(c.top!=null?c.topReps:c.reps)-(p.top!=null?p.topReps:p.reps);
-  if(dr>0)return {k:'up',t:'+'+plural(dr,'повтор','повтора','повторов')+at};
-  if(dr<0)return {k:'down',t:'−'+plural(-dr,'повтор','повтора','повторов')+at};
+  var dr2=(c.top!=null?c.topReps:c.reps)-(p.top!=null?p.topReps:p.reps);
+  if(dr2>0)return {k:'up',t:'+'+plural(dr2,'повтор','повтора','повторов')+at};
+  if(dr2<0)return {k:'down',t:'−'+plural(-dr2,'повтор','повтора','повторов')+at};
   return {k:'same',t:'как в прошлый раз'};
 }
 function wkStats(w){
@@ -1909,11 +2026,12 @@ function wkStats(w){
   var ex={},names=[],ton=0;
   w.rows.forEach(function(r){if(!ex[r.exercise]){ex[r.exercise]=[];names.push(r.exercise)}ex[r.exercise].push(r)});
   var list=names.map(function(n){
-    var rows=ex[n].sort(function(a,b){return a.setNo-b.setNo}),cnt=isCounter(n),h=exHist(n);
+    var rows=ex[n].sort(function(a,b){return a.setNo-b.setNo}),cnt=isCounter(n),h=exByName(n);
     if(!cnt)rows.forEach(function(r){ton+=(r.kg||0)*rowReps(r)});
-    var prev=prevSession(h,w.date),cur=exMetrics(rows,cnt),pm=prev?exMetrics(prev.sets,cnt):null;
+    var prev=prevSession(h,w.date),cur=exMetrics(rows,cnt),pm=prev?exMetrics(prev.sets,cnt):null,
+        mi=prev?metInfo(h,{date:w.date,sets:rows},prev):{},wm=sessMode(w.date,w.workout);
     var best=bestE1(h,w.date),th=historyList(h,isoAdd(w.date,1),6).reverse(),trend=th.map(function(x){var m=exMetrics(x.sets,cnt);return m.e1||m.reps});
-    return {name:n,rows:rows,prev:prev,cur:cur,st:exStatus(cur,pm,cnt),pr:!cnt&&!!prev&&best>0&&cur.e1>best+0.01,trend:trend,trendFrom:th.length?th[0].date:null,counter:cnt};
+    return {name:n,rows:rows,prev:prev,cur:cur,st:wm==='light'||wm==='deload'?{k:'same',t:wm==='light'?'лёгкий день':'разгрузка'}:exStatus(cur,pm,cnt,{ex:h,met:mi.met,prog:mi.prog}),pr:!cnt&&!!prev&&best>0&&cur.e1>best+0.01,trend:trend,trendFrom:th.length?th[0].date:null,counter:cnt};
   });
   var c={up:0,same:0,down:0,'new':0};list.forEach(function(x){c[x.st.k]++});
   return (w._st={list:list,ton:ton,sets:w.rows.length,count:c,prs:list.filter(function(x){return x.pr}).length});
@@ -2354,7 +2472,7 @@ function muscleVol(from,t){
    Blocks are 28 days from the program's date (the same calendar as the deload week) or, without one, from the first
    logged workout. blockStats(end) is plain numbers for the 28 days ending on `end` against the 28 before; the coach
    gets the same object and writes recommendations only: the program is changed by Сергей. */
-var BLK_DAYS=28,BLK_SHOW=14,BLK_SHORT={'Квадрицепсы':'Квадры','Ягодицы и бицепс бедра':'Зад бедра'};
+var BLK_DAYS=28,BLK_SHOW=14,BLK_SHORT={'Квадрицепсы':'Квадрицепс','Ягодицы и бицепс бедра':'Бицепс бедра'};
 function blkFirstDate(){var f=null;(S.boot.log||[]).forEach(function(r){if(r.date&&r.exercise&&r.setNo&&(f==null||r.date<f))f=r.date});return f}
 /* the last finished block's end date (null before the first block is over) */
 function blkLastEnd(today){
@@ -2374,18 +2492,29 @@ function blockStats(end){
     return {name:m.name,cur:c,prev:p,lo:mmLo(i),hi:mmHi(i),flag:c<mmLo(i)?'low':(c>mmHi(i)?'high':'')}});
   var all={},ex={};
   rows.forEach(function(r){var e=all[r.exercise]||(all[r.exercise]={});(e[r.date]=e[r.date]||[]).push(r)});
+  /* RIR is kept on the last set of an exercise in a session (capped at 4): it applies to every set of that session.
+     Epley on reps alone undercounts sets that stopped short of failure, so a set counts as reps+RIR reps. */
+  var rirOf={};
+  cur.forEach(function(r){var v=num(r.rir);if(v!=null)rirOf[r.exercise+'|'+r.date]=Math.max(0,Math.min(4,v))});
+  var usedRir=false;
   cur.forEach(function(r){var e=ex[r.exercise]||(ex[r.exercise]={sets:0,d:{}});e.sets++;
-    if(!isCounter(r.exercise)&&r.kg>0&&r.reps>0&&r.reps<=12){var v=e1rm(r.kg,r.reps);if(!(e.d[r.date]>=v))e.d[r.date]=v}});
+    if(isCounter(r.exercise)||!(r.kg>0&&r.reps>0))return;
+    var q=rirOf[r.exercise+'|'+r.date],eff=r.reps+(q||0);
+    if(eff>15)return;
+    if(q!=null)usedRir=true;
+    var v=e1rm(r.kg,eff);if(!(e.d[r.date]>=v))e.d[r.date]=v});
   var e1=Object.keys(ex).map(function(k){var ds=Object.keys(ex[k].d).sort();return {name:k,n:ds.length,sets:ex[k].sets,ds:ds,d:ex[k].d}})
     .filter(function(x){return x.n>=2}).sort(function(a,b){return b.n-a.n||b.sets-a.sets}).slice(0,6).map(function(x){
-      var a=x.d[x.ds[0]],b=x.d[x.ds[x.ds.length-1]];
+      /* best of the first two sessions against best of the last two: one odd day moves it less */
+      var k=Math.min(2,Math.floor(x.n/2)),best=function(l){return Math.max.apply(null,l.map(function(d){return x.d[d]}))};
+      var a=best(x.ds.slice(0,k)),b=best(x.ds.slice(-k));
       return {name:x.name,n:x.n,first:blkR1(a),last:blkR1(b),pct:Math.round((b/a-1)*100)}});
+  /* stall: the target was missed in each of the last 3 normal sessions (light, deload and substituted ones left out) */
   var stalled=[];
   Object.keys(ex).forEach(function(k){
-    var ds=Object.keys(all[k]).sort().reverse();if(ds.length<4)return; // newest first, three sessions and the one before them
-    var cnt=isCounter(k),m=ds.slice(0,4).map(function(d){return exMetrics(all[k][d],cnt)}),b=m[3],moved=false;
-    for(var i=0;i<3;i++)if(exStatus(m[i],b,cnt).k==='up'||(b.vol>0&&m[i].vol>=b.vol*(1+VOL_DROP)))moved=true;
-    if(!moved)stalled.push({name:k,sessions:3,last:ds[0]});
+    var h=exByName(k),list=Object.keys(all[k]).sort().reverse().map(function(d){var sets=all[k][d].slice().sort(function(a,b){return a.setNo-b.setNo});return {date:d,sets:sets,skip:skipSess(h,sets)}})
+      .filter(function(x){return !x.skip});
+    if(missedRun(h,list,3))stalled.push({name:k,sessions:3,last:list[0].date});
   });
   var planW=0,days=(S.boot.program&&S.boot.program.days)||{};
   Object.keys(days).forEach(function(d){(days[d]||[]).forEach(function(it){planW+=it.sets||0})});
@@ -2399,17 +2528,19 @@ function blockStats(end){
   var ms=(S.boot.measures||[]).filter(function(x){return x.date>=from&&x.date<=end});
   MEAS.forEach(function(m){var L=ms.filter(function(x){return x[m[0]]!=null});
     if(L.length>=2){var f=L[0][m[0]],l=L[L.length-1][m[0]];body.measures.push({key:m[0],name:m[1],from:blkR1(f),to:blkR1(l),delta:blkR1(l-f)})}});
-  return {end:end,from:from,weeks:W,ok:cur.length>0,muscles:muscles,e1rm:e1,stalled:stalled,adherence:adherence,body:body};
+  return {end:end,from:from,weeks:W,ok:cur.length>0,muscles:muscles,e1rm:e1,e1rmRir:usedRir,stalled:stalled,adherence:adherence,body:body};
 }
 function blkD(iso){return iso.slice(8)+'.'+iso.slice(5,7)}
 function blkSgn(d,u){return (d>0?'+':d<0?'−':'±')+fmtN(Math.abs(d))+(u||'')}
 function blkStatsHtml(st){
   var h='<div class="blk-l">Подходов в неделю</div><div class="blk-g">'+st.muscles.map(function(m){
-    var d=m.cur-m.prev,ar=m.prev>0&&Math.abs(d)>=1?(d>0?' ↑':' ↓'):'';
-    return '<div class="blk-m'+(m.flag?' '+m.flag:'')+'"><span>'+esc(BLK_SHORT[m.name]||m.name)+'</span><b>'+fmtN(m.cur)+ar+(m.flag?' <i>'+(m.flag==='low'?'мало':'много')+'</i>':'')+'</b></div>'}).join('')+'</div>';
+    var d=m.cur-m.prev,ar=m.prev>0&&Math.abs(d)>=1?(d>0?'↑':'↓'):'',nm=BLK_SHORT[m.name]||m.name,pc=function(v){return Math.max(0,Math.min(100,v/MM_MAX*100)).toFixed(1)+'%'};
+    var tt=m.name+': '+fmtN(m.cur)+' в неделю, зона '+m.lo+'–'+m.hi+(m.flag?' · '+(m.flag==='low'?'мало':'много'):'')+(m.prev>0?', было '+fmtN(m.prev):'');
+    return '<div class="blk-m'+(m.flag?' '+m.flag:'')+'" title="'+esc(tt)+'"><div class="blk-mh"><span>'+esc(nm)+'</span><b>'+fmtN(m.cur)+(ar?'<s>'+ar+'</s>':'')+'</b></div>'+
+      '<div class="blk-bar"><u style="left:'+pc(m.lo)+';width:'+pc(m.hi-m.lo)+'"></u>'+(m.cur>0?'<i style="width:'+(m.cur/MM_MAX*100>=1.5?pc(m.cur):'1.5%')+'"></i>':'')+'</div></div>'}).join('')+'</div>';
   if(st.e1rm.length)h+='<div class="blk-l">Оценка максимума (1ПМ)</div>'+st.e1rm.map(function(x){
-    return '<div class="blk-r"><span>'+esc(short(x.name))+'</span><em>'+fmtN(x.first)+' → '+fmtN(x.last)+' кг</em><span class="chip '+(x.pct>0?'up':x.pct<0?'down':'')+'">'+(x.pct>0?'+':x.pct<0?'−':'')+Math.abs(x.pct)+'%</span></div>'}).join('');
-  if(st.stalled.length)h+='<div class="blk-l">Застой · 3 занятия без прироста</div><div class="blk-t warn">'+st.stalled.map(function(x){return esc(short(x.name))}).join(', ')+'</div>';
+    return '<div class="blk-r"><span>'+esc(short(x.name))+'</span><em>'+fmtN(x.first)+' → '+fmtN(x.last)+' кг</em><span class="chip '+(x.pct>0?'up':x.pct<0?'down':'')+'">'+(x.pct>0?'+':x.pct<0?'−':'')+Math.abs(x.pct)+'%</span></div>'}).join('')+(st.e1rmRir?'<div class="blk-fn">с учётом запаса повторов (RIR)</div>':'');
+  if(st.stalled.length)h+='<div class="blk-l">Застой · цель не выполнена 3 занятия подряд</div><div class="blk-t warn">'+st.stalled.map(function(x){return esc(short(x.name))}).join(', ')+'</div>';
   var ad=st.adherence;
   h+='<div class="blk-l">Выполнение</div><div class="blk-t">Тренировок '+ad.sessions+' из '+ad.plannedSessions+(ad.plannedSets?' · подходов '+ad.sets+' из '+ad.plannedSets+' ('+ad.pct+'%)':' · подходов '+ad.sets)+'</div>';
   var bd=st.body,bl=[];
@@ -2418,10 +2549,26 @@ function blkStatsHtml(st){
   if(bl.length)h+='<div class="blk-l">Тело</div>'+bl.join('');
   return h;
 }
+var BLK_KIND={
+  deload:{l:'Разгрузка',c:'#7AA7FF',b:'rgba(122,167,255,.15)',ic:'<path d="M12 5v14M6 13l6 6 6-6"/>'},
+  volume:{l:'Объём',c:'#D4FF3A',b:'rgba(212,255,58,.13)',ic:'<path d="M12 5v14M5 12h14"/>'},
+  swap:{l:'Замена',c:'#FF7A33',b:'rgba(255,122,51,.15)',ic:'<path d="M7 8h11l-3-3M17 16H6l3 3"/>'},
+  reps:{l:'Повторы',c:'#B79CFF',b:'rgba(183,156,255,.15)',ic:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>'},
+  body:{l:'Тело',c:'#4FD1C5',b:'rgba(79,209,197,.14)',ic:'<path d="M3 9h18v6H3zM7 9v3M11 9v4M15 9v3"/>'},
+  other:{l:'Другое',c:'#A1A1AA',b:'rgba(255,255,255,.08)',ic:'<circle cx="12" cy="12" r="3"/>'}};
+/* numbers inside a chip are volt, the words stay grey */
+function blkChip(t){return '<span class="blk-c">'+String(t).split(/(\d+(?:[.,]\d+)?(?:[–-]\d+(?:[.,]\d+)?)?)/).map(function(p,i){return i%2?'<span>'+esc(p)+'</span>':esc(p)}).join('')+'</span>'}
+/* an item is {kind, head, chips, why}; answers cached before that are {what, why} */
+function blkItemHtml(it,i,n){
+  var k=BLK_KIND[it.kind]||BLK_KIND.other,head=it.head||it.what||'',cs=(it.chips||[]).filter(Boolean).slice(0,4);
+  return '<div class="blk-p" style="--kc:'+k.c+';--kb:'+k.b+'"><div class="blk-ph"><span class="blk-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+k.ic+'</svg>'+k.l+'</span><span class="blk-n">'+(i+1)+' / '+n+'</span></div>'+
+    '<b>'+esc(head)+'</b>'+(cs.length?'<div class="blk-cs">'+cs.map(blkChip).join('')+'</div>':'')+(it.why?'<span>'+esc(it.why)+'</span>':'')+'</div>';
+}
+function blkAiOld(d){return !!(d&&d.items&&d.items.length&&!d.items[0].head)}
 function blkAiHtml(end){
   var x=aiGet('block',end),d=x&&x.data;
-  if(d&&d.items&&d.items.length)return '<div class="blk-ai"><div class="ttl" style="-webkit-line-clamp:unset;font-size:17px">'+esc(d.title||'')+'</div>'+
-    '<div class="blk-l">Предложения на следующий блок</div>'+d.items.map(function(it){return '<div class="blk-p"><b>'+esc(it.what)+'</b><span>'+esc(it.why)+'</span></div>'}).join('')+
+  if(d&&d.items&&d.items.length)return '<div class="blk-ai"><div class="blk-hero">'+esc(d.title||'')+'</div>'+
+    '<div class="blk-l">Предложения на следующий блок</div>'+d.items.map(function(it,i){return blkItemHtml(it,i,d.items.length)}).join('')+
     '<div class="note-s" style="margin-top:12px">Это рекомендации: программу меняешь ты.</div></div>';
   if(S.aiBusy.block)return '<div class="wait" style="margin-top:14px"><i></i>Тренер разбирает блок — это до минуты</div>';
   if(S.aiErr.block)return '<div class="co-err"><span class="tx muc">Не ответил: '+esc(S.aiErr.block)+'.</span><button class="btn2" data-act="ai-retry-block">Повторить</button></div>';
@@ -2429,17 +2576,18 @@ function blkAiHtml(end){
 }
 function blkCardHtml(){
   if(!S.boot||!(S.boot.log||[]).length)return '';
-  var end=S.blkEnd||blkDueEnd(),btn='<button class="btn2 blk-b" data-act="blk-open">Разобрать последние 4 недели</button>';
+  var end=S.blkEnd||blkDueEnd(),btn='<button class="btn2 volt blk-b" data-act="blk-open">Разобрать последние 4 недели</button>';
   if(!end)return btn;
   var st=blockStats(end);
-  if(!st.ok)return S.blkEnd?'<div class="glass blk"><div class="note-s" style="margin:0">За эти 4 недели нет записанных подходов — разбирать нечего.</div><button class="btn2 blk-b" data-act="blk-close">Закрыть</button></div>':btn;
+  if(!st.ok)return S.blkEnd?'<div class="glass blk"><div class="note-s" style="margin:0">За эти 4 недели нет записанных подходов — разбирать нечего.</div><button class="btn2 ghost blk-b" data-act="blk-close">Закрыть</button></div>':btn;
   return '<div class="glass ai coach blk"><div class="co-h"><span class="co-mark"><i>'+CO_IC+'</i></span><span class="co-t"><b>Итоги блока</b><span>'+blkD(st.from)+' – '+blkD(end)+' · 4 недели</span></span>'+
     (S.blkEnd?'<button class="ms-lk blk-x" data-act="blk-close">Свернуть</button>':'')+'</div>'+blkStatsHtml(st)+(aiOn()?blkAiHtml(end):'')+'</div>'+(S.blkEnd?'':btn);
 }
 /* ask the coach once per block end date (the server keeps the answer, so asking again is free) */
 function aiBlockMaybe(){
   if(!aiOn()||!S.boot)return;
-  var end=S.blkEnd||blkDueEnd();if(!end||aiGet('block',end)||S.aiErr.block||S.aiBusy.block)return;
+  var end=S.blkEnd||blkDueEnd();if(!end)return;
+  var have=aiGet('block',end);if((have&&!blkAiOld(have.data))||S.aiErr.block||S.aiBusy.block)return; // an old {what, why} answer still shows, but a new one is asked for
   var st=blockStats(end);if(!st.ok)return;
   aiRequest('block','blockReview',{end:end,stats:st});
 }
@@ -3686,7 +3834,7 @@ function exPage(ex,i,total){
   h+='<h2 class="ex-name">'+esc(short(ex.name))+'</h2>'+(ex.was?'<div class="ex-was">вместо «'+esc(short(ex.was))+'» · своя история</div>':'');
   h+='<div class="ex-meta"><span><b>'+ex.sets+' × '+esc(ex.reps)+'</b> повторов</span><span>отдых '+esc(ex.rest.replace(/ после пары/,''))+'</span>'+(ex.dumbbell?'<span class="tg">вес одной гантели</span>':'')+(ex.addedWeight?'<span class="tg">добавочный вес</span>':'')+(ex.counter?'<span class="tg">противовес</span>':'')+(ex.unilateral?'<span class="tg">левая и правая отдельно</span>':'')+'</div>';
   h+=modeBar();
-  h+='<div class="last"><div class="k">'+(prev?'Прошлый раз, '+fmtShort(prev.date):'Прошлый раз')+'</div><div class="v">'+(prev?esc(setsStr(prev.sets)):'Нет записей')+'</div>'+(tg&&tg.goal&&s.coach?'<div class="tgt">Сегодня'+(tg.ai?' · тренер':'')+': '+esc(tg.goal)+'</div>':'')+(tg?'<div class="s">'+esc(tg.text)+'</div>':'')+'</div>';
+  h+='<div class="last"><div class="k">'+(prev?'Прошлый раз, '+fmtShort(prev.date)+(prev.newer?' · обычный день':''):'Прошлый раз')+'</div><div class="v">'+(prev?esc(setsStr(prev.sets)):'Нет записей')+'</div>'+(tg&&tg.goal&&s.coach?'<div class="tgt">Сегодня'+(tg.ai?' · тренер':'')+': '+esc(tg.goal)+'</div>':'')+(tg?'<div class="s">'+esc(tg.text)+'</div>':'')+(tg&&tg.min&&tg.sets?'<div class="s">Это минимум: если идёт — делай больше, оставляя 1–2 в запасе.</div>':'')+'</div>';
   h+='<div class="sets'+(ex.unilateral?' uni':'')+'"><div class="sets-h"><div>#</div><div>кг</div>'+(ex.unilateral?'<div>Левая</div><div>Правая</div>':'<div>Повторы</div>')+'<div></div></div>';
   var wc=wuCount(ex),wn=wuNext(ex);
   for(var k=1;k<=wc;k++)h+=warmRow(ex,k,k===wn,wc);
@@ -4221,8 +4369,8 @@ function openDetail(exId,dayHint){
   h+='<h3 style="margin-top:18px">'+esc(ex.name)+'</h3>';
   h+=techHtml(ex);
   h+='<dl class="kv"><dt>План</dt><dd>'+ex.sets+' × '+esc(ex.reps)+', отдых '+esc(ex.rest)+'</dd><dt>Мышцы</dt><dd>'+esc(ex.group)+(c.secondary?', '+esc(c.secondary):'')+'</dd>'+(c.equipment?'<dt>Снаряд</dt><dd>'+esc(c.equipment)+'</dd>':'')+(c.weightMeaning?'<dt>Вес</dt><dd>'+esc(c.weightMeaning)+'</dd>':'')+(ex.note?'<dt>Важно</dt><dd>'+esc(ex.note)+'</dd>':'')+'</dl>';
-  var hl=historyList(ex,before,4);
-  h+='<div class="h-sub">История</div>'+(hl.length?hl.map(function(x){return '<div class="hist-row"><span>'+fmtShort(x.date)+'</span><span>'+esc(setsStr(x.sets))+'</span></div>'}).join(''):'<div class="sub" style="padding:8px 0">Пока нет записей</div>');
+  var hl=historyList(ex,before,4,'all');
+  h+='<div class="h-sub">История</div>'+(hl.length?hl.map(function(x){var m=sessMode(x.date,x.sets[0].workout);return '<div class="hist-row"><span>'+fmtShort(x.date)+(m==='light'?' · лёгкий':m==='deload'?' · разгрузка':'')+'</span><span>'+esc(setsStr(x.sets))+'</span></div>'}).join(''):'<div class="sub" style="padding:8px 0">Пока нет записей</div>');
   h+='<div style="height:18px"></div><button class="cta ghost" data-act="close-sheet">Понятно</button>';
   openSheet(h);
 }
@@ -4256,17 +4404,27 @@ function saveFinish(endAt){
   if(t.done===0){toast('Нет ни одного выполненного подхода','bad');return}
   if(!s.feeling){toast('Выбери самочувствие после');var f=$('#pg-finish .choices');if(f){var pg=$('#pg-finish');pg.scrollTo({top:f.offsetTop-80,behavior:'smooth'})}return}
   var fm=$('#f-min');s.minutes=num(endAt&&!s.minutesTouched&&!s.backfill?Math.max(1,Math.round((endAt-s.startedAt)/60000)):fm?fm.value:minutesNow());var fn=$('#f-notes');s.comment=(fn?fn.value:s.comment||'').trim();
-  enqueue('finishSession',{date:s.date,workout:s.workout,setsDone:t.done,setsPlanned:t.planned,minutes:s.minutes,energy:s.energy||'',feeling:s.feeling,notes:[coachLine(s),wuLine(s),s.comment].filter(String).join('; ')});
+  // the day mode and substitutions go to the «Сессии» note, so every logged session knows how it was planned
+  var mode=s.backfill?'normal':(s.coach&&s.coach.mode)||'normal',subs=exList().filter(function(x){return x.was&&doneSets(x).length}).map(function(x){return x.name});
+  noteSession(s,t,mode,subs);
+  enqueue('finishSession',{date:s.date,workout:s.workout,setsDone:t.done,setsPlanned:t.planned,minutes:s.minutes,energy:s.energy||'',feeling:s.feeling,mode:mode,backfill:!!s.backfill,subs:subs,notes:[coachLine(s),wuLine(s),s.comment].filter(String).join('; ')});
   flushNow();
   S.fin.push(s.date+'|'+s.workout);S.fin=S.fin.slice(-30);lsSet(LS.fin,S.fin);
   S.lastDone={report:report(),totals:t,minutes:s.minutes,date:s.date,workout:s.workout,prs:prList()};lsSet(LS.last,S.lastDone);
   stopRest();S.session=null;saveSession();S.view='done';render();letSleep();
 }
+/* the finished session as the next bootstrap will return it, so targets stop using a light day as the baseline at once */
+function noteSession(s,t,mode,subs){
+  var ss=S.boot.sessions||(S.boot.sessions=[]),x=null;
+  ss.forEach(function(y){if(y.date===s.date&&y.workout===s.workout)x=y});
+  if(!x){x={date:s.date,uuid:'',kind:'Силовая',workout:s.workout,sets:t.done,minutes:s.minutes};ss.push(x)}
+  x.mode=mode;x.backfill=!!s.backfill;x.subs=subs;S._wl=null;lsSet(LS.boot,S.boot);
+}
 /* how the day was planned, for the sheet and the report */
 function coachLine(s){
   var c=s.coach;if(!c||s.backfill)return '';
   var p=[];if(c.feel)p.push('самочувствие — '+CI_FEEL[c.feel]);if(c.night!=null)p.push('сон ночью '+fmtN(Math.round(c.night*10)/10)+' ч');
-  return ({light:'лёгкий день',push:'сильный день'}[c.mode]||'обычный день')+(c.ai?', план ИИ-тренера':'')+(c.manual?' (выбран вручную)':'')+(p.length?' — '+p.join(', '):'');
+  return ({light:'лёгкий день',push:'сильный день',deload:'разгрузка'}[c.mode]||'обычный день')+(c.ai?', план ИИ-тренера':'')+(c.manual?' (выбран вручную)':'')+(p.length?' — '+p.join(', '):'');
 }
 function prList(){var out=[];exList().forEach(function(ex){var best=bestE1(ex,S.session.date),top=0,txt='';doneSets(ex).forEach(function(n){var o=setObj(ex,n),r=repsOf(ex,o),v=e1rm(num(o.kg),r);if(v>top){top=v;txt=fmtN(num(o.kg))+' × '+r}});if(best>0&&top>best)out.push(short(ex.name)+' — '+txt)});return out}
 function report(){
