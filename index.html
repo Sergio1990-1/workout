@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="ui-glass">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -983,6 +983,50 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .sd-goal{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mu)}
 .sd-goal b{font-family:var(--d);font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--volt);text-shadow:0 0 18px rgba(212,255,58,.3)}
 .sd-goal b small{font-family:var(--f);font-size:13px;color:var(--mu);margin:0 4px 0 2px;text-shadow:none}
+/* ===== «Стекло» (Dec 2026). The whole look hangs on the ui-glass class of <html>: remove it to get the classic design back.
+   Cards stay translucent without blur (the glow behind them is smooth, blur would add nothing but cost); real blur only
+   where content scrolls underneath: the floating tab bar, the start button, sheets, the workout bars. ===== */
+.tab-ind{display:none}
+.ui-glass{--bg:#08080A;--s1:rgba(255,255,255,.055);--s2:rgba(255,255,255,.08);--s3:rgba(255,255,255,.13);--line:rgba(255,255,255,.09)}
+.ui-glass body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 38% at 92% 4%,rgba(255,122,51,.40),transparent 70%),radial-gradient(55% 34% at 2% 46%,rgba(122,167,255,.26),transparent 70%),radial-gradient(70% 40% at 72% 98%,rgba(212,255,58,.22),transparent 70%)}
+.ui-glass #app{position:relative;z-index:1}
+.ui-glass .glass,.ui-glass .card,.ui-glass .lux{background:rgba(255,255,255,.06);border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.10)}
+.ui-glass .lux{background:radial-gradient(120% 90% at 105% -10%,rgba(255,122,51,.24),transparent 52%),radial-gradient(90% 80% at -10% 110%,rgba(212,255,58,.12),transparent 58%),rgba(255,255,255,.06)}
+.ui-glass .glass:before{background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 45%,rgba(255,255,255,.10))}
+.ui-glass .glass .glass,.ui-glass .glass .card,.ui-glass .card .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ui-glass .tile{background:rgba(255,255,255,.07)}
+.ui-glass .btn2.ghost{background:rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ui-glass .goalline span{background:none}
+.ui-glass .co-mark i{background:#141416}
+/* tab bar: a floating glass capsule; the selected tab gets a light glass lens that slides between tabs */
+.ui-glass .tabbar{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) - 4px);z-index:5;border:0;border-radius:32px;padding:5px;gap:0;
+  background:rgba(26,26,30,.55);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.07)}
+.ui-glass.in-app .tabbar,.ui-glass .in-app .tabbar{padding-bottom:5px}
+.ui-glass .tabbar button{position:relative;z-index:1;height:54px;padding:0;justify-content:center;gap:4px;min-width:0;color:rgba(255,255,255,.62);transition:color .3s}
+.ui-glass .tabbar button.on{color:var(--volt)}
+.ui-glass .tabbar button span{display:block;max-width:100%;padding:0 2px;overflow:visible}
+.ui-glass .tab-ind{display:block;position:absolute;z-index:0;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/5);border-radius:27px;
+  transform:translateX(calc(var(--i,0)*100%));transition:transform .45s cubic-bezier(.3,1.25,.4,1);
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 .5px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.28)}
+.ui-glass .tab-ind:after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:2px;border-radius:2px;background:var(--volt);box-shadow:0 0 10px rgba(212,255,58,.7)}
+@media (max-width:380px){.ui-glass .tabbar button{font-size:10.5px;letter-spacing:-.02em}}
+.ui-glass #home-scroll .pad{padding-bottom:92px}
+/* the start button on Тренировки floats in its own glass panel just above the tab bar */
+.ui-glass .screen:has(#home-cta) #home-scroll .pad{padding-bottom:var(--cta-room,190px)}
+.ui-glass .bottom.tabbed{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 66px);z-index:4;padding:10px;border-radius:26px;
+  background:rgba(22,22,26,.6);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07)}
+.ui-glass .bottom.tabbed:before{display:none}
+/* workout screen: its head and bottom bar sit beside the list, not over it, so they only need to let the glow through */
+.ui-glass .w-head{background:none}
+.ui-glass .bottom{background:rgba(8,8,10,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.ui-glass .bottom:before{display:none}
+.ui-glass .sheet{background:rgba(22,22,25,.80);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ui-glass .toast:not(.volt):not(.bad){background:rgba(244,244,245,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ui-glass .ptr{background:rgba(40,40,44,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 </style>
 </head>
 <body>
@@ -2401,9 +2445,12 @@ var TAB_IC={
 };
 var TABS=[['today','Сегодня'],['train','Тренировки'],['food','Питание'],['sleep','Сон'],['coach','Тренер']];
 function tabbarHtml(){
-  return '<nav class="tabbar" role="tablist">'+TABS.map(function(t){var on=S.tab===t[0];
+  // the lens starts under the tab left last time and slides to the new one (see tabIndGo)
+  var i=0;TABS.forEach(function(t,k){if(t[0]===S.tab)i=k});var p=S.tabInd==null?i:S.tabInd;S.tabInd=i;
+  return '<nav class="tabbar" role="tablist"><i class="tab-ind" aria-hidden="true" style="--i:'+p+'" data-to="'+i+'"></i>'+TABS.map(function(t){var on=S.tab===t[0];
     return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-act="tab" data-tab="'+t[0]+'">'+TAB_IC[t[0]]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>';
 }
+function tabIndGo(){var e=$('.tab-ind');if(e&&e.dataset.to!==e.style.getPropertyValue('--i'))requestAnimationFrame(function(){requestAnimationFrame(function(){e.style.setProperty('--i',e.dataset.to)})})}
 function openTab(t){if(!TAB_IC[t])return;S.tab=t;S.view='home';render()}
 function renderHome(){
   if(!TAB_IC[S.tab])S.tab='today';
@@ -2414,7 +2461,8 @@ function renderHome(){
   var cta=S.tab==='train'; // the start button lives on Тренировки only; on Today it took the screen's space
   $('#app').innerHTML='<div class="screen">'+ptrHtml()+'<div class="scroll" id="home-scroll"><div class="pad">'+body+'<div style="height:28px"></div></div></div>'+
     (cta?'<div class="bottom tabbed" id="home-cta">'+homeCta()+'</div>':'')+tabbarHtml()+'</div>';
-  S.homeTab=S.tab;
+  S.homeTab=S.tab;tabIndGo();
+  var hc=$('#home-cta'),hsc=$('#home-scroll');if(hc&&hsc)hsc.style.setProperty('--cta-room',(hc.offsetHeight+90)+'px'); // the list ends above the floating start panel
   var car=$('#car');
   if(car){snapCar(false);car.addEventListener('scroll',function(){clearTimeout(car._t);car._t=setTimeout(onCarStop,90)},{passive:true})}
   var hs=$('#home-scroll');if(hs){hs.scrollTop=S.tabTop[S.tab]||0;ptrBind(hs)}
