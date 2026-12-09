@@ -727,8 +727,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 
 /* ===== tabs: «Сегодня», Тренировки, Питание, Сон, Тренер ===== */
 .tabbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px var(--sb);background:rgba(14,14,16,.96);border-top:1px solid var(--line);position:relative;z-index:2}
-/* inside the app the web view already stops above the home indicator: no extra gap under the tabs */
-.in-app .tabbar{padding-bottom:2px}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 0;font-size:11px;font-weight:600;color:var(--mu2);letter-spacing:-.01em;white-space:nowrap}
 .tabbar svg{width:24px;height:24px}
 .tabbar button.on{color:var(--volt)}
@@ -1003,7 +1001,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ui-glass .tabbar{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) - 4px);z-index:5;border:0;border-radius:32px;padding:5px;gap:0;
   background:rgba(26,26,30,.55);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
   box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.07)}
-.ui-glass.in-app .tabbar,.ui-glass .in-app .tabbar{padding-bottom:5px}
 .ui-glass .tabbar button{position:relative;z-index:1;height:54px;padding:0;justify-content:center;gap:4px;min-width:0;color:rgba(255,255,255,.62);transition:color .3s}
 .ui-glass .tabbar button.on{color:var(--volt)}
 .ui-glass .tabbar button span{display:block;max-width:100%;padding:0 2px;overflow:visible}
@@ -1014,6 +1011,8 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ui-glass .tab-ind:after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:2px;border-radius:2px;background:var(--volt);box-shadow:0 0 10px rgba(212,255,58,.7)}
 @media (max-width:380px){.ui-glass .tabbar button{font-size:10.5px;letter-spacing:-.02em}}
 .ui-glass #home-scroll .pad{padding-bottom:92px}
+/* the list fades out behind the floating tab bar instead of showing through under it; the glow stays */
+.ui-glass #home-scroll{-webkit-mask-image:linear-gradient(to top,transparent calc(var(--sb) + 8px),#000 calc(var(--sb) + 84px));mask-image:linear-gradient(to top,transparent calc(var(--sb) + 8px),#000 calc(var(--sb) + 84px))}
 /* the start button on Тренировки floats in its own glass panel just above the tab bar */
 .ui-glass .screen:has(#home-cta) #home-scroll .pad{padding-bottom:var(--cta-room,190px)}
 .ui-glass .bottom.tabbed{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 66px);z-index:4;padding:10px;border-radius:26px;
