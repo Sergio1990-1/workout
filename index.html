@@ -645,7 +645,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .bar-load:after{content:"";display:block;width:40%;height:100%;background:var(--volt);animation:ld 1s infinite ease-in-out}
 @keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 .loading:has(.boot){overflow:hidden}
-/* launch «Кино-титр»: flare, plate rises from shadow in front of three thick 3D rings (countdown), parallax sway, letter-by-letter title */
+/* launch «Кино-титр» (paused by .wait until the app script has run, so it plays from the start): flare, plate rises from shadow in front of three thick 3D rings (countdown), parallax sway, letter-by-letter title */
 .bA3-splash{position:relative;display:flex;flex-direction:column;align-items:center}
 .bA3-stage{position:relative;width:330px;height:350px;perspective:1000px;perspective-origin:50% 45%}
 .bA3-halo{position:absolute;left:50%;top:165px;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,255,58,.14),rgba(122,167,255,.07) 60%,transparent);animation:bA3hi 1.6s both,bA3hh .7s 1.3s ease-out,bA3hp 4.4s 2.1s ease-in-out infinite}
@@ -653,13 +653,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .bA3-floor:after{content:"";position:absolute;left:18%;right:18%;top:22%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,255,58,.28),transparent)}
 .bA3-emb{position:absolute;left:0;top:0;width:330px;height:330px;transform-style:preserve-3d;animation:bA3cam 1.4s cubic-bezier(.2,.8,.2,1) both}
 .bA3-rs{position:absolute;left:-15px;top:-15px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle closest-side,transparent 52%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.3) 65%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.3) 75%,rgba(0,0,0,.65) 80%,transparent 90%);transform:translateZ(-8px) translateY(10px);animation:bA3rsa .8s 1s ease-out backwards}
-.bA3-rings{position:absolute;left:0;top:0;width:330px;height:330px;overflow:visible}
-.bA3-r use{fill:none;stroke-linecap:round}
-.bA3-r .a{stroke-dasharray:100 100;animation:bA3ar .55s var(--d) cubic-bezier(.5,0,.2,1) backwards}
-.bA3-r .tr{stroke:rgba(255,255,255,.05);stroke-width:15;animation:bA3tk .4s var(--d) backwards}
-.bA3-r .fl{stroke:#fff;stroke-width:18;opacity:0;animation:bA3fh .55s calc(var(--d) + .55s) ease-out backwards}
-.bA3-r .tip{opacity:0;transform-origin:165px 165px;animation:bA3tp .55s var(--d) cubic-bezier(.5,0,.2,1) both,bA3tq .55s var(--d) linear both}
-.bA3-r .gl{opacity:0;transform-origin:165px 165px;animation:bA3gl 6.3s var(--gd) cubic-bezier(.45,0,.55,1) infinite}
 .bA3-ps{position:absolute;left:62px;top:70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.55) 58%,transparent);transform:translateZ(10px) translate(16px,22px);animation:bA3pso 1s .3s ease-out backwards,bA3pss 7s 2.2s infinite backwards}
 .bA3-pl{position:absolute;left:77px;top:77px;width:176px;height:176px;perspective:900px;transform:translateZ(14px)}
 .bA3-up{position:absolute;inset:0;transform-style:preserve-3d;animation:bA3up 1s .1s cubic-bezier(.2,.8,.2,1) both,bA3hit .5s 1.3s cubic-bezier(.3,1.6,.5,1)}
@@ -687,11 +680,11 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 @keyframes bA3cam{from{transform:scale(.93)}}
 @keyframes bA3rsa{from{opacity:0}}@keyframes bA3pso{from{opacity:0}}
 @keyframes bA3pss{0%,62%,83%,100%{transform:translateZ(10px) translate(16px,22px) scaleX(1)}75%,90%{transform:translateZ(10px) translate(16px,22px) scaleX(.2)}}
-@keyframes bA3ar{from{stroke-dashoffset:100}}@keyframes bA3tk{from{opacity:0}}
-@keyframes bA3fh{from{opacity:0}30%{opacity:.9}to{opacity:0}}
-@keyframes bA3tp{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes bA3tq{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
-@keyframes bA3gl{0%{transform:rotate(0);opacity:0}6%{opacity:.9}40%{opacity:.9}46%,100%{transform:rotate(330deg);opacity:0}}
+
+
+
+
+
 @keyframes bA3up{from{transform:translateY(54px) scale(.88)}}
 @keyframes bA3hit{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes bA3hh{0%{opacity:1}25%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
@@ -699,9 +692,34 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 @keyframes bA3sp{0%,62%{transform:rotateY(0);animation-timing-function:cubic-bezier(.5,0,.3,1)}100%{transform:rotateY(360deg)}}
 @keyframes bA3sh{from{opacity:1}}@keyframes bA3rl{from{opacity:0}}
 @keyframes bA3fx{0%{transform:translateZ(60px) translateX(-62%) scaleX(.7);opacity:0;animation-timing-function:cubic-bezier(.4,.1,.3,1)}2%{opacity:1}9%{opacity:1}11%,100%{transform:translateZ(60px) translateX(62%) scaleX(1.15);opacity:0}}
-@keyframes bA3L{from{opacity:0;transform:translateY(12px) scale(1.3);filter:blur(5px);color:#fff;text-shadow:0 0 22px rgba(255,255,255,.95)}50%{opacity:1;filter:blur(0);color:#fff;text-shadow:0 0 16px rgba(255,255,255,.8)}to{color:var(--fc);text-shadow:0 0 0 rgba(255,255,255,0)}}
+@keyframes bA3L{from{opacity:0;transform:translateY(12px) scale(1.3);filter:blur(5px)}}
 @keyframes bA3lw{0%,14%,100%{color:var(--fc);text-shadow:0 0 0 rgba(212,255,58,0)}7%{color:#fff;text-shadow:0 0 14px rgba(212,255,58,.9)}}
-@media (prefers-reduced-motion:reduce){.bA3-splash *{animation:none!important}.bA3-fl,.bA3-sh,.bA3-r .gl{display:none}}
+@media (prefers-reduced-motion:reduce){.bA3-splash *{animation:none!important}.bA3-fl,.bA3-sh,.bA3-gl,.bA3-tp,.bA3-fx{display:none}.bA3-fin{opacity:1}}
+.bA3-splash.wait,.bA3-splash.wait *,.bA3-splash.wait *:before,.bA3-splash.wait *:after{animation-play-state:paused!important}
+.bA3-rings{position:absolute;left:0;top:0;width:330px;height:330px;--t:.56s}
+.bA3-rg{position:absolute;left:calc(165px - var(--s)/2);top:calc(165px - var(--s)/2);width:var(--s);height:var(--s)}
+.bA3-rg svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.bA3-tr{position:absolute;inset:0;opacity:.07;animation:bA3fi .4s var(--d) backwards}
+.bA3-h{position:absolute;top:0;width:50%;height:100%;overflow:hidden;visibility:hidden}.bA3-hr{left:50%;animation:bA3on calc(var(--t) + .35s) var(--d)}.bA3-hl{left:0;animation:bA3on calc(var(--t)/2 + .35s) calc(var(--d) + var(--t)/2)}
+.bA3-ro{position:absolute;top:0;width:200%;height:100%;transform-origin:50% 50%}
+.bA3-hr .bA3-ro{left:-100%;animation:bA3half calc(var(--t)/2) var(--d) cubic-bezier(.55,0,1,.45) both}
+.bA3-hl .bA3-ro{left:0;animation:bA3half calc(var(--t)/2) calc(var(--d) + var(--t)/2) cubic-bezier(0,.55,.45,1) both}
+.bA3-cut{position:absolute;top:0;width:50%;height:100%;overflow:hidden}.bA3-hr .bA3-cut{left:0}.bA3-hl .bA3-cut{left:50%}
+.bA3-cut svg{width:200%}.bA3-hl .bA3-cut svg{left:-100%}
+.bA3-fin{position:absolute;inset:0;animation:bA3fi .3s calc(var(--d) + var(--t) - .05s) backwards}
+.bA3-fx{position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 9px rgba(255,255,255,.9) inset,0 0 18px 4px rgba(255,255,255,.55);-webkit-mask-image:radial-gradient(circle closest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));mask-image:radial-gradient(circle closest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));opacity:0;animation:bA3fh .55s calc(var(--d) + var(--t)) ease-out backwards}
+.bA3-tp,.bA3-gl{position:absolute;inset:0;opacity:0}
+.bA3-tp i,.bA3-gl i{position:absolute;left:50%;top:8px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(closest-side,#fff,var(--c) 32%,transparent)}
+.bA3-gl i{width:24px;height:24px;margin:-12px 0 0 -12px}
+.bA3-tp{animation:bA3tp var(--t) var(--d) both,bA3tq var(--t) var(--d) linear both}
+.bA3-gl{animation:bA3gl 6.3s var(--gd) cubic-bezier(.45,0,.55,1) infinite}
+@keyframes bA3on{0%,100%{visibility:visible}}
+@keyframes bA3half{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+@keyframes bA3fi{from{opacity:0}}
+@keyframes bA3fh{from{opacity:0}30%{opacity:.9}to{opacity:0}}
+@keyframes bA3tp{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}50%{transform:rotate(180deg);animation-timing-function:cubic-bezier(0,.55,.45,1)}100%{transform:rotate(360deg)}}
+@keyframes bA3tq{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes bA3gl{0%{transform:rotate(0);opacity:0}6%{opacity:.9}40%{opacity:.9}46%,100%{transform:rotate(330deg);opacity:0}}
 #app.reveal>.screen{animation:breveal .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes breveal{from{opacity:0;transform:translateY(12px) scale(.985)}}
 @media (prefers-reduced-motion:reduce){.boot *,.boot:before,#app.reveal>.screen{animation:none!important}}
@@ -894,6 +912,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .alc-streak small{display:block;color:var(--mu2);font-size:12px}
 @media (prefers-reduced-motion:reduce){.alc-row .fl{animation:none}}
 .hab-done{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--tx2);padding:14px 18px}
+.hab-fx{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--mu)}
 .hab-ok{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--volt-dim);color:var(--volt)}
 .hab-ok svg{width:16px;height:16px}
 /* morning check-in: the orb sits on a 5×5 grid, --x mood and --y strength (0 top) in 0..1; --m keeps it inside */
@@ -967,7 +986,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 </style>
 </head>
 <body>
-<div id="app"><div class="loading"><div class="boot bA3-splash"><div class="bA3-stage"><div class="bA3-halo"></div><div class="bA3-floor"></div><div class="bA3-emb"><div class="bA3-rs"></div><svg class="bA3-rings" viewBox="0 0 330 330" aria-hidden="true"><defs><path id="bA3pb" pathLength="100" d="M165 21A144 144 0 0 1 165 309A144 144 0 0 1 165 21"/><linearGradient id="bA3gb" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#24408f"/><stop offset=".55" stop-color="#7AA7FF"/><stop offset="1" stop-color="#EAF1FF"/></linearGradient><radialGradient id="bA3kb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#7AA7FF" stop-opacity=".9"/><stop offset="1" stop-color="#7AA7FF" stop-opacity="0"/></radialGradient><path id="bA3po" pathLength="100" d="M165 39A126 126 0 0 1 165 291A126 126 0 0 1 165 39"/><linearGradient id="bA3go" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#a83a0c"/><stop offset=".55" stop-color="#FF7A33"/><stop offset="1" stop-color="#FFD8B5"/></linearGradient><radialGradient id="bA3ko"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FF7A33" stop-opacity=".9"/><stop offset="1" stop-color="#FF7A33" stop-opacity="0"/></radialGradient><path id="bA3pv" pathLength="100" d="M165 57A108 108 0 0 1 165 273A108 108 0 0 1 165 57"/><linearGradient id="bA3gv" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#7d9a14"/><stop offset=".55" stop-color="#D4FF3A"/><stop offset="1" stop-color="#F8FFD0"/></linearGradient><radialGradient id="bA3kv"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#D4FF3A" stop-opacity=".9"/><stop offset="1" stop-color="#D4FF3A" stop-opacity="0"/></radialGradient><linearGradient id="bA3hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="bA3face" viewBox="0 0 200 200"><radialGradient id="bA3fg" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#43464d"/><stop offset=".6" stop-color="#202125"/><stop offset="1" stop-color="#0e0f11"/></radialGradient><radialGradient id="bA3hb" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#3d4046"/><stop offset="1" stop-color="#17181b"/></radialGradient><linearGradient id="bA3mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FFC4"/><stop offset=".5" stop-color="#D4FF3A"/><stop offset="1" stop-color="#9bbd1a"/></linearGradient><circle cx="100" cy="100" r="100" fill="url(#bA3fg)"/><circle cx="100" cy="100" r="93" fill="none" stroke="#D4FF3A" stroke-opacity=".55" stroke-width="1.6"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="6" stroke-dasharray="2 8.17"/><circle cx="100" cy="100" r="66" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2"/><circle cx="100" cy="100" r="67.5" fill="none" stroke="#fff" stroke-opacity=".1"/><circle cx="100" cy="100" r="56" fill="url(#bA3hb)" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="#000" opacity=".6" transform="translate(2.5 3.5)"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="#fff" opacity=".3" transform="translate(-1 -1.5)"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="url(#bA3mg)"/></symbol></defs><g class="bA3-r" style="--i:0;--d:0.4s;--gd:2.3s"><use href="#bA3pb" class="tr"/><use href="#bA3pb" class="a" stroke="#16255a" stroke-width="15"/><use href="#bA3pb" class="a" stroke="url(#bA3gb)" stroke-width="11"/><use href="#bA3pb" class="a" stroke="#d8e6ff" stroke-width="4" opacity=".45"/><use href="#bA3pb" class="a" stroke="url(#bA3hl)" stroke-width="1.8"/><use href="#bA3pb" class="fl"/><g class="tip"><circle cx="165" cy="21" r="17" fill="url(#bA3kb)"/></g><g class="gl"><circle cx="165" cy="21" r="11" fill="url(#bA3kb)"/></g></g><g class="bA3-r" style="--i:1;--d:0.58s;--gd:3.2s"><use href="#bA3po" class="tr"/><use href="#bA3po" class="a" stroke="#4f1c06" stroke-width="15"/><use href="#bA3po" class="a" stroke="url(#bA3go)" stroke-width="11"/><use href="#bA3po" class="a" stroke="#ffe0c4" stroke-width="4" opacity=".45"/><use href="#bA3po" class="a" stroke="url(#bA3hl)" stroke-width="1.8"/><use href="#bA3po" class="fl"/><g class="tip"><circle cx="165" cy="39" r="17" fill="url(#bA3ko)"/></g><g class="gl"><circle cx="165" cy="39" r="11" fill="url(#bA3ko)"/></g></g><g class="bA3-r" style="--i:2;--d:0.76s;--gd:4.1s"><use href="#bA3pv" class="tr"/><use href="#bA3pv" class="a" stroke="#334107" stroke-width="15"/><use href="#bA3pv" class="a" stroke="url(#bA3gv)" stroke-width="11"/><use href="#bA3pv" class="a" stroke="#f6ffc8" stroke-width="4" opacity=".45"/><use href="#bA3pv" class="a" stroke="url(#bA3hl)" stroke-width="1.8"/><use href="#bA3pv" class="fl"/><g class="tip"><circle cx="165" cy="57" r="17" fill="url(#bA3kv)"/></g><g class="gl"><circle cx="165" cy="57" r="11" fill="url(#bA3kv)"/></g></g></svg><div class="bA3-ps"></div><div class="bA3-pl"><div class="bA3-up"><div class="bA3-in"><div class="bA3-tilt"><div class="bA3-spin"><i class="bA3-l" style="transform:translateZ(-12px)"></i><i class="bA3-l bA3-rim" style="transform:translateZ(-10px)"></i><i class="bA3-l" style="transform:translateZ(-8px)"></i><i class="bA3-l" style="transform:translateZ(-6px)"></i><i class="bA3-l" style="transform:translateZ(-4px)"></i><i class="bA3-l" style="transform:translateZ(-2px)"></i><i class="bA3-l" style="transform:translateZ(0px)"></i><i class="bA3-l" style="transform:translateZ(2px)"></i><i class="bA3-l" style="transform:translateZ(4px)"></i><i class="bA3-l" style="transform:translateZ(6px)"></i><i class="bA3-l" style="transform:translateZ(8px)"></i><i class="bA3-l bA3-rim" style="transform:translateZ(10px)"></i><i class="bA3-l" style="transform:translateZ(12px)"></i><div class="bA3-f bA3-bk"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bA3face"/></svg></div><div class="bA3-f bA3-fr"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bA3face"/></svg><div class="bA3-sw"></div><div class="bA3-sh"></div><div class="bA3-rl"></div></div></div></div></div></div></div></div><div class="bA3-fl"></div></div><div class="bA3-w" role="img" aria-label="Тренировка"><b style="--i:0">Т</b><b style="--i:1">Р</b><b style="--i:2">Е</b><b style="--i:3">Н</b><b style="--i:4">И</b><b style="--i:5">Р</b><b style="--i:6">О</b><b style="--i:7">В</b><b style="--i:8">К</b><b style="--i:9">А</b></div></div></div></div>
+<div id="app"><div class="loading"><div class="boot bA3-splash wait"><div class="bA3-stage"><div class="bA3-halo"></div><div class="bA3-floor"></div><div class="bA3-emb"><div class="bA3-rs"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bA3hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="bA3face" viewBox="0 0 200 200"><radialGradient id="bA3fg" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#43464d"/><stop offset=".6" stop-color="#202125"/><stop offset="1" stop-color="#0e0f11"/></radialGradient><radialGradient id="bA3hb" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#3d4046"/><stop offset="1" stop-color="#17181b"/></radialGradient><linearGradient id="bA3mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FFC4"/><stop offset=".5" stop-color="#D4FF3A"/><stop offset="1" stop-color="#9bbd1a"/></linearGradient><circle cx="100" cy="100" r="100" fill="url(#bA3fg)"/><circle cx="100" cy="100" r="93" fill="none" stroke="#D4FF3A" stroke-opacity=".55" stroke-width="1.6"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="6" stroke-dasharray="2 8.17"/><circle cx="100" cy="100" r="66" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2"/><circle cx="100" cy="100" r="67.5" fill="none" stroke="#fff" stroke-opacity=".1"/><circle cx="100" cy="100" r="56" fill="url(#bA3hb)" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="#000" opacity=".6" transform="translate(2.5 3.5)"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="#fff" opacity=".3" transform="translate(-1 -1.5)"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="url(#bA3mg)"/></symbol><linearGradient id="bA3gb" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#24408f"/><stop offset=".55" stop-color="#7AA7FF"/><stop offset="1" stop-color="#EAF1FF"/></linearGradient><symbol id="bA3tb" viewBox="0 0 304 304"><g fill="none"><circle cx="152.0" cy="152.0" r="144" stroke="#16255a" stroke-width="15"/><circle cx="152.0" cy="152.0" r="144" stroke="#7AA7FF" stroke-width="11"/><circle cx="152.0" cy="152.0" r="144" stroke="#d8e6ff" stroke-width="4" opacity=".45"/></g></symbol><symbol id="bA3fb" viewBox="0 0 304 304"><g fill="none"><circle cx="152.0" cy="152.0" r="144" stroke="#16255a" stroke-width="15"/><circle cx="152.0" cy="152.0" r="144" stroke="url(#bA3gb)" stroke-width="11"/><circle cx="152.0" cy="152.0" r="144" stroke="#d8e6ff" stroke-width="4" opacity=".45"/><circle cx="152.0" cy="152.0" r="144" stroke="url(#bA3hl)" stroke-width="1.8"/></g></symbol><linearGradient id="bA3go" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#a83a0c"/><stop offset=".55" stop-color="#FF7A33"/><stop offset="1" stop-color="#FFD8B5"/></linearGradient><symbol id="bA3to" viewBox="0 0 268 268"><g fill="none"><circle cx="134.0" cy="134.0" r="126" stroke="#4f1c06" stroke-width="15"/><circle cx="134.0" cy="134.0" r="126" stroke="#FF7A33" stroke-width="11"/><circle cx="134.0" cy="134.0" r="126" stroke="#ffe0c4" stroke-width="4" opacity=".45"/></g></symbol><symbol id="bA3fo" viewBox="0 0 268 268"><g fill="none"><circle cx="134.0" cy="134.0" r="126" stroke="#4f1c06" stroke-width="15"/><circle cx="134.0" cy="134.0" r="126" stroke="url(#bA3go)" stroke-width="11"/><circle cx="134.0" cy="134.0" r="126" stroke="#ffe0c4" stroke-width="4" opacity=".45"/><circle cx="134.0" cy="134.0" r="126" stroke="url(#bA3hl)" stroke-width="1.8"/></g></symbol><linearGradient id="bA3gv" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#7d9a14"/><stop offset=".55" stop-color="#D4FF3A"/><stop offset="1" stop-color="#F8FFD0"/></linearGradient><symbol id="bA3tv" viewBox="0 0 232 232"><g fill="none"><circle cx="116.0" cy="116.0" r="108" stroke="#334107" stroke-width="15"/><circle cx="116.0" cy="116.0" r="108" stroke="#D4FF3A" stroke-width="11"/><circle cx="116.0" cy="116.0" r="108" stroke="#f6ffc8" stroke-width="4" opacity=".45"/></g></symbol><symbol id="bA3fv" viewBox="0 0 232 232"><g fill="none"><circle cx="116.0" cy="116.0" r="108" stroke="#334107" stroke-width="15"/><circle cx="116.0" cy="116.0" r="108" stroke="url(#bA3gv)" stroke-width="11"/><circle cx="116.0" cy="116.0" r="108" stroke="#f6ffc8" stroke-width="4" opacity=".45"/><circle cx="116.0" cy="116.0" r="108" stroke="url(#bA3hl)" stroke-width="1.8"/></g></symbol></defs></svg><div class="bA3-rings"><div class="bA3-rg" style="--s:304px;--d:0.4s;--c:#7AA7FF;--gd:2.3s"><div class="bA3-tr"><svg viewBox="0 0 304 304" aria-hidden="true"><use href="#bA3tb"/></svg></div><div class="bA3-h bA3-hr"><div class="bA3-ro"><div class="bA3-cut"><svg viewBox="0 0 304 304" aria-hidden="true"><use href="#bA3tb"/></svg></div></div></div><div class="bA3-h bA3-hl"><div class="bA3-ro"><div class="bA3-cut"><svg viewBox="0 0 304 304" aria-hidden="true"><use href="#bA3tb"/></svg></div></div></div><div class="bA3-fin"><svg viewBox="0 0 304 304" aria-hidden="true"><use href="#bA3fb"/></svg></div><div class="bA3-fx"></div><div class="bA3-tp"><i></i></div><div class="bA3-gl"><i></i></div></div><div class="bA3-rg" style="--s:268px;--d:0.58s;--c:#FF7A33;--gd:3.2s"><div class="bA3-tr"><svg viewBox="0 0 268 268" aria-hidden="true"><use href="#bA3to"/></svg></div><div class="bA3-h bA3-hr"><div class="bA3-ro"><div class="bA3-cut"><svg viewBox="0 0 268 268" aria-hidden="true"><use href="#bA3to"/></svg></div></div></div><div class="bA3-h bA3-hl"><div class="bA3-ro"><div class="bA3-cut"><svg viewBox="0 0 268 268" aria-hidden="true"><use href="#bA3to"/></svg></div></div></div><div class="bA3-fin"><svg viewBox="0 0 268 268" aria-hidden="true"><use href="#bA3fo"/></svg></div><div class="bA3-fx"></div><div class="bA3-tp"><i></i></div><div class="bA3-gl"><i></i></div></div><div class="bA3-rg" style="--s:232px;--d:0.76s;--c:#D4FF3A;--gd:4.1s"><div class="bA3-tr"><svg viewBox="0 0 232 232" aria-hidden="true"><use href="#bA3tv"/></svg></div><div class="bA3-h bA3-hr"><div class="bA3-ro"><div class="bA3-cut"><svg viewBox="0 0 232 232" aria-hidden="true"><use href="#bA3tv"/></svg></div></div></div><div class="bA3-h bA3-hl"><div class="bA3-ro"><div class="bA3-cut"><svg viewBox="0 0 232 232" aria-hidden="true"><use href="#bA3tv"/></svg></div></div></div><div class="bA3-fin"><svg viewBox="0 0 232 232" aria-hidden="true"><use href="#bA3fv"/></svg></div><div class="bA3-fx"></div><div class="bA3-tp"><i></i></div><div class="bA3-gl"><i></i></div></div></div><div class="bA3-ps"></div><div class="bA3-pl"><div class="bA3-up"><div class="bA3-in"><div class="bA3-tilt"><div class="bA3-spin"><i class="bA3-l" style="transform:translateZ(-12px)"></i><i class="bA3-l bA3-rim" style="transform:translateZ(-10px)"></i><i class="bA3-l" style="transform:translateZ(-8px)"></i><i class="bA3-l" style="transform:translateZ(-6px)"></i><i class="bA3-l" style="transform:translateZ(-4px)"></i><i class="bA3-l" style="transform:translateZ(-2px)"></i><i class="bA3-l" style="transform:translateZ(0px)"></i><i class="bA3-l" style="transform:translateZ(2px)"></i><i class="bA3-l" style="transform:translateZ(4px)"></i><i class="bA3-l" style="transform:translateZ(6px)"></i><i class="bA3-l" style="transform:translateZ(8px)"></i><i class="bA3-l bA3-rim" style="transform:translateZ(10px)"></i><i class="bA3-l" style="transform:translateZ(12px)"></i><div class="bA3-f bA3-bk"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bA3face"/></svg></div><div class="bA3-f bA3-fr"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bA3face"/></svg><div class="bA3-sw"></div><div class="bA3-sh"></div><div class="bA3-rl"></div></div></div></div></div></div></div></div><div class="bA3-fl"></div></div><div class="bA3-w" role="img" aria-label="Тренировка"><b style="--i:0">Т</b><b style="--i:1">Р</b><b style="--i:2">Е</b><b style="--i:3">Н</b><b style="--i:4">И</b><b style="--i:5">Р</b><b style="--i:6">О</b><b style="--i:7">В</b><b style="--i:8">К</b><b style="--i:9">А</b></div></div></div></div>
 <div id="rest" class="rest" aria-live="polite"></div>
 <div id="toast" class="toast" role="status"></div>
 <div id="sheet-host"></div>
@@ -2358,7 +2377,7 @@ function render(){
   if(!S.boot)return;
   if(bootHold&&S.view==='home')return; // launch: the logo stays until fresh data, so the home screen is drawn once
   var app=$('#app'),first=!!$('.boot',app);
-  if(first&&S.view==='home'){var w=1500-performance.now();if(w>0){clearTimeout(render.t);render.t=setTimeout(render,w);return}} // launch: let the ring countdown finish (~1.5 s) before the home screen
+  if(first&&S.view==='home'){var w=1500-(Date.now()-bootT0);if(w>0){clearTimeout(render.t);render.t=setTimeout(render,w);return}} // launch: let the ring countdown finish (~1.5 s) before the home screen
   draw();
   if(first){app.classList.add('reveal');setTimeout(function(){app.classList.remove('reveal')},500)} // the first screen eases in over the logo
 }
@@ -2771,7 +2790,7 @@ function homeFood(){
 }
 function homeSleep(){
   var rec=recovery(),h=tabTitle('Сон и восстановление');
-  var alc='<div id="alc-card">'+alcCardHtml()+'</div><div id="hab-card">'+habCardHtml()+'</div>';
+  var alc='<div id="alc-card">'+alcCardHtml()+'</div><div id="habfx-card">'+habCardHtml()+'</div>';
   if(!rec)return h+emptyNote('Сон, HRV и пульс ночью появятся после первой ночной выгрузки из Здоровья.')+alc;
   return h+recoveryCardHtml(rec,true)+sleepLastHtml(rec)+sleepRhythmHtml(rec)+sleepDebtHtml(rec)+sleepNightsHtml(rec)+alc;
 }
@@ -3442,7 +3461,9 @@ function alcDrinks(list){return ALC_DR.filter(function(x){return (list||[]).inde
 function habitDate(){var h=new Date().getHours();return h>=19?todayISO():h<4?isoAdd(todayISO(),-1):null}
 function habitsCardHtml(){
   var d=habitDate();if(!d||!S.boot)return '';
-  if(S.habJust===d)return '<div class="glass hab hab-done"><span class="hab-ok">'+I.check+'</span><span>Вечер отмечен — спасибо</span></div>';
+  if(S.habJust===d){var jt=S.habJustTags||[],D=habData(),fx=[];
+    HAB_FX.forEach(function(f){if(jt.indexOf(f[0])<0)return;var c=habCmp(D,f[0]);if(c.n<3)return;var v=habShort(c);if(v[1])fx.push(f[1]+': обычно '+v[0])});
+    return '<div class="glass hab hab-done"><span class="hab-ok">'+I.check+'</span><span>Вечер отмечен — спасибо'+(fx.length?'<small class="hab-fx">'+esc(fx.join(' · '))+'</small>':'')+'</span></div>'}
   if((S.boot.habits||[]).some(function(x){return x.date===d}))return '';
   var sel=S.habSel||[],n=(S.boot.habits||[]).length,drank=sel.indexOf('alcohol')>=0,lv=alcIdx(S.habAlc),dr=S.habDr||[];
   var pick='';
@@ -3466,7 +3487,7 @@ function habSave(tags){
     var H=S.boot.habits=(S.boot.habits||[]).filter(function(x){return x.date!==d}),it={date:d,tags:tags.slice()};
     if(drank){it.alc=p.alc;it.drinks=p.drinks}
     H.push(it);lsSet(LS.boot,S.boot);
-    S.habJust=d;S.habSel=[];S.habAlc=null;S.habDr=[];habRefresh();
+    S.habJust=d;S.habJustTags=tags.slice();S.habSel=[];S.habAlc=null;S.habDr=[];habRefresh();
   }).withFailureHandler(function(e){toast('Не записалось: '+((e&&e.message)||'нет связи'),'bad');habRefresh()}).saveHabits(p);
 }
 /* Morning check-in (04:00–19:00, until marked): strength up the pad, mood across it, one drag on a 5×5 grid. «Что именно?»
@@ -3714,7 +3735,7 @@ function habCardHtml(){
   var D=habData();if(!D.length)return '';
   var C={};HAB_FX.forEach(function(f){C[f[0]]=habCmp(D,f[0])});
   var calmN=D.filter(function(x){return !x.tags.length}).length;
-  var sel=S.habSel&&C[S.habSel]&&C[S.habSel].on.length?S.habSel:null;
+  var sel=S.habFx&&C[S.habFx]&&C[S.habFx].on.length?S.habFx:null;
   if(!sel){var top=HAB_FX.slice().sort(function(a,b){return C[b[0]].n-C[a[0]].n})[0];sel=C[top[0]].on.length?top[0]:null}
   var h='<div class="glass alc-card"><div class="eyebrow">Привычки и следующее утро</div>'+habLead(C);
   if(sel){
@@ -3735,7 +3756,7 @@ function habCardHtml(){
     return '<div class="hab-row"><span class="ic">'+f[2]+'</span><span class="nm">'+f[1]+'<small>'+sub+'</small>'+dots+'</span>'+v+'</div>'}).join('')+'</div>';
   return h+'<div class="hab-foot">Сравниваю со спокойными вечерами — без единой отметки (их '+calmN+'). Вывод показываю с 3 вечеров; разницу меньше 20 мин сна или 3 мс HRV считаю шумом.</div></div>';
 }
-function habRefresh(){var c=$('#hab-card');if(c)c.innerHTML=habCardHtml()}
+function habFxRefresh(){var c=$('#habfx-card');if(c)c.innerHTML=habCardHtml()}
 /* New or changed Health weighings go to «Тело» once per page; weights typed into the sheet are never replaced. */
 var hwSent='';
 function weightsSync(){
@@ -4003,7 +4024,7 @@ document.addEventListener('click',function(e){
     case 'alc-dr':alcPickDr(a.dataset.k);break;
     case 'alc-ev':S.alcEv=S.alcEv===a.dataset.d?null:a.dataset.d;alcRefresh();break;
     case 'alc-fix':alcFix(a.dataset.k);break;
-    case 'hab-sel':S.habSel=a.dataset.k;habRefresh();break;
+    case 'hab-sel':S.habFx=a.dataset.k;habFxRefresh();break;
   }
 });
 function pickOn(btn,off){$$('.choice',btn.parentNode).forEach(function(x){x.classList.toggle('on',!off&&x===btn)})}
@@ -4318,7 +4339,10 @@ function letSleep(){if(wakeLock){try{wakeLock.release()}catch(e){}}var v=$('#nos
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='hidden'){if(S.session)saveSession();flushNow();return}
   if(S.view==='workout')keepAwake();if(S.session&&S.session.rest)runRest();flushNow();aiRetryNet();
+  if(S.loadedAt&&Date.now()-S.loadedAt>45000)load(); // back in the app: food or habits written elsewhere meanwhile
 });
+/* The open home screen re-reads the sheet every few minutes, so meals another app writes show up without a restart. */
+setInterval(function(){if(document.visibilityState==='visible'&&S.view==='home'&&S.loadedAt&&Date.now()-S.loadedAt>180000)load()},30000);
 window.addEventListener('pagehide',function(){if(S.session)saveSession();flushNow()});
 
 /* ================= swapping a machine =================
@@ -4508,6 +4532,7 @@ var toastT;function toast(msg,kind){var t=$('#toast');t.textContent=msg;t.classN
 function load(done){
   google.script.run.withSuccessHandler(function(b){
     if(bootHold){clearTimeout(bootHold);bootHold=0}
+    S.loadedAt=Date.now();
     S.boot=b;dayCache={};S._wl=null;S.queue.forEach(function(it){if(it.op==='saveSet')mergeLog(it.p);else if(it.op==='deleteSet')unmergeLog(it.p)});lsSet(LS.boot,b);
     if(done)done(true);
     if(wbToday())nbPost({type:'wellbeing',date:todayISO()}); // marked earlier or elsewhere: no reminder today
@@ -4696,8 +4721,11 @@ if(NB){
     recovery:function(x){
       if(!x||x.date!==todayISO())return;
       var num=function(v,lo,hi){return typeof v==='number'&&v>=lo&&v<=hi?v:null};
-      S.hn={date:x.date,sleep:num(x.sleep,0,16),hrv:num(x.hrv,1,300),rhr:num(x.rhr,25,150),steps:num(x.steps,0,150000),at:Date.now()};lsSet('wf1.hn',S.hn);
-      if(S.view==='home')render();
+      var o=S.hn||{},hn={date:x.date,sleep:num(x.sleep,0,16),hrv:num(x.hrv,1,300),rhr:num(x.rhr,25,150),steps:num(x.steps,0,150000),at:Date.now()};
+      var same=o.date===hn.date&&o.sleep===hn.sleep&&o.hrv===hn.hrv&&o.rhr===hn.rhr&&o.steps===hn.steps;
+      S.hn=hn;lsSet('wf1.hn',S.hn);
+      // the app sends this every minute while open: redraw only when a number moved, never under the fingers
+      if(S.view==='home'&&!same&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))render();
       if(S.boot)setTimeout(aiEnsure,0); // fresh sleep may change the morning advice
       bedtimeSync();
     },
@@ -4736,9 +4764,11 @@ else if(S.session)S.view='workout';
 /* Saved data from the last visit would be drawn first and then redrawn when fresh data arrives a second later,
    so the screen jumps. The home screen waits for fresh data instead; without network it shows the saved data
    after a moment. A running workout opens at once: it does not depend on fresh data. */
-var bootHold=0;
+var bootHold=0,bootT0=Date.now();
+function bootGo(){var w=$('.bA3-splash.wait');if(w){w.classList.remove('wait');bootT0=Date.now()}} // the app's own spinner hides at the same moment («ready»)
 function releaseHold(){if(!bootHold)return;clearTimeout(bootHold);bootHold=0;render()}
 if(S.boot){if(S.view==='home')bootHold=setTimeout(releaseHold,2500);else render();if(S.session&&S.session.rest)runRest()}
+bootGo();
 load();flush();
 })();
 </script>
