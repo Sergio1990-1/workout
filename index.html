@@ -2059,6 +2059,10 @@ function capz(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function baseName(w){return String(w||'').replace(/ · .*/,'')}
 function dayLetter(w){var m=/Full Body ([ABC])/.exec(w||'');return m?m[1]:''}
 function rowReps(r){var lr=parseLR(r.note);return lr?(num(lr[0])||0)+(num(lr[1])||0):(r.reps||0)}
+/* Tonnage counts both dumbbells: the log holds the weight of one. A one-arm set (left and right logged apart) lifts one
+   dumbbell per side, and its reps already add both sides, so it stays at one. */
+function tonMul(name,note){if(parseLR(note))return 1;var c=catFor(name),wm=(c&&c.weightMeaning)||'';
+  if(/лев\/прав/i.test(wm))return 1;return /ОДНОЙ гантели/i.test(wm)||/вес одной гантели/i.test(note||'')?2:1}
 function isCounter(name){var c=catFor(name);return !!(c&&/ПРОТИВОВЕС/i.test(c.weightMeaning||''))}
 /* the program's exercise of that name (or a bare one for a swapped-in / dropped exercise), for ranges and targets */
 function exByName(name){
@@ -2126,7 +2130,7 @@ function wkStats(w){
   w.rows.forEach(function(r){if(!ex[r.exercise]){ex[r.exercise]=[];names.push(r.exercise)}ex[r.exercise].push(r)});
   var list=names.map(function(n){
     var rows=ex[n].sort(function(a,b){return a.setNo-b.setNo}),cnt=isCounter(n),h=exByName(n);
-    if(!cnt)rows.forEach(function(r){ton+=(r.kg||0)*rowReps(r)});
+    if(!cnt)rows.forEach(function(r){ton+=(r.kg||0)*rowReps(r)*tonMul(n,r.note)});
     var prev=prevSession(h,w.date),cur=exMetrics(rows,cnt),pm=prev?exMetrics(prev.sets,cnt):null,
         mi=prev?metInfo(h,{date:w.date,sets:rows},prev):{},wm=sessMode(w.date,w.workout);
     var best=bestE1(h,w.date),th=historyList(h,isoAdd(w.date,1),6).reverse(),trend=th.map(function(x){var m=exMetrics(x.sets,cnt);return m.e1||m.reps});
@@ -2395,7 +2399,7 @@ function firstOpen(ex){for(var n=1;n<=setCount(ex);n++){if(!setObj(ex,n).done)re
 function repsOf(ex,o){return ex.unilateral?Math.min(num(o.left)||0,num(o.right)||0):num(o.reps)}
 function totals(){
   var planned=0,done=0,ton=0;
-  exList().forEach(function(e){planned+=e.sets;for(var n=1;n<=setCount(e);n++){var s=S.session.sets[e.id+'#'+n];if(s&&s.done){done++;if(e.counter)continue;var r=e.unilateral?((num(s.left)||0)+(num(s.right)||0)):num(s.reps);ton+=(num(s.kg)||0)*(r||0)}}});
+  exList().forEach(function(e){planned+=e.sets;for(var n=1;n<=setCount(e);n++){var s=S.session.sets[e.id+'#'+n];if(s&&s.done){done++;if(e.counter)continue;var r=e.unilateral?((num(s.left)||0)+(num(s.right)||0)):num(s.reps);ton+=(num(s.kg)||0)*(r||0)*(e.dumbbell&&!e.unilateral?2:1)}}});
   return {planned:planned,done:done,ton:ton};
 }
 function payloadFor(ex,n){
