@@ -1044,6 +1044,8 @@ var BODY={"front": {"chest": ["M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   var API = 'https://script.google.com/macros/s/AKfycbzcbmUZZP3RrPeqQHUzEDnt28Gj98l1pHzzgB9dKVgNqT05DQZvrfOsPBgcLOKQ7TXt5A/exec';
   var FNS = ['getBootstrap', 'saveSet', 'deleteSet', 'finishSession', 'applyOps', 'getCoachPlan', 'getCoachDay', 'reviewSession', 'weeklyReview', 'blockReview', 'saveWeights', 'saveWaist', 'saveMeasures', 'saveSteps', 'saveWatchWorkouts', 'saveSleep', 'saveHabits', 'saveWellbeing', 'setKcalGoal', 'setWeighFrom', 'suggestMeal'];
   var SLOW = { getCoachPlan: 1, getCoachDay: 1, reviewSession: 1, weeklyReview: 1, blockReview: 1 }; // the coach thinks for up to a couple of minutes
+  // loading everything takes 15–25 s and Google sometimes holds a request another 30 s before running it
+  var LONG = { getBootstrap: 90000 };
   var key = null;
   try {
     var m = /[#&]k=([A-Za-z0-9_-]{32,128})/.exec(location.hash);
@@ -1054,7 +1056,7 @@ var BODY={"front": {"chest": ["M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   function call(fn, args, ok, fail) {
     if (!key) { fail && fail(new Error('нет ключа доступа. Открой ссылку из инструкции целиком, вместе с частью после #')); return; }
     var ctl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { ctl && ctl.abort(); }, SLOW[fn] ? 240000 : 30000);
+    var timer = setTimeout(function () { ctl && ctl.abort(); }, SLOW[fn] ? 240000 : LONG[fn] || 30000);
     var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow',
       body: JSON.stringify({ key: key, fn: fn, args: args }) };
     if (ctl) opts.signal = ctl.signal;
@@ -4389,10 +4391,12 @@ function letSleep(){if(wakeLock){try{wakeLock.release()}catch(e){}}var v=$('#nos
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='hidden'){if(S.session)saveSession();flushNow();return}
   if(S.view==='workout')keepAwake();if(S.session&&S.session.rest)runRest();flushNow();aiRetryNet();
-  if(S.loadedAt&&Date.now()-S.loadedAt>45000)load(); // back in the app: food or habits written elsewhere meanwhile
+  if(loadDue(45000))load(); // back in the app: food or habits written elsewhere meanwhile
 });
 /* The open home screen re-reads the sheet every few minutes, so meals another app writes show up without a restart. */
-setInterval(function(){if(document.visibilityState==='visible'&&S.view==='home'&&S.loadedAt&&Date.now()-S.loadedAt>180000)load()},30000);
+/* After a failed load (slow server, no network) the next try comes 30 s later instead of waiting for a restart. */
+function loadDue(ms){if(S.loading)return false;return S.loadFailed?Date.now()-S.loadAt>30000:!!S.loadedAt&&Date.now()-S.loadedAt>ms}
+setInterval(function(){if(document.visibilityState==='visible'&&S.view==='home'&&loadDue(180000))load()},30000);
 window.addEventListener('pagehide',function(){if(S.session)saveSession();flushNow()});
 
 /* ================= swapping a machine =================
@@ -4580,7 +4584,9 @@ var toastT;function toast(msg,kind){var t=$('#toast');t.textContent=msg;t.classN
 
 /* ================= boot ================= */
 function load(done){
+  S.loading=true;S.loadAt=Date.now();
   google.script.run.withSuccessHandler(function(b){
+    S.loading=false;S.loadFailed=false;
     if(bootHold){clearTimeout(bootHold);bootHold=0}
     S.loadedAt=Date.now();
     S.boot=b;dayCache={};S._wl=null;S.queue.forEach(function(it){if(it.op==='saveSet')mergeLog(it.p);else if(it.op==='deleteSet')unmergeLog(it.p)});lsSet(LS.boot,b);
@@ -4591,6 +4597,7 @@ function load(done){
     if(S.view==='home'&&document.activeElement&&document.activeElement.tagName==='INPUT')return;
     render();
   }).withFailureHandler(function(err){
+    S.loading=false;S.loadFailed=true;
     if(done)done(false);
     releaseHold();
     if(!S.boot)$('#app').innerHTML='<div class="loading"><div><div class="logo">Трени<i>ровка</i></div><p class="muc">Не удалось загрузить данные: '+esc(err&&err.message||'нет связи')+'</p><button class="cta" onclick="location.reload()">Повторить</button></div></div>';
