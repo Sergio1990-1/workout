@@ -4584,9 +4584,10 @@ var toastT;function toast(msg,kind){var t=$('#toast');t.textContent=msg;t.classN
 
 /* ================= boot ================= */
 function load(done){
-  S.loading=true;S.loadAt=Date.now();
+  S.loading=true;S.loadAt=Date.now();var t0=Date.now(),hid=document.visibilityState==='hidden';
   google.script.run.withSuccessHandler(function(b){
-    S.loading=false;S.loadFailed=false;
+    S.loading=false;S.loadFailed=false;S.loadFails=0;S.staleWarned=false;
+    nbPost({type:'log',text:'load ok '+(Date.now()-t0)+' ms'+(done?' (pull)':'')});
     if(bootHold){clearTimeout(bootHold);bootHold=0}
     S.loadedAt=Date.now();
     S.boot=b;dayCache={};S._wl=null;S.queue.forEach(function(it){if(it.op==='saveSet')mergeLog(it.p);else if(it.op==='deleteSet')unmergeLog(it.p)});lsSet(LS.boot,b);
@@ -4598,10 +4599,17 @@ function load(done){
     render();
   }).withFailureHandler(function(err){
     S.loading=false;S.loadFailed=true;
+    var why=(err&&err.message)||'нет связи',cut=/свёрнуто/.test(why);
+    if(cut)S.loadAt=0; // cut off by leaving the app: try again as soon as it is back
+    else S.loadFails=(S.loadFails||0)+1;
+    nbPost({type:'log',text:'load FAIL '+(Date.now()-t0)+' ms'+(done?' (pull)':'')+(hid?' (started hidden)':'')+': '+why+' · fails in a row '+(S.loadFails||0)});
     if(done)done(false);
     releaseHold();
     if(!S.boot)$('#app').innerHTML='<div class="loading"><div><div class="logo">Трени<i>ровка</i></div><p class="muc">Не удалось загрузить данные: '+esc(err&&err.message||'нет связи')+'</p><button class="cta" onclick="location.reload()">Повторить</button></div></div>';
-    else toast('Нет связи — работаю с сохранёнными данными');
+    /* The saved data stays on screen and the app keeps retrying on its own, so a failed background refresh says
+       nothing. A pull to refresh always answers; otherwise one notice per run of 3 failures in a row. */
+    else if(done)toast('Не обновилось: '+why,'bad');
+    else if(S.loadFails>=3&&!S.staleWarned){S.staleWarned=true;toast('Не получается обновить данные ('+why+') — показываю сохранённые')}
   }).getBootstrap();
 }
 /* ================= Workout Bridge app (iOS) =================
