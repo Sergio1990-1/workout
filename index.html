@@ -1679,7 +1679,9 @@ function modePreview(){
   var m=decideMode('ok',rec);
   if(m.mode==='light')return 'Похоже на лёгкий день: '+esc(m.why.join(', '))+'. Решим после вопроса о самочувствии';
   var w=wbToday();
+  if(w&&w.ill==='sick')return 'Утром отметил, что заболеваешь — лучше отдых или прогулка';
   if(w&&w.energy<=2)return 'Утром отметил мало сил — решим после вопроса о самочувствии';
+  if(w&&w.ill==='head')return 'Голова утром тяжёлая — по плану, без рекордов';
   if(w&&w.mood<=2)return 'Цифры в норме, но настроение утром на нуле — по плану, без рекордов';
   if(rec.level==='good'&&rec.night!=null&&(!w||w.energy>=4))return 'Сон и восстановление в норме — можно прогрессировать';
   return '';
@@ -1961,8 +1963,8 @@ function coachVerdict(nd){
   if(m&&m.mode==='light')return 'Full Body '+esc(nd)+' — <span class="lt">похоже на лёгкий день</span>';
   // the morning mark counts as much as the watch: «можно прибавлять» only when both say so
   var w=wbToday();
-  if(w&&w.energy<=2)return 'Full Body '+esc(nd)+' — <span class="lt">похоже на лёгкий день</span>';
-  if(w&&w.mood<=2)return 'Full Body '+esc(nd)+' — <span>по плану, без рекордов</span>';
+  if(w&&(w.energy<=2||w.ill==='sick'))return 'Full Body '+esc(nd)+' — <span class="lt">'+(w.ill==='sick'?'лучше отдых':'похоже на лёгкий день')+'</span>';
+  if(w&&(w.mood<=2||w.ill==='head'))return 'Full Body '+esc(nd)+' — <span>по плану, без рекордов</span>';
   return 'Full Body '+esc(nd)+' — <span>'+(rec&&rec.level==='good'&&rec.night!=null&&(!w||w.energy>=4)?'можно прибавлять':'обычный день')+'</span>';
 }
 /* the latest workout review (last 2 days) as a card for the «Тренер» tab */
@@ -3548,6 +3550,8 @@ function habSave(tags){
 var WB_EN=['Без сил','Вяло','Нормально','Бодро','Полон сил'],WB_MO=['плохое','так себе','ровное','хорошее','отличное'];
 var WB_WHY=[['angry','Злой','злой'],['anxious','Тревожно','тревожно'],['sad','Грустно','грустно'],['meh','Просто никак','никак']];
 var WB_BODY=[['fresh','Свежее'],['ok','Нормально'],['ache','Ноет'],['sore','Болит']];
+/* «Ещё»: how the whole of you feels, not the muscles — a heavy head, or a cold coming on */
+var WB_ILL=[['head','Голова тяжёлая','голова тяжёлая'],['sick','Заболеваю','заболеваю']],WB_SICK='утром отметил, что заболеваешь — без силовой, отдых или прогулка',WB_HEAD='утром голова тяжёлая — без рекордов';
 var WB_RGB={bad:[255,90,95],mid:[255,179,92],good:[212,255,58],grey:[118,118,128]};
 // The week strip: the dot's colour is the mood, the glowing arc is the energy (1/5 … full), the digit is the day's score (mood + energy, 2–10).
 var WB_MOC=['#FF5A5F','#FF8A4C','#8A8A94','#7ED957','#D4FF3A'],WB_ENC=['#FF5A5F','#FF8A4C','#FFB35C','#7ED957','#D4FF3A'];
@@ -3563,9 +3567,10 @@ function wbRgb(c,a){return a==null?'rgb('+c.join(',')+')':'rgba('+c.join(',')+',
 function wbScore(x,y){return {mood:1+Math.round(x*4),energy:1+Math.round((1-y)*4)}}
 function wbDate(){var h=new Date().getHours();return h>=4&&h<19?todayISO():null}
 function wbToday(){var t=todayISO();return ((S.boot&&S.boot.wellbeing)||[]).filter(function(x){return x.date===t})[0]||null}
-function wbSig(w){return [w.energy,w.mood,w.mood<=2?w.why||'':'',w.body||''].join('|')}
+function wbSig(w){return [w.energy,w.mood,w.mood<=2?w.why||'':'',w.body||''].concat(w.ill?[w.ill]:[]).join('|')}
+function wbIll(k){var w=WB_ILL.filter(function(x){return x[0]===k})[0];return w?w[2]:''}
 function wbWhy(k){var w=WB_WHY.filter(function(x){return x[0]===k})[0];return w?w[2]:''}
-function wbState(){return S.wb||(S.wb={x:.5,y:.5,touched:false,why:'',body:''})}
+function wbState(){return S.wb||(S.wb={x:.5,y:.5,touched:false,why:'',body:'',ill:''})}
 function wbFace(x,y,angry){
   var k=-9+x*20,ry=(1.4+(1-y)*3.8).toFixed(2),m=function(v){return v.toFixed(1)};
   return '<svg viewBox="0 0 76 76"><ellipse cx="28" cy="33" rx="3.6" ry="'+ry+'" fill="#0B0B0C"/><ellipse cx="48" cy="33" rx="3.6" ry="'+ry+'" fill="#0B0B0C"/>'+
@@ -3584,11 +3589,12 @@ function wbCardHtml(){
     '<div class="wb-orb snap'+(st.touched?'':' idle')+'" id="wb-orb">'+wbFace(st.x,st.y,st.why==='angry'&&s.mood<=2)+'</div>'+(st.touched?'':'<div class="wb-hint" id="wb-hint">Потяни шарик туда, где ты сейчас</div>')+'</div>'+
     '<div class="wb-row" id="wb-why"'+(st.touched&&s.mood<=2?'':' hidden')+'><span class="wb-l">Что именно?</span>'+WB_WHY.map(function(w){return '<button class="hab-c'+(st.why===w[0]?' on':'')+'" data-act="wb-why" data-k="'+w[0]+'">'+w[1]+'</button>'}).join('')+'</div>'+
     '<div class="wb-row"><span class="wb-l">Тело:</span>'+WB_BODY.map(function(b){return '<button class="hab-c'+(st.body===b[0]?' on':'')+'" data-act="wb-body" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div>'+
+    '<div class="wb-row"><span class="wb-l">Ещё:</span>'+WB_ILL.map(function(b){return '<button class="hab-c'+(st.ill===b[0]?' on':'')+'" data-act="wb-ill" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div>'+
     '<div class="hab-act"><button class="btn2 volt" id="wb-save" data-act="wb-save"'+(st.touched?'':' disabled')+'>Записать</button><span class="nb-n" id="wb-cap">'+t.cap+'</span></div></div>';
 }
 function wbTexts(st){
   var s=wbScore(st.x,st.y),wl=st.touched&&s.mood<=2&&st.why?wbWhy(st.why):'';
-  return st.touched?{big:WB_EN[s.energy-1],sub:'настроение '+WB_MO[s.mood-1]+(wl?', '+wl:''),e:s.energy,m:s.mood,cap:'Тело — по желанию'}
+  return st.touched?{big:WB_EN[s.energy-1],sub:'настроение '+WB_MO[s.mood-1]+(wl?', '+wl:''),e:s.energy,m:s.mood,cap:'Тело и «Ещё» — по желанию'}
     :{big:'Отметь утро',sub:'силы и настроение — одним жестом',e:'–',m:'–',cap:'Сначала потяни шарик'};
 }
 function wbPlace(snap){
@@ -3627,10 +3633,10 @@ function wbPick(kind,k){
   $$('[data-act="wb-'+kind+'"]').forEach(function(b){b.classList.toggle('on',b.dataset.k===st[kind])});
   wbPlace(false);
 }
-function wbPayload(){var w=wbToday();return w?{date:w.date,energy:w.energy,mood:w.mood,why:w.mood<=2?w.why||'':'',body:w.body||''}:null}
+function wbPayload(){var w=wbToday();return w?{date:w.date,energy:w.energy,mood:w.mood,why:w.mood<=2?w.why||'':'',body:w.body||'',ill:w.ill||''}:null}
 function wbSave(){
   var d=wbDate(),st=wbState();if(!d||!st.touched)return;
-  var s=wbScore(st.x,st.y),p={date:d,energy:s.energy,mood:s.mood,why:s.mood<=2?st.why:'',body:st.body};
+  var s=wbScore(st.x,st.y),p={date:d,energy:s.energy,mood:s.mood,why:s.mood<=2?st.why:'',body:st.body,ill:st.ill||''};
   $$('#wb-card button').forEach(function(b){b.disabled=true});
   google.script.run.withSuccessHandler(function(){
     var W=S.boot.wellbeing=(S.boot.wellbeing||[]).filter(function(x){return x.date!==d});W.push(p);lsSet(LS.boot,S.boot);
@@ -3644,7 +3650,7 @@ function wbDoneHtml(){
   var t=todayISO(),by={},w=wbToday();((S.boot&&S.boot.wellbeing)||[]).forEach(function(x){by[x.date]=x});
   var days='';for(var i=-6;i<=0;i++){var d=isoAdd(t,i),x=by[d];
     days+='<div class="wb-day'+(i===0?' now':'')+'">'+wbDot(x)+['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dObj(d).getDay()]+'</div>'}
-  var txt=w?WB_EN[w.energy-1].toLowerCase()+', настроение '+WB_MO[w.mood-1]+(w.mood<=2&&w.why?', '+wbWhy(w.why):''):'';
+  var txt=w?WB_EN[w.energy-1].toLowerCase()+', настроение '+WB_MO[w.mood-1]+(w.mood<=2&&w.why?', '+wbWhy(w.why):'')+(w.ill?', '+wbIll(w.ill):''):'';
   return '<div class="glass wb"><div class="wb-done-t"><span class="hab-ok">'+I.check+'</span><span>Утро отмечено: '+esc(txt)+'</span></div>'+
     '<div class="wb-week">'+days+'</div><div class="nb-n" style="text-align:center;margin-top:8px">Цвет — настроение, дуга — силы, цифра — оценка дня.</div>'+alcMorningHtml()+'</div>';
 }
@@ -4056,6 +4062,7 @@ document.addEventListener('click',function(e){
     case 'tab':openTab(a.dataset.tab);break;
     case 'wb-why':wbPick('why',a.dataset.k);break;
     case 'wb-body':wbPick('body',a.dataset.k);break;
+    case 'wb-ill':wbPick('ill',a.dataset.k);break;
     case 'wb-save':wbSave();break;
     case 'cardio-all':S.cardioAll=!S.cardioAll;render();break;
     case 'tk-tap':tkToggle(+a.dataset.i);break;
@@ -4126,7 +4133,7 @@ function startToday(){
 }
 /* pre-workout check-in: the watch has no data for last night before ~midnight, and only you know how you feel */
 /* the feeling the morning check-in suggests; the check-in and the watch offer it first */
-function ciFeelGuess(){var wb=wbToday();return wb?(wb.energy>=5?'great':wb.energy===4?'good':wb.energy===3?'ok':'bad'):''}
+function ciFeelGuess(){var wb=wbToday();return wb?(wb.ill==='sick'?'bad':wb.energy>=5?'great':wb.energy===4?'good':wb.energy===3?'ok':'bad'):''}
 /* the day's mode for a feeling: the coach's plan decides when there is one (never «strong» when you feel broken),
    otherwise the rules; a bad morning mood takes away the strong day */
 function ciPick(feel,rec,ai,wb){
@@ -4138,6 +4145,8 @@ function ciPick(feel,rec,ai,wb){
   }
   if(deloadWeek(todayISO()))return {mode:'deload',why:[DELOAD_WHY]};
   var m=pick0();
+  if(wb&&wb.ill==='sick'&&m.mode!=='light')return {mode:'light',why:[WB_SICK]};
+  if(wb&&wb.ill==='head'&&m.mode==='push')return {mode:'normal',why:[WB_HEAD]};
   if(wb&&wb.mood<=2&&m.mode==='push')return {mode:'normal',why:['утром настроение на нуле — по плану, без рекордов']};
   return m;
 }
@@ -4149,7 +4158,7 @@ function ciStart(day,feel,at){
 function openCheckin(){
   var wb=wbToday(),feel=ciFeelGuess(),rec=recovery(),day=S.day,today=todayISO(),ai=aiPlanFor(day,today);
   var sl=rec&&rec.night!=null?'Сон этой ночью по часам: <b>'+fmtN(Math.round(rec.night*10)/10)+' ч</b>'+(rec.nightShort?' — меньше твоей нормы':''):'Сон за эту ночь ещё не пришёл с часов — учитываю самочувствие и тренд за 3 дня.';
-  var h='<h3>Как ты сегодня?</h3><p class="sub">'+sl+'</p>'+(wb?'<p class="sub">Утром отметил: силы '+wb.energy+' из 5, настроение '+wb.mood+' из 5'+(wb.mood<=2&&wb.why?' ('+wbWhy(wb.why)+')':'')+'. Выбрал по этой отметке — поменяй, если стало иначе.</p>':'')+'<p class="sub ai-sum" id="ci-ai"></p>';
+  var h='<h3>Как ты сегодня?</h3><p class="sub">'+sl+'</p>'+(wb?'<p class="sub">Утром отметил: силы '+wb.energy+' из 5, настроение '+wb.mood+' из 5'+(wb.mood<=2&&wb.why?' ('+wbWhy(wb.why)+')':'')+(wb.ill?', '+wbIll(wb.ill):'')+'. Выбрал по этой отметке — поменяй, если стало иначе.</p>':'')+'<p class="sub ai-sum" id="ci-ai"></p>';
   h+='<div class="field"><div class="choices c2" id="ci-feel">'+FEEL_ORDER.map(function(k){return '<button class="choice" data-v="'+k+'">'+CI_ENERGY[k]+'</button>'}).join('')+'</div></div>';
   h+='<div class="ci-plan" id="ci-plan"></div><div style="height:18px"></div><button class="cta" id="ci-go">Начать Full Body '+esc(day)+'</button>';
   openSheet(h);
