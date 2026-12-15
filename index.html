@@ -109,6 +109,7 @@ svg{display:block}
 .metric .l{font-size:14px;color:var(--mu);margin-top:8px}
 .metric .d{font-size:13px;font-weight:600;margin-top:2px}
 .up{color:var(--volt)} .down{color:var(--warn)} .flat{color:var(--mu2)}
+.t-top{color:var(--volt)} .t-ok{color:#7ED957} .t-mild{color:var(--warn)} .t-low{color:var(--bad)} .t-none{color:var(--mu2)}
 .note-s{font-size:14px;color:var(--mu2);margin-top:16px;line-height:1.4}
 .notice{display:flex;align-items:center;gap:14px;background:var(--s1);border-radius:22px;padding:16px;margin-top:12px}
 .notice .ic{width:46px;height:46px;border-radius:14px;background:var(--s2);display:grid;place-items:center;flex:none;color:var(--warn)}
@@ -2039,12 +2040,21 @@ function rings(items,size,center){
   });
   return '<div class="donut" style="width:'+size+'px;height:'+size+'px"><svg viewBox="0 0 '+size+' '+size+'">'+defs+h+'</svg><div class="dc">'+(center||'')+'</div></div>';
 }
+/* How a value sits against the personal norm, in its spread (sd, at least 3% of the norm) counted the good way
+   (`hi`: more is better): well better — volt, near the norm or a little better — green, a little worse — amber,
+   clearly worse — red; grey only while there is no norm yet. */
+var TONE_COL={top:'#D4FF3A',ok:'#7ED957',mild:'#FFB35C',low:'#FF5A5F',none:'#8A8A93'};
+function normTone(v,b,hi){
+  if(v==null||!b)return 'none';
+  var g=(hi?v-b.m:b.m-v)/Math.max(b.sd||0,b.m*.03);
+  return g>=1?'top':g>-.75?'ok':g>-2?'mild':'low';
+}
 /* half-circle gauge: the tick on top is the personal norm, the arc fills to today's value */
 function gauge(label,v,unit,dec,b,hi,vs){
-  var cx=55,cy=56,r=44,sw=9,A=Math.PI/2,t=0,cls='flat',d='',k=Math.pow(10,dec);
+  var cx=55,cy=56,r=44,sw=9,A=Math.PI/2,t=0,tone=normTone(v,b,hi),d='',k=Math.pow(10,dec);
   if(v!=null&&b){var span=Math.max(b.sd*2.5,b.m*.2)||1,diff=v-b.m,pct=Math.abs(diff)/b.m;t=Math.max(-1,Math.min(1,diff/span));
-    cls=pct<.04?'flat':((diff>0)===hi?'up':'down');d=pct<.04?'как обычно':(diff>0?'+':'−')+fmtN(Math.round(Math.abs(diff)*k)/k)+' '+(vs||'к норме')}
-  var col={up:'#D4FF3A',down:'#FF7A33',flat:'#8A8A93'}[cls];
+    d=pct<.04?'в норме':(diff>0?'+':'−')+fmtN(Math.round(Math.abs(diff)*k)/k)+' '+(vs||'к норме')}
+  var col=TONE_COL[tone],cls='t-'+tone;
   var s='<svg viewBox="0 0 110 64" aria-hidden="true"><path d="'+arc(cx,cy,r,-A,A)+'" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="'+sw+'" stroke-linecap="round"/>';
   if(v!=null)s+=glow('<path d="'+arc(cx,cy,r,-A,Math.max(-A+0.03,t*A))+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round"/>',110,64);
   if(b)s+='<line x1="'+cx+'" y1="'+(cy-r-8)+'" x2="'+cx+'" y2="'+(cy-r+7)+'" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>';
