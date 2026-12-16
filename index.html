@@ -2147,7 +2147,8 @@ function wkStats(w){
     if(!cnt)rows.forEach(function(r){ton+=(r.kg||0)*rowReps(r)*tonMul(n,r.note)});
     var prev=prevSession(h,w.date),cur=exMetrics(rows,cnt),pm=prev?exMetrics(prev.sets,cnt):null,
         mi=prev?metInfo(h,{date:w.date,sets:rows},prev):{},wm=sessMode(w.date,w.workout);
-    var best=bestE1(h,w.date),th=historyList(h,isoAdd(w.date,1),6).reverse(),trend=th.map(function(x){var m=exMetrics(x.sets,cnt);return m.e1||m.reps});
+    var best=bestE1(h,w.date),th=historyList(h,w.date,6).reverse(),trend=th.map(function(x){var m=exMetrics(x.sets,cnt);return m.e1||m.reps}),here=cur.e1||cur.reps;
+    if(!(wm==='light'||wm==='deload')||!trend.length||here>trend[trend.length-1]){th.push({date:w.date,sets:rows});trend.push(here);if(th.length>6){th.shift();trend.shift()}}
     return {name:n,rows:rows,prev:prev,cur:cur,st:wm==='light'||wm==='deload'?{k:'same',t:wm==='light'?'лёгкий день':'разгрузка'}:exStatus(cur,pm,cnt,{ex:h,met:mi.met,prog:mi.prog}),pr:!cnt&&!!prev&&best>0&&cur.e1>best+0.01,trend:trend,trendFrom:th.length?th[0].date:null,counter:cnt};
   });
   var c={up:0,same:0,down:0,'new':0};list.forEach(function(x){c[x.st.k]++});
@@ -2170,7 +2171,8 @@ function setBarsHtml(x){
     return '<div class="sb1"><div class="col" style="height:'+h+'px"><div class="bar" style="background:'+BARG[x.st.k]+';top:0"></div>'+(ph!=null?'<div class="tick" style="bottom:'+(ph-1)+'px"></div>':'')+'</div><div class="lb'+(rir===0?' f':'')+'">'+(r.kg!=null?fmtN(r.kg)+'×'+reps:reps+' повт.')+'</div></div>';
   }).join('')+'</div>';
 }
-/* the line spans up to six times: the chip compares with the previous time, this label with the first point («с 30.10»),
+/* the line spans up to six times and leaves out light and deload days (their weight is lowered on purpose), except the
+   day shown when it beat the last normal point — a record on a light day shows as a rise, never as «сила −14%»; the chip compares with the previous time, this label with the first point («с 30.10»),
    so a drop since last time and a gain over the weeks can both be true without reading as a contradiction */
 function trendHtml(x){
   var v=x.trend;if(v.length<2)return '';
