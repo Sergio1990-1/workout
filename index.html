@@ -1959,24 +1959,37 @@ var FEEL_ORDER=['great','good','ok','bad'],CI_FEEL={great:'много сил',go
 /* Block calendar: the block starts on the last «с ДД.ММ.ГГГГ» in the program title (the date the current edition
    took effect) and runs in 4-week cycles: 3 loading weeks, then a deload week. No date in the title, no calendar. */
 var BLOCK_WEEKS=4;
-function blockStart(){
+/* A deload moved off week 4, agreed with the coach on 19.12.2026: the trip 26.12–04.01 is the deload, and the next
+   block counts from 05.01. Inside from..to every day is a deload day (any workout may be done, none is required);
+   the block's own week 4 just before it is an ordinary week. Coach.js CALENDAR_NOTES tells the coach the same dates. */
+var DELOAD_MOVES=[{from:'2026-12-26',to:'2027-01-04',next:'2027-01-05',why:'разгрузка на время поездки, 26.12–04.01'}];
+function deloadMove(iso){return DELOAD_MOVES.filter(function(m){return iso>=m.from&&iso<=m.to})[0]||null}
+/* the block's first day as of `iso` (today by default): the program's date, or the restart after a moved deload */
+function blockStart(iso){
   var t=String((S.boot&&S.boot.program&&S.boot.program.title)||''),re=/с\s+(\d{1,2})\.(\d{1,2})\.(\d{4})/g,m,l=null;
   while((m=re.exec(t)))l=m;
-  return l?l[3]+'-'+('0'+l[2]).slice(-2)+'-'+('0'+l[1]).slice(-2):null;
+  var st=l?l[3]+'-'+('0'+l[2]).slice(-2)+'-'+('0'+l[1]).slice(-2):null,at=iso||todayISO();
+  DELOAD_MOVES.forEach(function(x){if(st&&x.next>st&&at>=x.next)st=x.next});
+  return st;
 }
 function blockWeek(iso){
-  var st=blockStart();if(!st||iso<st)return null;
-  var w=Math.floor(dayDiff(iso,st)/7);
-  return {n:w%BLOCK_WEEKS+1,of:BLOCK_WEEKS,start:st};
+  var st=blockStart(iso);if(!st||iso<st)return null;
+  if(deloadMove(iso))return {n:BLOCK_WEEKS,of:BLOCK_WEEKS,start:st};
+  var n=Math.floor(dayDiff(iso,st)/7)%BLOCK_WEEKS+1;
+  // the block's own deload week gives way to a moved deload that starts within the next two weeks
+  if(n===BLOCK_WEEKS&&DELOAD_MOVES.some(function(x){return x.from>iso&&dayDiff(x.from,iso)<14}))n=BLOCK_WEEKS-1;
+  return {n:n,of:BLOCK_WEEKS,start:st};
 }
 function deloadWeek(iso){var b=blockWeek(iso);return !!b&&b.n===b.of}
 var DELOAD_WHY='неделя '+BLOCK_WEEKS+' из '+BLOCK_WEEKS+' — плановая разгрузка';
+function deloadWhy(iso){var m=deloadMove(iso);return m?m.why:DELOAD_WHY}
 function modeText(m){if(m==='deload')return '<b>Разгрузка</b> — подходов вдвое меньше, веса как в прошлый раз, повторы от низа диапазона, запас 3–4 повтора.';return m==='light'?'<b>Лёгкий день</b> — без попытки прогресса, на подход меньше в упражнениях с 3+ подходами, запас 2–3 повтора.':(m==='push'?'<b>Сильный день</b> — +1 повтор в каждом подходе ниже верха диапазона (или шаг веса), запас хотя бы 1 повтор.':'<b>Обычный день</b> — цель с прогрессией: +1 повтор или шаг веса, запас 1–2 повтора.')}
 
 /* Before the check-in: what sleep and recovery already say about today's training (feeling decides the rest). */
 function modePreview(){
   if(!isTrainDay(todayISO())||doneToday())return '';
-  if(deloadWeek(todayISO()))return 'Неделя разгрузки: подходов вдвое меньше, веса те же, запас 3–4 повтора';
+  if(deloadWeek(todayISO()))return deloadMove(todayISO())?'Разгрузка на время поездки: тренировка по желанию — подходов вдвое меньше, веса те же, запас 3–4 повтора'
+    :'Неделя разгрузки: подходов вдвое меньше, веса те же, запас 3–4 повтора';
   var rec=recovery();if(!rec)return '';
   var w=wbToday(),m=dataMode(rec,w);
   if(m.run)return 'Лёгких тренировок было две подряд — если не разбит и не заболеваешь, сегодня обычный день';
@@ -3043,7 +3056,10 @@ var BLK_DAYS=28,BLK_SHOW=14,BLK_SHORT={'Квадрицепсы':'Квадриц�
 function blkFirstDate(){var f=null;(S.boot.log||[]).forEach(function(r){if(r.date&&r.exercise&&r.setNo&&(f==null||r.date<f))f=r.date});return f}
 /* the last finished block's end date (null before the first block is over) */
 function blkLastEnd(today){
-  var st=blockStart()||blkFirstDate();if(!st||st>today)return null;
+  // a moved deload: the block's loading weeks ended the day before it, and its card stays the usual two weeks
+  var mv=DELOAD_MOVES.filter(function(x){return x.from<=today&&today<=isoAdd(x.from,BLK_SHOW-1)})[0];
+  if(mv)return isoAdd(mv.from,-1);
+  var st=blockStart(today)||blkFirstDate();if(!st||st>today)return null;
   var k=Math.floor(dayDiff(today,st)/BLK_DAYS);
   return k<1?null:isoAdd(st,k*BLK_DAYS-1);
 }
@@ -4659,7 +4675,7 @@ function ciPick(feel,rec,ai,wb){
       return {mode:m,why:f.why?[f.why]:[],ai:1}}
     return decideMode(feel,rec);
   }
-  if(deloadWeek(todayISO()))return {mode:'deload',why:[DELOAD_WHY]};
+  if(deloadWeek(todayISO()))return {mode:'deload',why:[deloadWhy(todayISO())]};
   var m=breakLightRun(pick0(),feel,rec,wb);
   if(wb&&wb.ill==='sick'&&m.mode!=='light')return {mode:'light',why:[WB_SICK]};
   if(wb&&wb.ill==='head'&&m.mode==='push')return {mode:'normal',why:[WB_HEAD]};
