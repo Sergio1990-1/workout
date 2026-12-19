@@ -173,6 +173,10 @@ svg{display:block}
 .last .k{font-size:14px;color:var(--mu)}
 .last .v{font-size:18px;font-weight:600;margin-top:3px;font-variant-numeric:proportional-nums;letter-spacing:-.01em}
 .last .s{font-size:15px;color:var(--tx2);margin-top:8px;line-height:1.4}
+/* the advice folds to two lines so the set rows stay on the first screen */
+.last.fold .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.last.fold .s~.s{display:none}
+.last-more{margin-top:6px;font-size:14px;font-weight:700;color:var(--volt)}
 .last .tgt{font-size:15px;font-weight:700;color:var(--volt);margin-top:10px;font-variant-numeric:proportional-nums}
 .mode{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px 10px 14px;border-radius:14px;background:var(--volt-dim);font-size:14px;line-height:1.35;color:var(--tx2)}
 .mode b{color:var(--volt)}
@@ -239,6 +243,7 @@ svg{display:block}
 .wst{display:flex;gap:8px;margin-top:10px}
 .wst input{flex:1;min-width:0;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font:inherit;font-size:16px;padding:0 12px}
 .ms-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ms-hd>.note-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ms-hd>span{display:flex;flex:none}
 .ms-lk{font-size:13px;color:var(--volt);padding:6px 0 6px 12px;white-space:nowrap}
 .ms-tb{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px 12px;margin-top:10px;font-size:13px;align-items:baseline;font-variant-numeric:tabular-nums}
@@ -299,7 +304,7 @@ svg{display:block}
 .chip.heat{background:var(--heat);color:var(--ink)}
 /* compact coach card on home */
 .ai.tap{display:block;width:100%;text-align:left;color:inherit}
-.ai .ttl{font-size:16px;font-weight:600;line-height:1.38;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ai .ttl{font-size:16px;font-weight:600;line-height:1.38;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .ai .go{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px;font-weight:700;color:var(--volt)}
 .ai .go svg{width:16px;height:16px}
 .rv-row{display:flex;gap:14px;align-items:center}
@@ -761,12 +766,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tiles>:only-child{grid-column:1/-1}
 .tile{display:flex;flex-direction:column;gap:10px;text-align:left;color:inherit;padding:16px;min-width:0}
-.tile-row{display:flex;align-items:center;gap:10px}
-.tile-ring{width:52px;height:52px;flex:none;overflow:visible}
-.tile-v{display:block;font-family:var(--d);font-size:20px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:proportional-nums}
-.tile-v small{font-family:var(--f);font-size:12px;color:var(--mu);font-weight:600;letter-spacing:0;margin-left:3px}
-.tile-s{display:block;font-size:12px;color:var(--mu2);margin-top:5px}
-.tile-sp{width:100%;height:30px;overflow:visible}
 /* coach card: ring mark, verdict line, rows */
 .coach{overflow:hidden}
 .coach:after{content:'';position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(212,255,58,.13),transparent 65%);pointer-events:none}
@@ -830,8 +829,8 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .hab-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .hab-c{height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.06);color:var(--tx2);border:1px solid transparent;transition:background .15s,color .15s}
 .hab-c.on{background:rgba(255,122,51,.16);color:var(--org);border-color:rgba(255,122,51,.4)}
-.hab-act{display:flex;align-items:center;gap:12px;margin-top:14px}
-.hab-act .nb-n{margin-top:0;flex:1}
+.hab-act{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}
+.hab-act .nb-n{margin-top:0}
 /* alcohol: what and how much in the evening card, the morning line, «Алкоголь и следующий день» on «Сон» */
 .alc-pick{margin-top:12px;padding:12px;border-radius:18px;background:rgba(255,122,51,.06);border:1px solid rgba(255,122,51,.18)}
 .alc-l{font-size:13px;color:var(--mu);margin:0 2px 10px}
@@ -998,13 +997,25 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ui-glass .tabbar button.on{color:var(--volt)}
 .ui-glass .tabbar button span{display:block;max-width:100%;padding:0 2px;overflow:visible}
 .ui-glass .tab-ind{display:block;position:absolute;z-index:0;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/5);border-radius:27px;
-  transform:translateX(calc(var(--i,0)*100%));transition:transform .45s cubic-bezier(.3,1.25,.4,1);
-  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 .5px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.28)}
+  transform:translateX(calc(var(--i,0)*100%));
+  background:linear-gradient(180deg,rgba(255,255,255,calc(.17 - .1*var(--g,0))),rgba(255,255,255,calc(.07 - .05*var(--g,0))));
+  -webkit-backdrop-filter:blur(calc(var(--g,0)*2px)) saturate(calc(100% + var(--g,0)*80%)) brightness(calc(1 + var(--g,0)*.25));
+  backdrop-filter:blur(calc(var(--g,0)*2px)) saturate(calc(100% + var(--g,0)*80%)) brightness(calc(1 + var(--g,0)*.25));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.30 + .4*var(--g,0))),inset 0 -1px 0 rgba(255,255,255,calc(.18*var(--g,0))),
+    inset 0 0 0 calc(.5px + var(--g,0)*.5px) rgba(255,255,255,calc(.14 + .2*var(--g,0))),inset 0 0 14px rgba(255,255,255,calc(.12*var(--g,0))),
+    0 calc(4px + var(--g,0)*6px) calc(14px + var(--g,0)*12px) rgba(0,0,0,.28)}
+.ui-glass .tabbar button{will-change:transform}
+/* glass controls swell under the finger, cards give a little */
+.ui-glass .cta,.ui-glass .btn2,.ui-glass .wt-chip,.ui-glass .meal-btn{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ui-glass .cta:active,.ui-glass .btn2:active,.ui-glass .wt-chip:active{transform:scale(1.04);transition-duration:.18s}
+.ui-glass .meal-btn:active{transform:scale(1.015);transition-duration:.18s}
+/* top reflection and inner shading on glass, like light on a real pane */
+.ui-glass .glass:not(.ill),.ui-glass .lux{background-image:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 34%)}
+.ui-glass .lux{background-image:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 34%),radial-gradient(120% 90% at 105% -10%,rgba(255,122,51,.24),transparent 52%),radial-gradient(90% 80% at -10% 110%,rgba(212,255,58,.12),transparent 58%)}
 @media (max-width:380px){.ui-glass .tabbar button{font-size:10.5px;letter-spacing:-.02em}}
 .ui-glass #home-scroll .pad{padding-bottom:92px}
 /* the list fades out behind the floating tab bar instead of showing through under it; the glow stays */
-.ui-glass #home-scroll{-webkit-mask-image:linear-gradient(to top,transparent calc(var(--sb) + 8px),#000 calc(var(--sb) + 84px));mask-image:linear-gradient(to top,transparent calc(var(--sb) + 8px),#000 calc(var(--sb) + 84px))}
+.ui-glass #home-scroll{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - var(--sb) - 84px),transparent calc(100% - var(--sb) - 8px));mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - var(--sb) - 84px),transparent calc(100% - var(--sb) - 8px))}
 /* the start button on Тренировки floats in its own glass panel just above the tab bar */
 .ui-glass .screen:has(#home-cta) #home-scroll .pad{padding-bottom:var(--cta-room,190px)}
 .ui-glass .bottom.tabbed{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 66px);z-index:4;padding:10px;border-radius:26px;
@@ -1018,6 +1029,184 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ui-glass .sheet{background:rgba(22,22,25,.80);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .ui-glass .toast:not(.volt):not(.bad){background:rgba(244,244,245,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .ui-glass .ptr{background:rgba(40,40,44,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* ===== «Стекло 2.0» (DESIGN.md): living glow, grain, tab entrance, the day's fuel ===== */
+.ui-glass body:before{inset:-12%;animation:g2amb 40s ease-in-out infinite alternate;will-change:transform}
+@keyframes g2amb{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.06)}100%{transform:translate3d(2%,-2%,0) scale(1.02)}}
+.ui-glass body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* cards rise one after another when a tab opens (not on every re-render) */
+.ui-glass .enter>.pad>*{animation:g2rise .52s cubic-bezier(.2,.8,.2,1) backwards}
+.ui-glass .enter>.pad>:nth-child(2){animation-delay:.04s}.ui-glass .enter>.pad>:nth-child(3){animation-delay:.08s}
+.ui-glass .enter>.pad>:nth-child(4){animation-delay:.12s}.ui-glass .enter>.pad>:nth-child(5){animation-delay:.16s}
+.ui-glass .enter>.pad>:nth-child(6){animation-delay:.2s}.ui-glass .enter>.pad>:nth-child(n+7){animation-delay:.24s}
+@keyframes g2rise{from{opacity:0;transform:translateY(14px)}}
+.ui-glass .tap-card{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ui-glass .tap-card:active{transform:scale(.985);transition-duration:.1s}
+/* the day's fuel: a big instrument, calories (white, outer) and protein (volt, inner) left today */
+.h1-day{font-size:26px;margin:6px 0 2px}
+.h1-day+.resume{margin-top:16px}
+.gauge .dl.t-none{color:var(--mu)}
+.orb{display:block;width:100%;color:inherit;text-align:center;position:relative;margin-top:2px}
+.orb-w{position:relative;width:300px;max-width:100%;aspect-ratio:1;margin:0 auto}
+.orb-w svg{position:relative;width:100%;height:100%;overflow:visible}
+.orb-halo{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(212,255,58,.13),rgba(212,255,58,0) 68%);animation:g2breathe 6s ease-in-out infinite}
+.orb.over .orb-halo{background:radial-gradient(circle,rgba(255,122,51,.16),rgba(255,122,51,0) 68%)}
+.orb.idle .orb-halo{display:none}
+@keyframes g2breathe{50%{transform:scale(1.1);opacity:.7}}
+.orb-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.orb-v{font-family:var(--d);font-size:40px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:8px;white-space:nowrap}
+.orb.over .orb-v{color:var(--org)}
+.orb-u{font-size:14px;font-weight:600;color:var(--mu);margin-top:5px}
+.orb-p{margin-top:12px;padding:6px 12px;border-radius:999px;background:rgba(212,255,58,.12);color:var(--volt);font-size:14px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(212,255,58,.28);white-space:nowrap}
+.enter .fr-a{animation:g2draw 1.1s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.enter .orb-spark{animation:g2fade .5s ease-out 1.1s backwards}
+@keyframes g2draw{from{stroke-dashoffset:var(--L)}}
+@keyframes g2fade{from{opacity:0}}
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.mac>span{display:block;border-radius:18px;padding:11px 12px 12px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);text-align:left}
+.mac s{display:block;text-decoration:none;font-size:12px;font-weight:600;color:var(--mu)}
+.mac b{display:block;font-family:var(--d);font-size:16px;font-weight:600;letter-spacing:-.03em;margin-top:4px;white-space:nowrap}
+.mac .ov b{color:var(--bad)}
+.mac b small{font-family:var(--f);font-size:11px;color:var(--mu2);font-weight:600;letter-spacing:0}
+.mac i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
+.mac i em{display:block;height:100%;border-radius:2px}
+.orb-f{display:flex;justify-content:center;gap:12px;margin-top:12px;font-size:13px;color:var(--mu)}
+.orb-f b{color:var(--tx);font-weight:600}
+.orb-f em{font-style:normal;color:var(--volt);font-weight:600}
+/* «Питание» (Стекло 2.0): title with the weight chip, the eaten-today hero, macro rings, meal timeline */
+.tab-hr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tab-hr .h1{margin-right:auto}
+.wt-chip{display:flex;flex-direction:column;align-items:flex-end;padding:8px 14px;border-radius:16px;background:var(--s2);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:inherit}
+.wt-chip b{font-family:var(--d);font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.wt-chip b small{font-family:var(--f);font-size:12px;color:var(--mu);font-weight:600;letter-spacing:0}
+.wt-chip span{font-size:11px;color:var(--mu2);margin-top:2px;white-space:nowrap}
+.fhero{margin-top:0;padding:20px}
+.fh-chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--volt-dim);color:var(--volt);white-space:nowrap}
+.fh-chip.bad{background:rgba(255,122,51,.15);color:var(--org)}
+.fh-v{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.fh-v b{font-family:var(--d);font-size:46px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.fh-v span{font-size:15px;font-weight:600;color:var(--mu)}
+.fh-tr{height:12px;border-radius:6px;margin-top:16px;background:rgba(255,255,255,.08)}
+.fh-tr .nb-in{border-radius:6px;background:linear-gradient(90deg,#BDBDC6,#FFFFFF);box-shadow:0 0 18px rgba(255,255,255,.35)}
+.fh-tr .nb-ov{border-radius:0 6px 6px 0}
+.fh-tr .nb-goal{top:-5px;bottom:-5px}
+.enter .nb-in{animation:g2grow .9s cubic-bezier(.2,.8,.2,1) .15s backwards;transform-origin:left}
+@keyframes g2grow{from{transform:scaleX(0)}}
+.fh-ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+.fh-r{position:relative;width:88px;max-width:100%;aspect-ratio:1;margin:0 auto}
+.fh-r svg{width:100%;height:100%;overflow:visible}
+.fh-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fh-c b{font-family:var(--d);font-size:19px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.fh-c small{font-size:11px;color:var(--mu2);margin-top:3px}
+.fh-l{font-size:14px;font-weight:600;margin-top:8px}
+.fh-m .nb-n{margin-top:2px}
+.enter .fr-2{animation-delay:.9s}
+.ml-share{display:flex;gap:2px;height:6px;margin-top:14px;border-radius:3px;overflow:hidden}
+.ml-share i{display:block;min-width:4px}
+.ml-g{position:relative;padding-left:22px}
+.ml-g:before{content:'';position:absolute;left:3px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--mc,#fff);box-shadow:0 0 10px var(--mc,#fff)}
+.ml-g:after{content:'';position:absolute;left:7px;top:20px;bottom:-12px;width:1px;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0))}
+.ml-g:last-child:after{display:none}
+.ui-glass .ml-gh{border-bottom:0;padding-bottom:2px}
+.ui-glass .ml-gh span:first-child{color:var(--tx)}
+.ui-glass .ml-k small{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:999px;background:var(--volt-dim)}
+.ui-glass .meal-btn{background:linear-gradient(135deg,rgba(212,255,58,.17),rgba(212,255,58,.03) 62%),var(--s1);border-color:rgba(212,255,58,.32);box-shadow:0 14px 40px -16px rgba(212,255,58,.45)}
+.ui-glass .meal-btn .mb-ic{background:var(--volt);color:var(--ink);box-shadow:0 0 24px rgba(212,255,58,.45)}
+.ui-glass .wt-v{font-family:var(--d);font-size:40px;letter-spacing:-.05em}
+.ui-glass .wt-v small{font-family:var(--f);font-size:15px;font-weight:600;letter-spacing:0;color:var(--mu);margin:0 8px 0 3px}
+.ui-glass .wt-sp{height:96px}
+.ui-glass .wt-main{flex-direction:column;align-items:stretch;gap:14px}
+.ui-glass .wt-d{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;text-align:left}
+.ui-glass .wt-d div{white-space:nowrap}
+/* «Тренировки» (Стекло 2.0) */
+.ui-glass .seg{position:relative;gap:0;padding:4px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.05)}
+.ui-glass .seg button{position:relative;z-index:1;border-radius:14px;background:transparent;will-change:transform}
+.ui-glass .seg button.on{background:transparent;color:var(--tx)}
+.seg-ind{display:none}
+.ui-glass .seg-ind{display:block;position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:14px;
+  transform:translateX(calc(var(--i,0)*100%));
+  background:linear-gradient(180deg,rgba(255,255,255,calc(.17 - .1*var(--g,0))),rgba(255,255,255,calc(.08 - .05*var(--g,0))));
+  -webkit-backdrop-filter:saturate(calc(100% + var(--g,0)*80%)) brightness(calc(1 + var(--g,0)*.25));backdrop-filter:saturate(calc(100% + var(--g,0)*80%)) brightness(calc(1 + var(--g,0)*.25));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.30 + .4*var(--g,0))),inset 0 0 0 calc(.5px + var(--g,0)*.5px) rgba(255,255,255,calc(.14 + .2*var(--g,0))),0 4px 14px rgba(0,0,0,.28)}
+.ui-glass .hero{height:264px;border-radius:28px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
+.ui-glass .hero img{filter:grayscale(.2) contrast(1.05);transform:scale(1.04)}
+.ui-glass .hero:after{background:linear-gradient(180deg,rgba(8,8,10,0) 18%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.95) 100%),radial-gradient(90% 60% at 0% 100%,rgba(212,255,58,.14),transparent 70%)}
+.ui-glass .hero .tag{border-radius:999px;padding:5px 12px;box-shadow:0 0 22px rgba(212,255,58,.45)}
+.ui-glass .hero h3{font-family:var(--d);font-size:32px;font-weight:700;letter-spacing:-.05em}
+.ui-glass .hero .meta{display:flex;flex-wrap:wrap;gap:6px}
+.hero-t{display:none}
+/* room after the last card, so day C also snaps to the left edge like A and B */
+.ui-glass .car:after{content:"";flex:0 0 20px}
+.ui-glass .car .hero{transition:opacity .3s}
+.ui-glass .car .hero:not(.cur){opacity:.35}
+.ui-glass .car .hero:not(.cur) .hero-t{opacity:0}
+.ui-glass .hero-t{display:block;position:absolute;z-index:1;top:14px;right:14px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(20,20,24,.45);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08)}
+.ui-glass .hero .meta span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ui-glass .thumb{position:relative;overflow:visible;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ui-glass .thumb img{border-radius:15px}
+.pi-n{display:none}
+.ui-glass .pi-n{display:grid;place-items:center;position:absolute;left:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;color:var(--tx);
+  background:rgba(30,30,34,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.ui-glass .pitem.ss{position:relative}
+.ui-glass .pitem.ss:before{content:'';position:absolute;left:-11px;top:0;bottom:0;width:3px;background:var(--blue-b);box-shadow:0 0 10px rgba(122,167,255,.6)}
+.ui-glass .pitem.ss-a:before{top:16px;border-radius:2px 2px 0 0}
+.ui-glass .pitem.ss-z:before{bottom:16px;border-radius:0 0 2px 2px}
+.ui-glass .pitem .badge{padding:2px 8px;border-radius:999px;background:rgba(122,167,255,.14);color:var(--blue-b);font-size:12px;vertical-align:2px}
+/* «Сон» (Стекло 2.0): the night on a 24-hour dial */
+.sl-dial{position:relative;width:236px;max-width:100%;aspect-ratio:1;margin:10px auto 0}
+.sl-dial svg{width:100%;height:100%;overflow:visible}
+.sl-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sl-dc b{font-family:var(--d);font-size:28px;font-weight:700;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.sl-dc b small{font-family:var(--f);font-size:13px;font-weight:600;color:var(--mu);letter-spacing:0;margin:0 4px 0 2px}
+.sl-dc>span{font-size:13px;color:var(--mu);margin-top:4px}
+.sl-vd{margin-top:8px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.sl-vd.ok{background:rgba(143,211,255,.13);color:#8FD3FF}
+.sl-vd.bad{background:rgba(255,138,91,.14);color:#FF8A5B}
+.ui-glass .sl .sl-bw{justify-content:center;gap:10px;text-align:left;margin-top:6px}
+.ui-glass .sl .sl-bw div{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;padding:8px 14px 8px 10px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ui-glass .sl .sl-bw i{grid-row:span 2;width:10px;height:10px;border-radius:50%}
+.ui-glass .sl .sl-bw i.mo{background:#7B5CFF;box-shadow:0 0 10px #7B5CFF}
+.ui-glass .sl .sl-bw i.su{background:#FFC857;box-shadow:0 0 10px #FFC857}
+.ui-glass .sl .sl-bw b{font-family:var(--d);font-size:17px;margin:0}
+.ui-glass .sl-bar{height:12px;gap:3px}
+.ui-glass .sl-bar i{border-radius:6px;box-shadow:0 0 12px -2px currentColor}
+.ui-glass .sl-st b{font-family:var(--d);font-weight:700;letter-spacing:-.04em}
+.ui-glass .sl.lux{background-image:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 34%),radial-gradient(110% 80% at 50% -10%,rgba(123,92,255,.26),transparent 60%),radial-gradient(80% 60% at 100% 110%,rgba(143,211,255,.12),transparent 60%)}
+/* «Тренер» (Стекло 2.0): the 8-week tonnage hero */
+.ch{margin-top:0}
+.ch .eyebrow{white-space:nowrap}
+.ch-v{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.ch-v b{font-family:var(--d);font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.ch-v span{font-size:15px;font-weight:600;color:var(--mu)}
+.ch-s{display:flex;gap:16px;margin-top:8px;font-size:14px;color:var(--mu)}
+.ch-s b{color:var(--tx);font-weight:700}
+.ch-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;height:120px;margin-top:18px;align-items:end}
+.ch-b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.ch-b span{font-size:10px;color:var(--mu2);margin-bottom:5px;white-space:nowrap}
+.ch-b i{display:block;width:100%;max-width:26px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.ch-b.now i{background:linear-gradient(180deg,#EFFFAE,#9DBF2A);box-shadow:0 0 18px rgba(212,255,58,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.ch-b.now span{color:var(--volt);font-weight:700}
+.enter .ch-b i{animation:g2up .8s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:bottom}
+.enter .ch-b:nth-child(2) i{animation-delay:.04s}.enter .ch-b:nth-child(3) i{animation-delay:.08s}.enter .ch-b:nth-child(4) i{animation-delay:.12s}
+.enter .ch-b:nth-child(5) i{animation-delay:.16s}.enter .ch-b:nth-child(6) i{animation-delay:.2s}.enter .ch-b:nth-child(7) i{animation-delay:.24s}.enter .ch-b:nth-child(8) i{animation-delay:.28s}
+@keyframes g2up{from{transform:scaleY(0)}}
+.ch .wt-ax{margin-top:8px}
+/* Тренировка и шторки (Стекло 2.0): light touches only, the workout screen must stay fast to read */
+.ui-glass .set-row .num{font-family:var(--d);letter-spacing:-.03em}
+.ui-glass .set-row.done .check{box-shadow:0 0 20px rgba(212,255,58,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.ui-glass .set-row.done .num{box-shadow:inset 0 0 0 1px rgba(212,255,58,.22)}
+.ui-glass .rest{background:rgba(28,28,32,.72);border-color:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.ui-glass .rest.end{background:var(--volt);box-shadow:0 0 40px rgba(212,255,58,.5)}
+.ui-glass .rest .rb{background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.ui-glass .rest.end .rb{background:rgba(11,11,12,.12);box-shadow:none}
+.ui-glass .sheet{border-radius:32px 32px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+.ui-glass .sheet .grab{width:44px;background:rgba(255,255,255,.28)}
+.ui-glass .scrim{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.coach.fold .pl-row:not(.focus){display:none}
+.co-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;font-size:14px;font-weight:700;color:var(--volt)}
+.co-more svg{width:16px;height:16px;transition:transform .25s}
+.co-more.on svg{transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.ui-glass body:before,.ui-glass .enter>.pad>*,.enter .fr-a,.enter .orb-spark,.orb-halo,.enter .nb-in,.enter .ch-b i{animation:none}}
 </style>
 </head>
 <body>
@@ -1965,6 +2154,9 @@ function aiCardHtml(){
   else if(plan)h+='<div class="glass ai coach">'+hd+aiPlanHtml(plan.text)+(S.aiBusy.plan?AI_FRESH:'')+'<div class="note-s" style="margin-top:14px">Цифры на каждое упражнение уже ждут в тренировке — режим подберу по самочувствию перед стартом.</div></div>';
   else if(S.aiBusy.plan)h+='<div class="glass ai coach">'+hd+'<div class="wait" style="margin-top:12px"><i></i>Смотрю тренировки, сон и питание — это до минуты</div></div>';
   else if(S.aiErr.plan)h+='<div class="glass ai coach">'+hd+'<div class="co-err"><span class="tx muc">Не ответил: '+esc(S.aiErr.plan)+'. Без него цели посчитаю по правилам методики.</span><button class="btn2" data-act="ai-retry">Повторить</button></div></div>';
+  // On «Сегодня» the card shows the verdict and today's focus; recovery and food open on a tap
+  if(/class="pl-row"/.test(h)){h=h.replace('class="glass ai coach"','class="glass ai coach'+(S.coachOpen?'':' fold')+'"');
+    h=h.replace(/<\/div>$/,'<button class="co-more'+(S.coachOpen?' on':'')+'" data-act="coach-more"><span>'+(S.coachOpen?'Свернуть':'Подробнее: сон и питание')+'</span>'+I.fwd+'</button></div>')}
   return h;
 }
 /* The coach card head and a one-line verdict computed here from the schedule and recovery, so it costs no AI call. */
@@ -1987,7 +2179,7 @@ function aiReviewCardHtml(){
   var rv=aiGet('review');
   if(rv&&rv.date>=isoAdd(today,-2)){var rw=null;workoutsList().forEach(function(x){if(x.date===rv.date&&x.name===baseName(rv.workout))rw=x});
     var rs=rw?wkStats(rw):null;
-    h+='<button class="glass ai tap" data-act="hist" data-key="'+(rw?esc(rw.key):'')+'"><div class="eyebrow hot">Разбор тренировки · '+esc(fmtDay(rv.date))+'</div><div class="rv-row" style="margin-top:14px">'+(rs?donut(mixSegs(rs.count),66,8,'<b style="font-size:17px">'+rs.count.up+'<small style="font-size:11px;color:var(--mu)">/'+rs.list.length+'</small></b>'):'')+'<div class="ttl">'+esc((rv.data&&rv.data.title)||rv.text)+'</div></div>'+(rs&&rs.prs?'<div class="row" style="display:flex;gap:6px;margin-top:12px"><span class="chip heat">★ '+plural(rs.prs,'рекорд','рекорда','рекордов')+'</span><span class="chip up">↑ '+rs.count.up+' в плюсе</span></div>':'')+'<div class="go"><span>'+(rw?'Разбор, графики и упражнения':'Читать разбор')+'</span>'+I.fwd+'</div></button>'}
+    h+='<button class="glass ai tap" data-act="hist" data-key="'+(rw?esc(rw.key):'')+'"><div class="eyebrow hot">Разбор тренировки · '+esc(fmtDay(rv.date))+'</div><div class="rv-row" style="margin-top:14px">'+(rs?donut(mixSegs(rs.count),66,8,'<b style="font-size:17px">'+rs.count.up+'<small style="font-size:11px;color:var(--mu)">/'+rs.list.length+'</small></b>'):'')+'<div class="ttl">'+esc((rv.data&&rv.data.title)||rv.text)+'</div></div>'+(rs&&rs.prs?'<div class="row" style="display:flex;gap:6px;margin-top:12px"><span class="chip heat">★ '+plural(rs.prs,'рекорд','рекорда','рекордов')+'</span></div>':'')+'<div class="go"><span>'+(rw?'Разбор, графики и упражнения':'Читать разбор')+'</span>'+I.fwd+'</div></button>'}
   return h;
 }
 function aiReviewHtml(){
@@ -2071,7 +2263,7 @@ function gauge(label,v,unit,dec,b,hi,vs){
   var s='<svg viewBox="0 0 110 64" aria-hidden="true"><path d="'+arc(cx,cy,r,-A,A)+'" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="'+sw+'" stroke-linecap="round"/>';
   if(v!=null)s+=glow('<path d="'+arc(cx,cy,r,-A,Math.max(-A+0.03,t*A))+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round"/>',110,64);
   if(b)s+='<line x1="'+cx+'" y1="'+(cy-r-8)+'" x2="'+cx+'" y2="'+(cy-r+7)+'" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>';
-  return '<div class="gauge">'+s+'</svg><b>'+(v!=null?fmtN(Math.round(v*k)/k):'—')+(unit?'<small>'+unit+'</small>':'')+'</b><span>'+label+'</span>'+(d?'<em class="dl '+cls+'">'+d+'</em>':'')+'</div>';
+  return '<div class="gauge">'+s+'</svg><b>'+(v!=null?fmtN(Math.round(v*k)/k):'—')+(unit?'<small>'+unit+'</small>':'')+'</b><span>'+label+'</span>'+(d?'<em class="dl '+(tone==='ok'&&d!=='в норме'?'t-none':cls)+'">'+d+'</em>':'')+'</div>';
 }
 function trendSvg(v){
   if(v.length<2)return '';
@@ -2255,6 +2447,24 @@ function dayCaps(wd,tap){
   var today=todayISO();
   return '<div class="days">'+[0,1,2,3,4,5,6].map(function(i){var d=isoAdd(wd.ws,i),w=wd.list.filter(function(x){return x.date===d})[0];
     return '<div class="day">'+WD2[(i+1)%7]+'<'+(w&&tap?'button data-act="hist" data-key="'+esc(w.key)+'"':'div')+' class="cap'+(w?' on':'')+(d===today?' today':'')+'">'+(w?esc(dayLetter(w.name)):'·')+'</'+(w&&tap?'button':'div')+'></div>'}).join('')+'</div>';
+}
+/* «Тренер» hero: the tonnage of the last 8 weeks as glowing bars (this week in volt, still filling up), the workouts
+   and records of the 4 full weeks against the 4 before them. Only shown with 3+ weeks of workouts. */
+function coachHeroHtml(){
+  if(!(S.boot.log||[]).length)return '';
+  var cur=weekStart(todayISO()),W=[];for(var i=8;i>=0;i--)W.push(weekData(isoAdd(cur,-7*i)));
+  var P=W.slice(0,1);W=W.slice(1); // the week before the chart: with the chart's first 3 it makes the month to compare with
+  if(W.filter(function(w){return w.list.length}).length<3)return '';
+  var max=Math.max.apply(null,W.map(function(w){return w.ton}))||1,sum=function(a,k){return a.reduce(function(p,w){return p+(k==='n'?w.list.length:w[k])},0)};
+  var last4=W.slice(3,7),n4=sum(last4,'n'),t4=sum(last4,'ton'),pr4=sum(last4,'prs');
+  // per workout, so a week with fewer visits (or the first weeks of the program) does not swing it
+  var PW=P.concat(W.slice(0,3)),nP=sum(PW,'n'),tP=sum(PW,'ton'),d=nP>=4&&n4?Math.round(((t4/n4)/(tP/nP)-1)*100):null;
+  var bars=W.map(function(w,k){var hgt=Math.max(4,w.ton/max*100),now=k===7;
+    return '<div class="ch-b'+(now?' now':'')+'"><span>'+(w.ton?fmtT(w.ton):'')+'</span><i style="height:'+hgt.toFixed(0)+'%"></i></div>'}).join('');
+  return '<div class="glass lux ch"><div class="row-b"><span class="eyebrow">Тоннаж · 8 недель</span>'+(d!=null?'<span class="fh-chip'+(d<-10?' bad':'')+'">'+(d>0?'+':d<0?'−':'±')+Math.abs(d)+'% за тренировку</span>':'')+'</div>'+
+    '<div class="ch-v"><b>'+fmtT(t4)+'</b><span>т за 4 недели</span></div>'+
+    '<div class="ch-s"><span><b>'+n4+'</b> '+plural(n4,'тренировка','тренировки','тренировок').replace(/^\d+ /,'')+'</span><span><b>★ '+pr4+'</b> '+plural(pr4,'рекорд','рекорда','рекордов').replace(/^\d+ /,'')+'</span></div>'+
+    '<div class="ch-bars">'+bars+'</div><div class="wt-ax"><span>'+esc(fmtDay(W[0].ws))+'</span><span>эта неделя</span></div></div>';
 }
 function weekCardHtml(){
   if(!(S.boot.log||[]).length)return '';
@@ -2477,11 +2687,50 @@ var TAB_IC={
 var TABS=[['today','Сегодня'],['train','Тренировки'],['food','Питание'],['sleep','Сон'],['coach','Тренер']];
 function tabbarHtml(){
   // the lens starts under the tab left last time and slides to the new one (see tabIndGo)
-  var i=0;TABS.forEach(function(t,k){if(t[0]===S.tab)i=k});var p=S.tabInd==null?i:S.tabInd;S.tabInd=i;
+  var i=0;TABS.forEach(function(t,k){if(t[0]===S.tab)i=k});var LT=lensOf('tab'),p=LT.raf?LT.pos.x:S.tabInd==null?i:S.tabInd;S.tabInd=i;
   return '<nav class="tabbar" role="tablist"><i class="tab-ind" aria-hidden="true" style="--i:'+p+'" data-to="'+i+'"></i>'+TABS.map(function(t){var on=S.tab===t[0];
     return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-act="tab" data-tab="'+t[0]+'">'+TAB_IC[t[0]]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>';
 }
-function tabIndGo(){var e=$('.tab-ind');if(e&&e.dataset.to!==e.style.getPropertyValue('--i'))requestAnimationFrame(function(){requestAnimationFrame(function(){e.style.setProperty('--i',e.dataset.to)})})}
+/* The tab lens travels on springs and swells into clear glass on the way (wider and taller, out of phase, so it
+   wobbles like a drop), magnifying the tabs it passes, then settles flat under the new tab. Springs and the swell
+   ratios follow liquid-glass (MIT, github.com/bilalgursen/liquid-glass, controls/glass/physics.ts, glass-lens.tsx);
+   that kit refracts in WebGL, here the lens is CSS. Reduced motion: the lens jumps. */
+function stepSpring(s,target,w,z,dt){
+  var d=s.x-target;
+  if(z>0.9995){var b=s.v+w*d,e=Math.exp(-w*dt);s.x=target+(d+b*dt)*e;s.v=(s.v-w*b*dt)*e}
+  else{var wd=w*Math.sqrt(1-z*z),b2=(s.v+z*w*d)/wd,e2=Math.exp(-z*w*dt),c=Math.cos(wd*dt),sn=Math.sin(wd*dt),x=(d*c+b2*sn)*e2;
+    s.x=target+x;s.v=e2*wd*(b2*c-d*sn)-z*w*x}
+  var done=Math.abs(s.x-target)<5e-4*Math.max(1,Math.abs(target))&&Math.abs(s.v)<0.005;if(done){s.x=target;s.v=0}
+  return !done;
+}
+var LENSES={};
+function lensOf(key){return LENSES[key]||(LENSES[key]={pos:{x:0,v:0},sw:{x:0,v:0},sy:{x:0,v:0},raf:0,to:0})}
+/* Slides the lens `sel` (style --i = where it stands, data-to = where it goes) inside its bar of equal buttons. */
+function lensGo(key,sel){
+  var e=$(sel);if(!e)return;var L=lensOf(key);
+  var to=+e.dataset.to,from=+e.style.getPropertyValue('--i');
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(L.raf){from=L.pos.x;cancelAnimationFrame(L.raf);L.raf=0}else{L.pos={x:from,v:0};L.sw={x:0,v:0};L.sy={x:0,v:0}}
+  L.to=to;
+  if(still||from===to){e.style.setProperty('--i',to);e.style.transform='';return}
+  var t0=0;
+  var frame=function(now){
+    var dt=t0?Math.min(0.034,(now-t0)/1000):1/60;t0=now;
+    var lens=$(sel);if(!lens){L.raf=0;return}   // the bar was redrawn: the new one picks up from L
+    var far=Math.abs(L.pos.x-L.to)>0.12;
+    var a=stepSpring(L.pos,L.to,15,0.72,dt),b=stepSpring(L.sw,far?1:0,17,0.5,dt),c=stepSpring(L.sy,far?1:0,12,0.45,dt);
+    var sw=1+0.12*L.sw.x,sy=1+0.35*L.sy.x,glass=Math.max(0,Math.min(1,L.sy.x));
+    lens.style.transform='translateX(calc('+L.pos.x.toFixed(4)+' * 100%)) scale('+sw.toFixed(4)+','+sy.toFixed(4)+')';
+    lens.style.setProperty('--g',glass.toFixed(3));
+    // the buttons under the lens grow a little, as if seen through it
+    $$('button',lens.parentNode).forEach(function(bt,k){var d=Math.abs(k-L.pos.x),m=1+0.16*glass*Math.max(0,1-d);
+      bt.style.transform=m>1.001?'scale('+m.toFixed(3)+')':''});
+    if(a||b||c){L.raf=requestAnimationFrame(frame);return}
+    L.raf=0;lens.style.transform='';lens.style.setProperty('--i',L.to);lens.style.setProperty('--g',0);
+  };
+  L.raf=requestAnimationFrame(frame);
+}
+function tabIndGo(){lensGo('tab','.tab-ind')}
 function openTab(t){if(!TAB_IC[t])return;S.tab=t;S.view='home';render()}
 function renderHome(){
   if(!TAB_IC[S.tab])S.tab='today';
@@ -2490,9 +2739,10 @@ function renderHome(){
   var hs0=$('#home-scroll');if(hs0&&S.homeTab)S.tabTop[S.homeTab]=hs0.scrollTop;
   var body={today:homeToday,train:homeTrain,food:homeFood,sleep:homeSleep,coach:homeCoach}[S.tab]();
   var cta=S.tab==='train'; // the start button lives on Тренировки only; on Today it took the screen's space
-  $('#app').innerHTML='<div class="screen">'+ptrHtml()+'<div class="scroll" id="home-scroll"><div class="pad">'+body+'<div style="height:28px"></div></div></div>'+
+  var entering=S.homeTab!==S.tab; // a tab just opened: its cards rise in (a re-render of the same tab stays still)
+  $('#app').innerHTML='<div class="screen">'+ptrHtml()+'<div class="scroll'+(entering?' enter':'')+'" id="home-scroll"><div class="pad">'+body+'<div style="height:28px"></div></div></div>'+
     (cta?'<div class="bottom tabbed" id="home-cta">'+homeCta()+'</div>':'')+tabbarHtml()+'</div>';
-  S.homeTab=S.tab;tabIndGo();
+  S.homeTab=S.tab;tabIndGo();if(entering)countUp($('#home-scroll'));
   var hc=$('#home-cta'),hsc=$('#home-scroll');if(hc&&hsc)hsc.style.setProperty('--cta-room',(hc.offsetHeight+90)+'px'); // the list ends above the floating start panel
   var car=$('#car');
   if(car){snapCar(false);car.addEventListener('scroll',function(){clearTimeout(car._t);car._t=setTimeout(onCarStop,90)},{passive:true})}
@@ -2528,7 +2778,7 @@ function homeToday(){
   var today=todayISO(),rec=recovery(),nd=nextDay(),draft=sheetDraft();
   var greet=['Доброй ночи','Доброе утро','Добрый день','Добрый вечер'][Math.floor(new Date().getHours()/6)];
   var h='<div class="h-top"><span class="h-date">'+esc(fmtWd(today))+', '+esc(fmtDay(today))+'</span><span class="sync-host">'+syncPill()+'</span>'+(NB?'<button class="wb-gear" data-act="app-settings" aria-label="Настройки приложения">'+I.gear+'</button>':'')+'</div>';
-  h+='<h1 class="h1">'+greet+',<br>Сергей</h1>';
+  h+='<h1 class="h1 h1-day">'+greet+', Сергей</h1>';
   if(S.session){
     var tt=totals();
     h+='<button class="resume" data-act="resume"><span class="t"><b>Тренировка идёт · Full Body '+esc(S.session.day)+'</b><span>'+(S.session.backfill?'Задним числом за '+fmtDay(S.session.date):tt.done+' из '+tt.planned+' подходов')+'</span></span>'+I.play+'</button>';
@@ -2536,9 +2786,10 @@ function homeToday(){
   }else if(draft){
     h+='<button class="resume alt" data-act="restore"><span class="t"><b>Продолжить Full Body '+esc(draft.day)+'</b><span>В таблице уже '+plural(draft.rows.length,'подход','подхода','подходов')+' за сегодня</span></span>'+I.play+'</button>';
   }
+  h+=fuelHtml(); // the hero: what is left to eat today, seen at a glance
   if(rec&&rec.ill)h+=illnessHtml(rec.ill);
-  // The day first: the coach's verdict, the recovery summary, the morning mark, then today's tasks and the evening habits.
-  // Calories, weight and the next workout live on their own tabs.
+  // Then the day: the coach's verdict, the recovery summary, the morning mark, today's tasks and the evening habits.
+  // Weight and the next workout live on their own tabs.
   if(aiOn())h+='<div id="ai-card">'+aiCardHtml()+'</div>';
   if(rec)h+='<button class="tap-card" data-act="tab" data-tab="sleep">'+recoveryCardHtml(rec,false)+'</button>';
   h+=fridayBedHtml(rec);
@@ -2548,13 +2799,53 @@ function homeToday(){
   unloggedWatch().forEach(function(w){h+=watchNotice(w)});
   return h;
 }
+/* «Топливо дня»: calories and protein left today against the goals of «Питание» (the same numbers as its card).
+   A bezel of ticks lit up to the calories eaten, two rings with glowing ends, the calories left in the middle.
+   Nothing eaten yet: the rings are empty and the whole goal is left. */
+function fuelHtml(){
+  var N=S.boot.nutrition||[],t=todayISO(),r=null,i;
+  for(i=N.length-1;i>=0;i--)if(N[i].date===t){r=N[i];break}
+  var goal=function(k){if(r&&r[k]!=null)return r[k];for(var j=N.length-1;j>=0;j--)if(N[j][k]!=null)return N[j][k];return null};
+  var gk=goal('kcalGoal'),gp=goal('pGoal'),gf=goal('fGoal'),gc=goal('cGoal');
+  if(!gk)return '';
+  var k=r&&r.kcal||0,p=r&&r.p||0,fmt=function(v){return Math.round(v).toLocaleString('ru-RU')};
+  var kf=Math.min(1,k/gk),pf=gp?Math.min(1,p/gp):0,C=150,id='fu'+(++svgN);
+  var defs='<defs><linearGradient id="'+id+'k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BDBDC6"/></linearGradient>'+
+    '<linearGradient id="'+id+'p" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9EE01E"/><stop offset=".6" stop-color="#D4FF3A"/><stop offset="1" stop-color="#F1FFB8"/></linearGradient></defs>';
+  var ticks='',lit=Math.round(72*kf);
+  for(i=0;i<72;i++){var a=i/72*2*Math.PI-Math.PI/2,r0=i%6?140:135,c=Math.cos(a),sn=Math.sin(a);
+    ticks+='<line x1="'+(C+r0*c).toFixed(1)+'" y1="'+(C+r0*sn).toFixed(1)+'" x2="'+(C+146*c).toFixed(1)+'" y2="'+(C+146*sn).toFixed(1)+'" stroke="'+(i<lit?'rgba(255,255,255,.62)':'rgba(255,255,255,.14)')+'" stroke-width="1.6" stroke-linecap="round"/>'}
+  var ring=function(R,f,col,track){var L=2*Math.PI*R,o='<circle cx="'+C+'" cy="'+C+'" r="'+R+'" fill="none" stroke="'+track+'" stroke-width="18"/>';
+    if(f>0){var a=f*2*Math.PI-Math.PI/2;
+      o+=glow('<circle class="fr-a" cx="'+C+'" cy="'+C+'" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="18" stroke-linecap="round" stroke-dasharray="'+L.toFixed(1)+'" stroke-dashoffset="'+(L*(1-f)).toFixed(1)+'" transform="rotate(-90 '+C+' '+C+')" style="--L:'+L.toFixed(1)+'"/>',300,300);
+      if(f<1)o+='<circle class="orb-spark" cx="'+(C+R*Math.cos(a)).toFixed(1)+'" cy="'+(C+R*Math.sin(a)).toFixed(1)+'" r="4.5" fill="#FFFFFF"/>'}
+    return o};
+  var svg='<svg viewBox="0 0 300 300" aria-hidden="true">'+defs+ticks+ring(118,kf,'url(#'+id+'k)','rgba(255,255,255,.07)')+(gp?ring(94,pf,'url(#'+id+'p)','rgba(212,255,58,.10)'):'')+'</svg>';
+  var left=gk-k,over=left<0;
+  var center='<div class="orb-c"><span class="eyebrow">'+(over?'Сверх цели':'Осталось')+'</span><b class="orb-v">'+(over?'+':'')+'<span data-count="'+Math.round(Math.abs(left))+'">'+fmt(Math.abs(left))+'</span></b><span class="orb-u">ккал</span>'+
+    (gp?'<span class="orb-p">'+(p>=gp?'Белок закрыт':fmt(gp-p)+' г белка')+'</span>':'')+'</div>';
+  var mac=function(lbl,v,g,col){if(!g)return '';var w=v!=null?Math.min(100,v/g*100):0,ov=lbl!=='Белок'&&v>g*1.05;if(ov)col='var(--bad)';
+    return '<span'+(ov?' class="ov"':'')+'><s>'+lbl+'</s><b>'+(v!=null?fmt(v):'—')+'<small> / '+fmt(g)+' г</small></b><i><em style="width:'+w.toFixed(0)+'%;background:'+col+'"></em></i></span>'};
+  var macs=mac('Белок',r?r.p:null,gp,'#D4FF3A')+mac('Жиры',r?r.f:null,gf,'#FF7A33')+mac('Углеводы',r?r.c:null,gc,'#7AA7FF');
+  var foot=(r?'<span>Съедено <b>'+fmt(k)+'</b> из '+fmt(gk)+'</span>':'<span>Сегодня ещё ничего не внесено</span>')+'<em>'+(over?'Еда за день':'Что съесть')+' →</em>';
+  return '<button class="orb tap-card'+(over?' over':k>0?'':' idle')+'" data-act="tab" data-tab="food" aria-label="Питание: осталось '+fmt(Math.max(0,left))+' ккал'+(gp?' и '+fmt(Math.max(0,gp-p))+' г белка':'')+'">'+
+    '<div class="orb-w"><div class="orb-halo" aria-hidden="true"></div>'+svg+center+'</div>'+(macs?'<div class="mac">'+macs+'</div>':'')+'<div class="orb-f">'+foot+'</div></button>';
+}
+/* the hero number counts up when its tab opens */
+function countUp(root){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  $$('[data-count]',root).forEach(function(el){var to=+el.dataset.count,t0=0,end=el.textContent;if(!(to>0))return;
+    var step=function(now){if(!t0)t0=now;var q=Math.min(1,(now-t0)/850),e=1-Math.pow(1-q,3);el.textContent=q<1?Math.round(to*e).toLocaleString('ru-RU'):end;if(q<1)requestAnimationFrame(step)};
+    el.textContent='0';requestAnimationFrame(step)});
+}
 function watchNotice(w){
   return '<div class="notice"><div class="ic">'+I.watch+'</div><div class="tx"><b>'+esc(fmtDay(w.date))+' — подходы не записаны</b><span>Apple Watch: '+Math.round(w.minutes)+' мин'+(w.kcal?' · '+Math.round(w.kcal)+' ккал':'')+'</span></div><button class="btn2" data-act="backfill" data-date="'+w.date+'">Внести</button></div>';
 }
 function homeTrain(){
   var b=S.boot,nd=nextDay(),h=tabTitle('Тренировки');
-  h+='<div class="sec" style="margin-top:4px"><h2>Программа</h2><span>'+esc(String(b.program.totalSets||'').replace(/\D+$/,''))+(b.program.totalSets?' подходов в неделю':'')+'</span></div>';
-  h+='<div class="seg" id="seg">'+['A','B','C'].map(function(d){return '<button data-act="day" data-day="'+d+'" class="'+(d===S.day?'on':'')+'">'+d+(d===nd?'<span class="dot"></span>':'')+'</button>'}).join('')+'</div>';
+  h+='<div class="sec" style="margin-top:4px"><h2>Программа</h2><span>'+(parseInt(b.program.totalSets,10)>0?plural(parseInt(b.program.totalSets,10),'подход','подхода','подходов')+' в неделю':'')+'</span></div>';
+  var di=['A','B','C'].indexOf(S.day);
+  h+='<div class="seg" id="seg"><i class="seg-ind" aria-hidden="true" style="--i:'+di+'" data-to="'+di+'"></i>'+['A','B','C'].map(function(d){return '<button data-act="day" data-day="'+d+'" class="'+(d===S.day?'on':'')+'">'+d+(d===nd?'<span class="dot"></span>':'')+'</button>'}).join('')+'</div>';
   h+='<div class="car" id="car">'+['A','B','C'].map(function(d){return heroCard(d,nd)}).join('')+'</div>';
   h+='<div class="card plist" id="plist">'+planList(S.day)+'</div>';
   var cor=corridorCardHtml(),mmc=muscleCardHtml();
@@ -2863,20 +3154,20 @@ function cardioHtml(){
     '<div class="card" style="padding:4px 18px">'+rows+(C.length>4?'<button class="linkbtn" style="border-top:1px solid var(--line)" data-act="cardio-all">'+(S.cardioAll?'Свернуть':'Все за 2 недели')+'</button>':'')+'</div>';
 }
 function homeFood(){
-  var n=nutriCardHtml(),m=mealsCardHtml(),w=weightCardHtml(),h=tabTitle('Питание и вес');
+  var n=nutriCardHtml(),m=mealsCardHtml(),w=weightCardHtml(),h='<div class="tab-hr">'+tabTitle('Питание')+'<div id="wt-chip">'+wtChipHtml()+'</div></div>';
   if(!n&&!m&&!w)return h+emptyNote('Здесь будут еда за день из листа «Питание», вес из Здоровья и реальный расход калорий.');
-  return h+'<div id="tiles">'+todayTilesHtml()+'</div><div id="goal-card">'+goalCardHtml()+'</div>'+n+'<div id="meal-ai">'+mealAiHtml()+'</div>'+m+'<div id="wt-card">'+w+'</div>';
+  return h+'<div id="goal-card">'+goalCardHtml()+'</div>'+n+'<div id="meal-ai">'+mealAiHtml()+'</div>'+m+'<div id="wt-card">'+w+'</div>';
 }
 function homeSleep(){
-  var rec=recovery(),h=tabTitle('Сон и восстановление');
+  var rec=recovery(),h=tabTitle('Сон');
   var alc='<div id="alc-card">'+alcCardHtml()+'</div><div id="habfx-card">'+habCardHtml()+'</div>';
   if(!rec)return h+emptyNote('Сон, HRV и пульс ночью появятся после первой ночной выгрузки из Здоровья.')+alc;
-  return h+recoveryCardHtml(rec,true)+sleepLastHtml(rec)+sleepRhythmHtml(rec)+sleepDebtHtml(rec)+sleepNightsHtml(rec)+alc;
+  return h+sleepLastHtml(rec)+recoveryCardHtml(rec,true)+sleepRhythmHtml(rec)+sleepDebtHtml(rec)+sleepNightsHtml(rec)+alc;
 }
 function homeCoach(){
   var h=tabTitle('Тренер'),rv=aiOn()?aiReviewCardHtml():'',wk=weekCardHtml();
   if(!rv&&!wk)return h+emptyNote('Разборы тренировок и итоги недели появятся здесь после первой тренировки.');
-  return h+'<div id="ai-rv">'+rv+'</div><div id="wk-card">'+wk+'</div><div id="blk-card">'+blkCardHtml()+'</div>';
+  return h+coachHeroHtml()+'<div id="ai-rv">'+rv+'</div><div id="wk-card">'+wk+'</div><div id="blk-card">'+blkCardHtml()+'</div>';
 }
 
 /* Recovery gauges against the personal norm; the full card (tab «Сон») adds the sentence about the signals. */
@@ -3005,12 +3296,25 @@ function sleepLastHtml(rec){
   if(!x||x.date<isoAdd(t,-2))return '';
   var P=N.filter(function(q){return q.date<x.date&&q.date>=isoAdd(x.date,-14)});
   var wd=function(d){return WD2[dObj(d).getDay()].toLowerCase()};
-  var h='<div class="glass sl"><div class="row-b"><span class="eyebrow">'+(x.date===t?'Последняя ночь':'Ночь на '+esc(fmtDay(x.date)))+'</span><span class="nb-cap">'+wd(isoAdd(x.date,-1))+' → '+wd(x.date)+'</span></div>';
-  h+='<div class="wt-main"><div class="wt-v">'+unitsSmall(fmtHM(x.asleep))+'<small>сна</small></div>'+
-    (x.bed&&x.wake?'<div class="sl-bw"><div><b>'+x.bed+'</b>отбой</div><div><b>'+x.wake+'</b>подъём</div></div>':'')+'</div>';
+  var h='<div class="glass lux sl"><div class="row-b"><span class="eyebrow">'+(x.date===t?'Последняя ночь':'Ночь на '+esc(fmtDay(x.date)))+'</span><span class="nb-cap">'+wd(isoAdd(x.date,-1))+' → '+wd(x.date)+'</span></div>';
+  var need=sleepNeed(rec),gap=x.asleep-need,b0=clockMin(x.bed),w0=clockMin(x.wake);
+  var verdict=x.asleep==null?'':Math.abs(gap)<0.25?'<span class="sl-vd ok">в цели '+fmtN(need)+' ч</span>':gap>0?'<span class="sl-vd ok">+'+fmtHM(gap)+' к цели</span>':'<span class="sl-vd bad">−'+fmtHM(-gap)+' до цели</span>';
+  var C=110,R=88,id='sd'+(++svgN),ang=function(m){return ((m%1440)/1440)*2*Math.PI-Math.PI/2},pt=function(m,r){var a=ang(m);return [(C+r*Math.cos(a)).toFixed(1),(C+r*Math.sin(a)).toFixed(1)]};
+  var dial='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B5CFF"/><stop offset=".55" stop-color="#4C7DFF"/><stop offset="1" stop-color="#8FD3FF"/></linearGradient></defs>';
+  for(var q=0;q<48;q++){var hr=!(q%2),a1=pt(q*30,hr?R-20:R-17),a2=pt(q*30,R-13);
+    dial+='<line x1="'+a1[0]+'" y1="'+a1[1]+'" x2="'+a2[0]+'" y2="'+a2[1]+'" stroke="rgba(255,255,255,'+(q%12?(hr?.22:.1):.5)+'" stroke-width="'+(hr?1.6:1.2)+'" stroke-linecap="round"/>'}
+  [[0,'0'],[720,'12']].forEach(function(l){var q=pt(l[0],R-31);dial+='<text x="'+q[0]+'" y="'+q[1]+'" dy=".35em" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(255,255,255,.45)">'+l[1]+'</text>'});
+  dial+='<circle cx="'+C+'" cy="'+C+'" r="'+R+'" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>';
+  if(b0!=null&&w0!=null&&w0>b0){var span=w0-b0,L=2*Math.PI*R,f=span/1440;
+    dial+=glow('<circle class="fr-a" cx="'+C+'" cy="'+C+'" r="'+R+'" fill="none" stroke="url(#'+id+')" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+(L*f).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate('+(((b0%1440)/1440)*360-90).toFixed(2)+' '+C+' '+C+')" style="--L:'+(L*f).toFixed(1)+'"/>',220,220);
+    var pb=pt(b0,R),pw=pt(w0,R);
+    dial+='<circle class="orb-spark" cx="'+pb[0]+'" cy="'+pb[1]+'" r="11" fill="#1E1A3A" stroke="#7B5CFF" stroke-width="1.5"/><path class="orb-spark" transform="translate('+(pb[0]-6)+' '+(pb[1]-6)+') scale(.5)" d="M17 14.5A7.5 7.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5 7.5 7.5 0 0 1-4 0z" fill="#B9A8FF"/>';
+    dial+='<circle class="orb-spark" cx="'+pw[0]+'" cy="'+pw[1]+'" r="11" fill="#2A2410" stroke="#FFC857" stroke-width="1.5"/><circle class="orb-spark" cx="'+pw[0]+'" cy="'+pw[1]+'" r="4" fill="#FFC857"/>'}
+  h+='<div class="sl-dial"><svg viewBox="0 0 220 220" aria-hidden="true">'+dial+'</svg><div class="sl-dc"><b>'+unitsSmall(fmtHM(x.asleep))+'</b><span>сна</span>'+verdict+'</div></div>';
+  if(x.bed&&x.wake)h+='<div class="sl-bw"><div><i class="mo"></i><b>'+x.bed+'</b>отбой</div><div><i class="su"></i><b>'+x.wake+'</b>подъём</div></div>';
   // one bar of the night's stages, each as wide as its minutes (the same whether the night came from the app or the sheet)
   var tot=['d','c','r','a'].reduce(function(a,k){return a+(x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0)},0);
-  if(tot>0)h+='<div class="sl-bar">'+['d','c','r','a'].map(function(k){var v=x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0;return v?'<i style="flex:'+v+';background:'+SLEEP_ST[k][1]+'"></i>':''}).join('')+'</div>';
+  if(tot>0)h+='<div class="sl-bar">'+['d','c','r','a'].map(function(k){var v=x[{d:'deep',c:'core',r:'rem',a:'awake'}[k]]||0;return v?'<i style="flex:'+v+';min-width:8px;background:'+SLEEP_ST[k][1]+'"></i>':''}).join('')+'</div>';
   var asleepMin=(x.deep||0)+(x.core||0)+(x.rem||0);
   var cell=function(k,f){var v=x[f];if(v==null)return '';var u=meanOf(P,f,5);
     var sub=k==='a'?(x.wakes!=null?plural(x.wakes,'пробуждение','пробуждения','пробуждений'):''):(asleepMin?Math.round(v/asleepMin*100)+'%':'');
@@ -3113,34 +3417,24 @@ function fridayBedHtml(rec){
     '<div class="sl-fri-t">Отбой до <b>'+minClock(wt.bed)+'</b></div><div class="tdee-t">Чтобы встать в '+minClock(wt.wake)+(wt.ladder?' — подъём и в выходные тот же —':', как в будни,')+' и поспать '+fmtHM(sleepNeed(rec)).replace(/ /g,'\u00a0')+'.'+why+'</div></div></button>';
 }
 /* Two glanceable numbers under the workout: today's calories against the goal and the latest weight. */
-function todayTilesHtml(){
-  var N=S.boot.nutrition||[],t=todayISO(),r=null,i;
-  for(i=N.length-1;i>=0;i--)if(N[i].kcal>0&&N[i].date<=t&&N[i].date>=isoAdd(t,-1)){r=N[i];break}
-  var W=weights(),w=W.length?W[W.length-1]:null;
-  if(!r&&!w)return '';
-  var fmt=function(v){return Math.round(v).toLocaleString('ru-RU')},h='<div class="tiles">';
-  if(r){var g=r.kcalGoal;if(g==null)for(i=N.length-1;i>=0;i--)if(N[i].kcalGoal!=null){g=N[i].kcalGoal;break}
-    var f=g?Math.min(1,r.kcal/g):0,c=26,rr=21,L=2*Math.PI*rr,id='tk'+(++svgN);
-    var ring='<svg viewBox="0 0 52 52" class="tile-ring" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF9A3C"/><stop offset="1" stop-color="#D4FF3A"/></linearGradient></defs><circle cx="'+c+'" cy="'+c+'" r="'+rr+'" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="6"/>'+
-      (f>0?glow('<circle cx="'+c+'" cy="'+c+'" r="'+rr+'" fill="none" stroke="url(#'+id+')" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(L*f).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 26 26)"/>',52,52):'')+'</svg>';
-    h+='<button class="glass tile" data-act="tab" data-tab="food"><span class="eyebrow">Калории</span><div class="tile-row">'+ring+'<div><b class="tile-v">'+fmt(r.kcal)+'</b><span class="tile-s">'+(g?'из '+fmt(g):'ккал')+(r.date===t?'':' · вчера')+'</span></div></div></button>'}
-  if(w){var f1=function(v){return fmtN(Math.round(v*10)/10)},lim=isoAdd(w.date,-7),b=null,T=weightTrend(W),te=T[T.length-1];T.forEach(function(x){if(x.date<=lim)b=x});
-    var d=b?Math.round((te.kg-b.kg)*10)/10:null,P=W.filter(function(x){return x.date>=isoAdd(w.date,-30)}),sp='';
-    if(P.length>=2){var lo=Math.min.apply(null,P.map(function(p){return p.kg})),hi=Math.max.apply(null,P.map(function(p){return p.kg})),x0=dObj(P[0].date)-0,span=dObj(w.date)-x0||1;
-      var pts=P.map(function(p){return ((dObj(p.date)-x0)/span*116+2).toFixed(1)+','+(26-(p.kg-lo)/((hi-lo)||1)*22).toFixed(1)}).join(' ');
-      sp='<svg viewBox="0 0 120 30" preserveAspectRatio="none" class="tile-sp" aria-hidden="true">'+glow('<polyline points="'+pts+'" fill="none" stroke="#D4FF3A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>',120,30)+'</svg>'}
-    h+='<button class="glass tile" data-act="tab" data-tab="food"><span class="eyebrow">Вес</span><div><b class="tile-v">'+f1(w.kg)+'<small>кг</small></b>'+(d!=null?'<span class="tile-s">'+(d>0?'+':d<0?'−':'±')+f1(Math.abs(d))+' за неделю</span>':'')+'</div>'+sp+'</button>'}
-  return h+'</div>';
+/* «Питание»: the latest weight and its change over a week next to the title; a tap scrolls to the weight card. */
+function wtChipHtml(){
+  var W=weights();if(!W.length)return '';
+  var w=W[W.length-1],f1=function(v){return fmtN(Math.round(v*10)/10)},lim=isoAdd(w.date,-7),b=null,T=weightTrend(W),te=T[T.length-1];
+  T.forEach(function(x){if(x.date<=lim)b=x});
+  var d=b?Math.round((te.kg-b.kg)*10)/10:null;
+  return '<button class="wt-chip" data-act="wt-go"><b>'+f1(w.kg)+'<small> кг</small></b>'+(d!=null?'<span>'+(d>0?'+':d<0?'−':'±')+f1(Math.abs(d))+' за неделю</span>':'')+'</button>';
 }
 function heroCard(d,nd){
   var exs=buildDay(d),total=exs.reduce(function(n,e){return n+e.sets},0),mins=Math.round(total*3.4+8);
   var img=exs[0]&&exs[0].img?imgUrl(exs[0].img,1):'';
-  return '<div class="hero" data-day="'+d+'">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'')+'<div class="in">'+(d===nd?'<span class="tag">Далее по плану</span>':'')+'<h3>Full Body '+d+'</h3><div class="meta">'+plural(exs.length,'упражнение','упражнения','упражнений')+' · '+plural(total,'подход','подхода','подходов')+' · ~'+mins+' мин</div></div></div>';
+  return '<div class="hero'+(d===S.day?' cur':'')+'" data-day="'+d+'">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'')+'<span class="hero-t">~'+mins+' мин</span><div class="in">'+(d===nd?'<span class="tag">Далее по плану</span>':'')+'<h3>Full Body '+d+'</h3><div class="meta"><span>'+plural(exs.length,'упражнение','упражнения','упражнений')+'</span><span>'+plural(total,'подход','подхода','подходов')+'</span></div></div></div>';
 }
 function planList(day){
   var exs=buildDay(day);
-  return exs.map(function(e){
-    return '<button class="pitem" data-act="detail" data-ex="'+e.id+'" data-day="'+day+'"><div class="thumb">'+(e.img?'<img src="'+imgUrl(e.img,0)+'" alt="" loading="lazy">':'')+'</div><div style="flex:1;min-width:0"><div class="nm">'+esc(short(e.name))+(e.superset?'<span class="badge">суперсет</span>':'')+'</div><div class="sx">'+e.sets+' × '+esc(e.reps)+' · '+esc(e.group)+'</div></div></button>';
+  return exs.map(function(e,i){
+    var pv=exs[i-1],nx=exs[i+1],ss=e.superset?' ss'+(!(pv&&pv.superset===e.superset)?' ss-a':'')+(!(nx&&nx.superset===e.superset)?' ss-z':''):'';
+    return '<button class="pitem'+ss+'" data-act="detail" data-ex="'+e.id+'" data-day="'+day+'"><div class="thumb">'+(e.img?'<img src="'+imgUrl(e.img,0)+'" alt="" loading="lazy">':'')+'<i class="pi-n">'+(i+1)+'</i></div><div style="flex:1;min-width:0"><div class="nm">'+esc(short(e.name))+'</div><div class="sx">'+(/ss-a/.test(ss)?'<span class="badge">суперсет</span>':'')+e.sets+' × '+esc(e.reps)+' · '+esc(e.group)+'</div></div></button>';
   }).join('');
 }
 /* Today's food against the targets from «Прогресс». Each bar puts the goal at the same mark, so anything
@@ -3154,17 +3448,25 @@ function nutriCardHtml(){
   var label=r.date===t?'сегодня':r.date===isoAdd(t,-1)?'вчера':fmtDay(r.date);
   var goal=function(k){if(r[k]!=null)return r[k];for(var i=N.length-1;i>=0;i--)if(N[i][k]!=null)return N[i][k];return null};
   var fmt=function(v){return Math.round(v).toLocaleString('ru-RU')};
-  var bars=[['Калории','kcal','kcalGoal','ккал','#F4F4F5',false],['Белки','p','pGoal','г','#D4FF3A',true],['Жиры','f','fGoal','г','#FF7A33',false],['Углеводы','c','cGoal','г','#7AA7FF',false]].map(function(m){
-    var v=r[m[1]],g=goal(m[2]);if(v==null)return '';
-    if(!g)return '<div class="nb"><div class="nb-h"><span>'+m[0]+'</span><span><b>'+fmt(v)+'</b> '+m[3]+'</span></div></div>';
-    var sc=Math.max(g*1.3,v),gp=g/sc*100,vp=Math.min(v,g)/sc*100,op=v>g?(v-g)/sc*100:0,over=v>g*1.05;
-    var note=over?(m[5]?'+'+fmt(v-g)+' '+m[3]+' сверх цели':'<span class="nb-bad">+'+fmt(v-g)+' '+m[3]+' сверх цели</span>'):v<g?(r.date===t?'осталось ':'не хватило ')+fmt(g-v)+' '+m[3]:'в цели';
-    return '<div class="nb"><div class="nb-h"><span>'+m[0]+'</span><span><b>'+fmt(v)+'</b> / '+fmt(g)+' '+m[3]+'</span></div>'+
-      '<div class="nb-tr"><i class="nb-in" style="width:'+vp.toFixed(1)+'%;background:'+m[4]+'"></i>'+
-      (op>0?'<i class="nb-ov'+(m[5]?' ok':'')+'" style="left:'+gp.toFixed(1)+'%;width:'+op.toFixed(1)+'%"></i>':'')+
-      '<span class="nb-goal" style="left:'+gp.toFixed(1)+'%"></span></div><div class="nb-n">'+note+'</div></div>';
-  }).join('');
-  return '<div class="glass nutri"><div class="row-b"><span class="eyebrow">Питание · '+label+'</span><span class="nb-cap">цель — черта</span></div><div class="nb-list">'+bars+'</div></div>';
+  var past=r.date!==t,gk=goal('kcalGoal'),k=r.kcal;
+  // the same verdict for calories and each macro: over by more than 5% is past the goal, protein over the goal is fine
+  var verdict=function(v,g,u,okOver){if(v>g*1.05)return okOver?'+'+fmt(v-g)+' '+u+' сверх цели':'<span class="nb-bad">+'+fmt(v-g)+' '+u+' сверх цели</span>';
+    return v<g?(past?'не хватило ':'осталось ')+fmt(g-v)+' '+u:'в цели'};
+  var chip=gk?'<span class="fh-chip'+(k>gk*1.05?' bad':'')+'">'+verdict(k,gk,'ккал',false).replace(/<[^>]+>/g,'')+'</span>':'';
+  var h='<div class="glass lux fhero"><div class="row-b"><span class="eyebrow">Съедено · '+label+'</span>'+chip+'</div>'+
+    '<div class="fh-v"><b data-count="'+Math.round(k)+'">'+fmt(k)+'</b><span>'+(gk?'из '+fmt(gk)+' ккал':'ккал')+'</span></div>';
+  if(gk){var sc=Math.max(gk*1.3,k),gp=gk/sc*100,vp=Math.min(k,gk)/sc*100,op=k>gk?(k-gk)/sc*100:0;
+    h+='<div class="nb-tr fh-tr"><i class="nb-in" style="width:'+vp.toFixed(1)+'%"></i>'+(op>0?'<i class="nb-ov" style="left:'+gp.toFixed(1)+'%;width:'+op.toFixed(1)+'%"></i>':'')+
+      '<span class="nb-goal" style="left:'+gp.toFixed(1)+'%"></span></div>'}
+  // macros as rings: the first lap up to the goal, a second lap for what went past it
+  var ring=function(lbl,key,gkey,col,track,okOver){var v=r[key],g=goal(gkey);if(v==null)return '';
+    var R=34,L=2*Math.PI*R,f=g?v/g:0,a1=Math.min(1,f),a2=f>1?Math.min(1,f-1):0;
+    var arc=function(fr,c,cls){return fr>0?glow('<circle class="'+cls+'" cx="44" cy="44" r="'+R+'" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+L.toFixed(1)+'" stroke-dashoffset="'+(L*(1-fr)).toFixed(1)+'" transform="rotate(-90 44 44)" style="--L:'+L.toFixed(1)+'"/>',88,88):''};
+    var svg='<svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="'+R+'" fill="none" stroke="'+track+'" stroke-width="9"/>'+arc(a1,col,'fr-a')+arc(a2,okOver?'#F1FFB8':'#FF5A5F','fr-a fr-2')+'</svg>';
+    return '<div class="fh-m"><div class="fh-r">'+svg+'<div class="fh-c"><b>'+fmt(v)+'</b><small>'+(g?'из '+fmt(g):'г')+'</small></div></div>'+
+      '<div class="fh-l">'+lbl+'</div><div class="nb-n">'+(g?verdict(v,g,'г',okOver):'')+'</div></div>'};
+  var ms=ring('Белок','p','pGoal','#D4FF3A','rgba(212,255,58,.12)',true)+ring('Жиры','f','fGoal','#FF7A33','rgba(255,122,51,.14)',false)+ring('Углеводы','c','cGoal','#7AA7FF','rgba(122,167,255,.14)',false);
+  return h+(ms?'<div class="fh-ms">'+ms+'</div>':'')+'</div>';
 }
 /* Weight: the app passes one weighing per day from Apple Health (S.hw); the sheet «Тело» also has weights
    typed by hand, which win. Changes are measured from the latest weighing back to the weighing on or before
@@ -3190,14 +3492,17 @@ function weightCardHtml(){
   h+='<div class="wt-main"><div class="wt-v">'+f1(last.kg)+'<small>кг</small></div><div class="wt-d">'+(W.length>=3?'<div><b>'+f1(te.kg)+'</b>тренд</div>':'')+dl(7,'за неделю')+dl(30,'за 30 дней')+'</div></div>';
   var from=isoAdd(last.date,-30),P=W.filter(function(x){return x.date>=from}),TP=T.filter(function(x){return x.date>=from});
   if(P.length>=2){
-    var all=P.concat(TP).map(function(p){return p.kg}),x0=dObj(from)-0,span=dObj(last.date)-x0||1,lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);
+    var all=P.concat(TP).map(function(p){return p.kg}),d0=TP.length&&TP[0].date<P[0].date?TP[0].date:P[0].date,x0=dObj(d0)-0,span=dObj(last.date)-x0||1,lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);
     var pad=Math.max(0.3,(hi-lo)*0.15);lo-=pad;hi+=pad;
     var pt=function(p){return [((dObj(p.date)-x0)/span*300).toFixed(1),(4+(hi-p.kg)/(hi-lo)*48).toFixed(1)]};
     // dots: zero-length round-capped strokes stay round in a stretched (preserveAspectRatio=none) chart
     var dots=P.map(function(p){var q=pt(p);return '<path d="M'+q[0]+' '+q[1]+'h0" stroke="rgba(255,255,255,.4)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'}).join('');
-    var line=TP.length>=2?glow('<polyline points="'+TP.map(function(p){return pt(p).join(',')}).join(' ')+'" fill="none" stroke="#D4FF3A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>',300,56):'';
-    h+='<svg class="wt-sp" viewBox="0 0 300 56" preserveAspectRatio="none" aria-label="Вес и тренд за 30 дней">'+dots+line+'</svg>';
-    h+='<div class="wt-ax"><span>'+esc(fmtDay(from))+'</span><span class="wt-lg"><i class="d"></i>взвешивания<i class="l"></i>тренд</span><span>'+esc(fmtDay(last.date))+'</span></div>';
+    var tp=TP.map(function(p){return pt(p).join(',')}),gid='wa'+(++svgN);
+    var area=TP.length>=2?'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4FF3A" stop-opacity=".28"/><stop offset="1" stop-color="#D4FF3A" stop-opacity="0"/></linearGradient></defs>'+
+      '<polygon points="'+tp.join(' ')+' '+pt(TP[TP.length-1])[0]+',56 '+pt(TP[0])[0]+',56" fill="url(#'+gid+')"/>':'';
+    var line=TP.length>=2?glow('<polyline points="'+tp.join(' ')+'" fill="none" stroke="#D4FF3A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>',300,56):'';
+    h+='<svg class="wt-sp" viewBox="0 0 300 56" preserveAspectRatio="none" aria-label="Вес и тренд за 30 дней">'+area+dots+line+'</svg>';
+    h+='<div class="wt-ax"><span>'+esc(fmtDay(d0))+'</span><span class="wt-lg"><i class="d"></i>взвешивания<i class="l"></i>тренд</span><span>'+esc(fmtDay(last.date))+'</span></div>';
   }else h+='<div class="note-s" style="margin-top:12px">Динамика появится после следующих взвешиваний.</div>';
   // the trend and the calorie check need 2–3 weighings a week; one a month says nothing about fat
   if(age>=3)h+='<div class="note-s" style="margin-top:10px">Взвешивайся 2–3 раза в неделю утром, после туалета и до еды — иначе тренд и пересчёт калорий не работают.</div>';
@@ -3225,19 +3530,20 @@ function measHtml(){
   if(!Array.isArray(S.boot&&S.boot.measures))return waistHtml();
   var ms=S.boot.measures,f1=function(v){return fmtN(Math.round(v*10)/10)},sg=function(d){return (d>0?'+':d<0?'−':'±')+f1(Math.abs(d))};
   var due=measDue(),h='<div class="ms-hd"><div class="note-s" style="margin:0">'+(due?'Замеры за неделю':'Замеры · '+esc(fmtDay(ms[ms.length-1].date)))+'</div>'+
-    '<span><button class="ms-lk" data-act="ms-how">Как мерить?</button>'+(due?'':'<button class="ms-lk" data-act="ms-open">Внести заново</button>')+'</span></div>';
+    '<span><button class="ms-lk" data-act="ms-how">Как мерить?</button>'+(due?'':'<button class="ms-lk" data-act="ms-open">Обновить</button>')+'</span></div>';
   if(due)h+='<div class="wst"><button class="btn2 volt" style="flex:1" data-act="ms-open">Записать замеры</button></div>';
   if(ms.length){
-    var first=ms[0].date,rows='<div class="h">Замер, см</div><div class="h">сейчас</div><div class="h">за 4 нед.</div><div class="h">с начала</div>';
-    MEAS.forEach(function(m){
+    var R=MEAS.map(function(m){
       var k=m[0],L=ms.filter(function(x){return x[k]!=null}),last=L[L.length-1];
-      if(!last){rows+='<div>'+m[1]+'</div><div class="v">—</div><div class="d"></div><div class="d"></div>';return}
+      if(!last)return {n:m[1]};
       var lim=isoAdd(last.date,-28),b4=null;L.forEach(function(x){if(x.date<=lim)b4=x});
-      var f0=L[0],d4=b4?sg(last[k]-b4[k]):'—',d0=f0.date<last.date&&(!b4||f0.date<b4.date)?sg(last[k]-f0[k]):'';
-      if(!b4&&f0.date<last.date)d4='—';
-      rows+='<div>'+m[1]+'</div><div class="v"><b>'+f1(last[k])+'</b></div><div class="d">'+(L.length>1?d4:'')+'</div><div class="d">'+d0+'</div>';
+      var f0=L[0];
+      return {n:m[1],v:f1(last[k]),d4:b4?sg(last[k]-b4[k]):null,d0:f0.date<last.date&&(!b4||f0.date<b4.date)?sg(last[k]-f0[k]):null};
     });
-    h+='<div class="ms-tb">'+rows+'</div>';
+    var has4=R.some(function(r){return r.d4}),has0=R.some(function(r){return r.d0}),c=function(v){return '<div class="d">'+(v||'—')+'</div>'};
+    var rows='<div class="h">Замер, см</div><div class="h">сейчас</div>'+(has4?'<div class="h">за 4 нед.</div>':'')+(has0?'<div class="h">с начала</div>':'');
+    R.forEach(function(r){rows+='<div>'+r.n+'</div><div class="v">'+(r.v?'<b>'+r.v+'</b>':'—')+'</div>'+(has4?c(r.d4):'')+(has0?c(r.d0):'')});
+    h+='<div class="ms-tb" style="grid-template-columns:minmax(0,1fr)'+' auto'.repeat(1+has4+has0)+'">'+rows+'</div>';
     if(ms.length<2)h+='<div class="note-s" style="margin-top:8px">Изменения появятся со второй недели.</div>';
   }
   return '<div class="wst-box">'+h+'</div>';
@@ -3354,7 +3660,7 @@ function waistChange(){
 }
 function weighFromHtml(paused){
   var wf=S.boot&&S.boot.weighFrom;
-  if(wf)return '<div class="nb-n" style="margin-top:8px">Утренние взвешивания с '+wf.slice(8)+'.'+wf.slice(5,7)+(paused?'':' · старые вечерние не считаются')+' <button data-act="wf-clear" style="font-size:12px;color:var(--mu);text-decoration:underline;padding:0 0 0 4px">отменить</button></div>';
+  if(wf)return '<div class="nb-n" style="margin-top:8px">Утренние взвешивания с '+wf.slice(8)+'.'+wf.slice(5,7)+(paused?'':' · старые вечерние не считаются')+' <button data-act="wf-clear" style="font-size:12px;color:var(--volt);font-weight:600;padding:0 0 0 4px">отменить</button></div>';
   return '<div style="margin-top:10px"><button class="btn2 ghost" data-act="wf-ask" style="height:34px;padding:0 14px;font-size:13px">Перешёл на утренние взвешивания</button></div>';
 }
 function tdeeHtml(W){
@@ -3499,8 +3805,11 @@ function mealsCardHtml(){
   rows.forEach(function(m){var k=m.meal||'Другое';if(!by[k]){by[k]={name:k,items:[],kcal:0};groups.push(by[k])}by[k].items.push(m);by[k].kcal+=m.kcal||0;tot+=m.kcal||0});
   var label=d===t?'сегодня':d===isoAdd(t,-1)?'вчера':fmtDay(d);
   var h='<div class="glass meals"><div class="row-b"><span class="eyebrow">Еда · '+esc(label)+'</span><span class="nb-cap">'+plural(rows.length,'блюдо','блюда','блюд')+' · '+fmtK(tot)+' ккал</span></div>';
-  groups.forEach(function(g){
-    h+='<div class="ml-g"><div class="ml-gh"><span>'+esc(g.name)+'</span><span>'+fmtK(g.kcal)+' ккал</span></div>';
+  // each meal's share of the day; the same shade marks the meal on the timeline below
+  var SH=[.9,.62,.42,.28,.18],sh=function(i){return 'rgba(255,255,255,'+SH[Math.min(i,SH.length-1)]+')'};
+  if(groups.length>1&&tot>0)h+='<div class="ml-share">'+groups.map(function(g,i){return '<i style="flex:'+Math.max(1,g.kcal)+';background:'+sh(i)+'"></i>'}).join('')+'</div>';
+  groups.forEach(function(g,gi){
+    h+='<div class="ml-g" style="--mc:'+sh(gi)+'"><div class="ml-gh"><span>'+esc(g.name)+'</span><span>'+fmtK(g.kcal)+' ккал'+(tot>0?' · '+Math.round(g.kcal/tot*100)+'%':'')+'</span></div>';
     g.items.forEach(function(m){h+='<div class="ml-r"><span class="ml-n">'+esc(m.dish)+(m.n!=null&&m.n!==1?' <i>×'+fmtN(m.n)+'</i>':'')+'</span><span class="ml-k"><b>'+fmtK(m.kcal||0)+'</b><small>Б '+fmtK(m.p||0)+'</small></span></div>'});
     h+='</div>';
   });
@@ -3518,6 +3827,8 @@ function mealAiHtml(){
       '</div></div>';
   }
   if(S.aiBusy.meal)return '<div class="glass ai coach meal-ai">'+coachHead('смотрю, что ты уже съел сегодня')+'<div class="wait" style="margin-top:12px"><i></i>Подбираю из твоих блюд — до минуты</div></div>';
+  // the day's calories are already used up: there is no «next» to suggest
+  var nt=(S.boot.nutrition||[]).filter(function(r){return r.date===todayISO()})[0];if(nt&&nt.kcalGoal&&nt.kcal>=nt.kcalGoal)return '';
   return '<button class="glass meal-btn" data-act="meal-ai"><span class="mb-ic">'+PL_IC.food+'</span><span class="mb-t"><b>Что съесть дальше?</b><span>'+(S.aiErr.meal?'Не ответил: '+esc(S.aiErr.meal)+'. Нажми, чтобы повторить':'Подберу из блюд, которые ты обычно ешь, под остаток на сегодня')+'</span></span>'+I.fwd+'</button>';
 }
 /* Evening marks (19:00–04:00; after midnight they belong to the evening before). One tap a day; in a few weeks
@@ -3888,7 +4199,7 @@ function watchSync(){
     .saveWatchWorkouts(JSON.stringify({schema_version:1,workouts:todo}));
 }
 function homeCta(){
-  if(!S.session&&restDay())return '<div class="rest-cap">Сегодня отдых · следующая — Full Body '+esc(nextDay())+', '+whenText(nextTrainDate(todayISO()))+'</div><button class="cta ghost" data-act="start">Всё равно начать Full Body '+S.day+'</button>';
+  if(!S.session&&restDay())return '<div class="rest-cap">Сегодня отдых · Full Body '+esc(nextDay())+' — '+whenText(nextTrainDate(todayISO()))+'</div><button class="cta ghost" data-act="start">Всё равно начать Full Body '+S.day+'</button>';
   if(!S.session){var pv=modePreview();if(pv)return '<div class="rest-cap">'+pv+'</div><button class="cta" data-act="start">Начать Full Body '+S.day+'</button>'}
   return S.session?'<button class="cta" data-act="resume">Продолжить тренировку '+I.play+'</button>':'<button class="cta" data-act="start">Начать Full Body '+S.day+'</button>'}
 function snapCar(smooth){
@@ -3904,6 +4215,8 @@ function onCarStop(){
 function selectDay(d,scrollCar){
   S.day=d;
   $$('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.day===d)});
+  $$('.car .hero').forEach(function(h){h.classList.toggle('cur',h.dataset.day===d)});
+  var si=$('.seg-ind');if(si){si.dataset.to=['A','B','C'].indexOf(d);lensGo('seg','.seg-ind')}
   var pl=$('#plist');if(pl)pl.innerHTML=planList(d);
   var hc=$('#home-cta');if(hc)hc.innerHTML=homeCta();
   if(scrollCar)snapCar(true);
@@ -3967,7 +4280,8 @@ function exPage(ex,i,total){
   h+='<h2 class="ex-name">'+esc(short(ex.name))+'</h2>'+(ex.was?'<div class="ex-was">вместо «'+esc(short(ex.was))+'» · своя история</div>':'');
   h+='<div class="ex-meta"><span><b>'+ex.sets+' × '+esc(ex.reps)+'</b> повторов</span><span>отдых '+esc(ex.rest.replace(/ после пары/,''))+'</span>'+(ex.dumbbell?'<span class="tg">вес одной гантели</span>':'')+(ex.addedWeight?'<span class="tg">добавочный вес</span>':'')+(ex.counter?'<span class="tg">противовес</span>':'')+(ex.unilateral?'<span class="tg">левая и правая отдельно</span>':'')+'</div>';
   h+=modeBar();
-  h+='<div class="last"><div class="k">'+(prev?'Прошлый раз, '+fmtShort(prev.date)+(prev.newer?' · обычный день':''):'Прошлый раз')+'</div><div class="v">'+(prev?esc(setsStr(prev.sets)):'Нет записей')+'</div>'+(tg&&tg.goal&&s.coach?'<div class="tgt">Сегодня'+(tg.ai?' · тренер':'')+': '+esc(tg.goal)+'</div>':'')+(tg?'<div class="s">'+esc(tg.text)+'</div>':'')+(tg&&tg.min&&tg.sets?'<div class="s">Это минимум: если идёт — делай больше, оставляя 1–2 в запасе.</div>':'')+'</div>';
+  var lastLong=tg&&tg.text&&tg.text.length>110;
+  h+='<div class="last'+(lastLong?' fold':'')+'"><div class="k">'+(prev?'Прошлый раз, '+fmtShort(prev.date)+(prev.newer?' · обычный день':''):'Прошлый раз')+'</div><div class="v">'+(prev?esc(setsStr(prev.sets)):'Нет записей')+'</div>'+(tg&&tg.goal&&s.coach?'<div class="tgt">Сегодня'+(tg.ai?' · тренер':'')+': '+esc(tg.goal)+'</div>':'')+(tg?'<div class="s">'+esc(tg.text)+'</div>':'')+(tg&&tg.min&&tg.sets?'<div class="s">Это минимум: если идёт — делай больше, оставляя 1–2 в запасе.</div>':'')+(lastLong?'<button class="last-more" data-act="last-more">Подробнее</button>':'')+'</div>';
   h+='<div class="sets'+(ex.unilateral?' uni':'')+'"><div class="sets-h"><div>#</div><div>кг</div>'+(ex.unilateral?'<div>Левая</div><div>Правая</div>':'<div>Повторы</div>')+'<div></div></div>';
   var wc=wuCount(ex),wn=wuNext(ex);
   for(var k=1;k<=wc;k++)h+=warmRow(ex,k,k===wn,wc);
@@ -4074,7 +4388,10 @@ document.addEventListener('click',function(e){
     case 'week-back':S.view='home';render();break;
     case 'app-settings':nbPost({type:'settings'});break;
     case 'hist-all':S.histAll=!S.histAll;render();break;
+    case 'last-more':var lb=a.closest('.last');if(lb){lb.classList.remove('fold');a.remove()}break;
+    case 'coach-more':S.coachOpen=!S.coachOpen;var acd=$('#ai-card');if(acd)acd.innerHTML=aiCardHtml();break;
     case 'tab':openTab(a.dataset.tab);break;
+    case 'wt-go':var wtc=$('#wt-card');if(wtc)wtc.scrollIntoView({behavior:'smooth',block:'start'});break;
     case 'wb-why':wbPick('why',a.dataset.k);break;
     case 'wb-body':wbPick('body',a.dataset.k);break;
     case 'wb-ill':wbPick('ill',a.dataset.k);break;
@@ -4832,7 +5149,7 @@ if(NB){
       S.hw=list.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.kg>0}).slice(-400);lsSet(LS.hw,S.hw);
       var wc=S.view==='home'&&$('#wt-card');if(wc)wc.innerHTML=weightCardHtml();
       var wn=S.view==='home'&&$('#wt-nudge');if(wn)wn.innerHTML=wtNudgeHtml();
-      var tl=S.view==='home'&&$('#tiles');if(tl)tl.innerHTML=todayTilesHtml();
+      var wcp=S.view==='home'&&$('#wt-chip');if(wcp)wcp.innerHTML=wtChipHtml();
       weightsSync();
     },
     // each whole day's steps as Health shows them: «Apple Health» has iPhone and Watch added together
