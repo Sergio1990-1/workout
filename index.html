@@ -1654,6 +1654,20 @@ function decideMode(feel,rec){
   if(feel==='great'&&!shortN&&!signals&&!ill)return {mode:'push',why:[]};
   return {mode:'normal',why:feel==='great'?['много сил, но '+(ill?'пульс и HRV похожи на начало болезни':shortN?'ночь была короткой':'восстановление ниже нормы')+' — без форсирования']:[]};
 }
+/* Light days do not run on: after LIGHT_RUN_MAX light workouts in a row the next one is a normal day unless there is a
+   hard reason — feeling broken, the illness sign in pulse and HRV, or the morning «Заболеваю». Soft reasons (a short
+   night, recovery a notch below the norm, the coach's pick) cannot hold progress for weeks; a normal day still keeps
+   1–2 reps in reserve. Deload and normal days end the run. */
+var LIGHT_RUN_MAX=2,LIGHT_RUN_WHY='лёгких тренировок уже было две подряд — без болезни и разбитости сегодня обычный день, иначе прогресс встанет';
+function lightRun(){
+  var t=todayISO(),a=(S.boot&&S.boot.sessions||[]).filter(function(x){return x.date<t&&x.workout}).sort(function(x,y){return x.date<y.date?1:-1}),n=0;
+  while(n<a.length&&a[n].mode==='light')n++;
+  return n;
+}
+function breakLightRun(m,feel,rec,wb){
+  if(!m||m.mode!=='light'||feel==='bad'||(rec&&rec.ill)||(wb&&wb.ill==='sick')||lightRun()<LIGHT_RUN_MAX)return m;
+  return {mode:'normal',why:[LIGHT_RUN_WHY]};
+}
 var FEEL_ORDER=['great','good','ok','bad'],CI_FEEL={great:'много сил',good:'бодр',ok:'нормально',bad:'разбит'},CI_ENERGY={great:'Много сил',good:'Бодр',ok:'Нормально',bad:'Разбит'};
 /* Block calendar: the block starts on the last «с ДД.ММ.ГГГГ» in the program title (the date the current edition
    took effect) and runs in 4-week cycles: 3 loading weeks, then a deload week. No date in the title, no calendar. */
@@ -1677,7 +1691,8 @@ function modePreview(){
   if(!isTrainDay(todayISO())||doneToday())return '';
   if(deloadWeek(todayISO()))return 'Неделя разгрузки: подходов вдвое меньше, веса те же, запас 3–4 повтора';
   var rec=recovery();if(!rec)return '';
-  var m=decideMode('ok',rec);
+  var m=breakLightRun(decideMode('ok',rec),'',rec,wbToday());
+  if(m.why[0]===LIGHT_RUN_WHY)return 'Лёгких тренировок было две подряд — если не разбит и не заболеваешь, сегодня обычный день';
   if(m.mode==='light')return 'Похоже на лёгкий день: '+esc(m.why.join(', '))+'. Решим после вопроса о самочувствии';
   var w=wbToday();
   if(w&&w.ill==='sick')return 'Утром отметил, что заболеваешь — лучше отдых или прогулка';
@@ -1960,7 +1975,7 @@ function coachVerdict(nd){
   if(restDay())return 'День отдыха — <span>восстанавливаемся</span>';
   var t=todayISO();if(!isTrainDay(t)||doneToday())return 'Full Body '+esc(nd);
   if(deloadWeek(t))return 'Full Body '+esc(nd)+' — <span class="lt">разгрузка</span>';
-  var rec=recovery(),m=rec?decideMode('ok',rec):null;
+  var rec=recovery(),m=rec?breakLightRun(decideMode('ok',rec),'',rec,wbToday()):null;
   if(m&&m.mode==='light')return 'Full Body '+esc(nd)+' — <span class="lt">похоже на лёгкий день</span>';
   // the morning mark counts as much as the watch: «можно прибавлять» only when both say so
   var w=wbToday();
@@ -4156,7 +4171,7 @@ function ciPick(feel,rec,ai,wb){
     return decideMode(feel,rec);
   }
   if(deloadWeek(todayISO()))return {mode:'deload',why:[DELOAD_WHY]};
-  var m=pick0();
+  var m=breakLightRun(pick0(),feel,rec,wb);
   if(wb&&wb.ill==='sick'&&m.mode!=='light')return {mode:'light',why:[WB_SICK]};
   if(wb&&wb.ill==='head'&&m.mode==='push')return {mode:'normal',why:[WB_HEAD]};
   if(wb&&wb.mood<=2&&m.mode==='push')return {mode:'normal',why:['утром настроение на нуле — по плану, без рекордов']};
