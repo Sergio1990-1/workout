@@ -1665,9 +1665,11 @@ function lightRun(){
   return n;
 }
 function breakLightRun(m,feel,rec,wb){
-  if(!m||m.mode!=='light'||feel==='bad'||(rec&&rec.ill)||(wb&&wb.ill==='sick')||lightRun()<LIGHT_RUN_MAX)return m;
-  return {mode:'normal',why:[LIGHT_RUN_WHY]};
+  if(m.mode!=='light'||feel==='bad'||(rec&&rec.ill)||(wb&&wb.ill==='sick')||lightRun()<LIGHT_RUN_MAX)return m;
+  return {mode:'normal',why:[LIGHT_RUN_WHY],run:1};
 }
+/* the mode the data alone suggest before the check-in (plan card and verdict) */
+function dataMode(rec,wb){return breakLightRun(decideMode('ok',rec),'',rec,wb)}
 var FEEL_ORDER=['great','good','ok','bad'],CI_FEEL={great:'много сил',good:'бодр',ok:'нормально',bad:'разбит'},CI_ENERGY={great:'Много сил',good:'Бодр',ok:'Нормально',bad:'Разбит'};
 /* Block calendar: the block starts on the last «с ДД.ММ.ГГГГ» in the program title (the date the current edition
    took effect) and runs in 4-week cycles: 3 loading weeks, then a deload week. No date in the title, no calendar. */
@@ -1691,10 +1693,9 @@ function modePreview(){
   if(!isTrainDay(todayISO())||doneToday())return '';
   if(deloadWeek(todayISO()))return 'Неделя разгрузки: подходов вдвое меньше, веса те же, запас 3–4 повтора';
   var rec=recovery();if(!rec)return '';
-  var m=breakLightRun(decideMode('ok',rec),'',rec,wbToday());
-  if(m.why[0]===LIGHT_RUN_WHY)return 'Лёгких тренировок было две подряд — если не разбит и не заболеваешь, сегодня обычный день';
+  var w=wbToday(),m=dataMode(rec,w);
+  if(m.run)return 'Лёгких тренировок было две подряд — если не разбит и не заболеваешь, сегодня обычный день';
   if(m.mode==='light')return 'Похоже на лёгкий день: '+esc(m.why.join(', '))+'. Решим после вопроса о самочувствии';
-  var w=wbToday();
   if(w&&w.ill==='sick')return 'Утром отметил, что заболеваешь — лучше отдых или прогулка';
   if(w&&w.energy<=2)return 'Утром отметил мало сил — решим после вопроса о самочувствии';
   if(w&&w.ill==='head')return 'Голова утром тяжёлая — по плану, без рекордов';
@@ -1975,10 +1976,9 @@ function coachVerdict(nd){
   if(restDay())return 'День отдыха — <span>восстанавливаемся</span>';
   var t=todayISO();if(!isTrainDay(t)||doneToday())return 'Full Body '+esc(nd);
   if(deloadWeek(t))return 'Full Body '+esc(nd)+' — <span class="lt">разгрузка</span>';
-  var rec=recovery(),m=rec?breakLightRun(decideMode('ok',rec),'',rec,wbToday()):null;
+  var rec=recovery(),w=wbToday(),m=rec?dataMode(rec,w):null;
   if(m&&m.mode==='light')return 'Full Body '+esc(nd)+' — <span class="lt">похоже на лёгкий день</span>';
   // the morning mark counts as much as the watch: «можно прибавлять» only when both say so
-  var w=wbToday();
   if(w&&(w.energy<=2||w.ill==='sick'))return 'Full Body '+esc(nd)+' — <span class="lt">'+(w.ill==='sick'?'лучше отдых':'похоже на лёгкий день')+'</span>';
   if(w&&(w.mood<=2||w.ill==='head'))return 'Full Body '+esc(nd)+' — <span>по плану, без рекордов</span>';
   return 'Full Body '+esc(nd)+' — <span>'+(rec&&rec.level==='good'&&rec.night!=null&&(!w||w.energy>=4)?'можно прибавлять':'обычный день')+'</span>';
