@@ -4379,6 +4379,8 @@ function wuSetCount(exId,d){
 
 /* ================= rest timer ================= */
 var restTick=null,audioCtx=null;
+// iOS stops Spotify or Apple Music when a page starts sound; «ambient» plays the beep over the music instead
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
 function unlockAudio(){if(audioCtx)return;try{var C=window.AudioContext||window.webkitAudioContext;if(C){audioCtx=new C();var o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.value=0;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.01)}}catch(e){}}
 function beep(){if(!audioCtx)return;try{if(audioCtx.state==='suspended')audioCtx.resume();[0,.22,.44].forEach(function(t,i){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=i===2?1320:880;o.type='sine';g.gain.setValueAtTime(.0001,audioCtx.currentTime+t);g.gain.exponentialRampToValueAtTime(.35,audioCtx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+t+.18);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.2)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function startRest(sec,label,kind){S.session.rest={endAt:Date.now()+sec*1000,total:sec,label:label,kind:kind||''};saveSession();runRest()}
@@ -4408,6 +4410,7 @@ setInterval(function(){var el=$('#elapsed');if(el&&S.session)el.textContent=head
 var wakeLock=null;
 function keepAwake(){
   try{if('wakeLock' in navigator&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}
+  if(NB)return; // the app keeps the screen on itself; a playing video there can also stop the music
   var v=$('#nosleep');if(v&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
 }
 function letSleep(){if(wakeLock){try{wakeLock.release()}catch(e){}}var v=$('#nosleep');if(v)v.pause()}
@@ -4648,6 +4651,12 @@ function nbTarget(ex,o){
   var w=kg==null?'':kg===0?'без веса':String(o.kg).replace('.',',')+' кг';
   return w&&reps?w+' × '+reps:w||'× '+reps;
 }
+/* the next open set of a superset in rounds (A1 B1 A2 B2 …), as the form walks it; null when it is all done */
+function ssOpen(m,isDone){
+  var top=Math.max.apply(null,m.map(setCount));
+  for(var k=1;k<=top;k++)for(var i=0;i<m.length;i++)if(k<=setCount(m[i])&&!isDone(m[i],k))return {ex:m[i],n:k};
+  return null;
+}
 /* the order the form walks through sets: the same rules as toggleSet()/nextTarget() */
 function nbQueue(){
   var s=S.session,exs=exList(),vd={},out=[];
@@ -4655,15 +4664,16 @@ function nbQueue(){
   function firstUndone(ex,lim){for(var n=1;n<=lim;n++)if(!isDone(ex,n))return n;return 0}
   function anyUndone(){for(var i=0;i<exs.length;i++){var q=firstUndone(exs[i],exs[i].sets);if(q)return {ex:exs[i],n:q}}return null}
   function nextAfter(ex){
-    var p=ssNext(ex);if(p){var pn=firstUndone(p,setCount(p));if(pn)return {ex:p,n:pn}}
-    var m=mates(ex);if(m){var k=firstUndone(m[0],m[0].sets);if(k)return {ex:m[0],n:k}}
+    var m=mates(ex);if(m){var q=ssOpen(m,isDone);if(q)return q}
     var j=firstUndone(ex,setCount(ex));if(j)return {ex:ex,n:j};
     return anyUndone();
   }
   var cur=null,pg=exs[s.page],wq={};
   // the warm-up screen comes first: one step the watch can close with «Разминка сделана»
   if(wuOpen())out.push({exId:'__wup',n:1,warm:true,name:'Разминка',target:'',canMark:true,setsTotal:1,rest:0});
-  if(pg){var n0=firstUndone(pg,setCount(pg));if(n0)cur={ex:pg,n:n0}}
+  // In a superset the order is fixed, so the page shown does not pick the set: the phone may be locked
+  // before it scrolls to the partner, and the watch would then offer the exercise just done.
+  if(pg){var mp=mates(pg);if(mp)cur=ssOpen(mp,isDone);else{var n0=firstUndone(pg,setCount(pg));if(n0)cur={ex:pg,n:n0}}}
   if(!cur)cur=anyUndone();
   while(cur&&out.length<30){
     // open warm-up sets come before an exercise's first working set
