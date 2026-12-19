@@ -39,23 +39,34 @@ svg{display:block}
 .screen{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;position:relative}
 .scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .tasks{margin-top:12px}
-.tk-sum{font-size:13px;font-weight:700;color:var(--mu)}
+.tk-sum{font-size:13px;font-weight:600;color:var(--mu2)}
+.tk-sum b{font-family:var(--d);font-size:15px;font-weight:700;color:var(--tx)}
+.tk-sum.all b{color:var(--volt)}
+.tk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tt{position:relative;display:flex;flex-direction:column;min-height:128px;padding:14px;border-radius:20px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);min-width:0}
+.tt.span{grid-column:1/-1;min-height:0}
+.tt.ok{background:linear-gradient(160deg,rgba(212,255,58,.13),rgba(212,255,58,.03)),rgba(255,255,255,.04)}
+.tt-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--c)}
+.tt-r{position:absolute;right:12px;top:12px;width:32px;height:32px}
+.tt-m{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.tt-m svg{width:15px;height:15px}
+.tt-m.ok{background:var(--volt);color:#0B0B0C;box-shadow:0 0 14px rgba(212,255,58,.4)}
+.tt-m.fail{background:var(--org-dim);color:var(--org)}
+.tt-v{margin-top:auto;padding-top:14px;font-family:var(--d);font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--tx)}
+.tt-v small{font-family:var(--f);font-size:13px;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:4px}
+.tt.fail .tt-v{color:var(--org)}
+.tt-s{font-size:12.5px;color:var(--mu2);margin-top:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tt-w{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:20px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:inherit;font:inherit;text-align:left}
+.tt-c{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.tt-c svg{width:16px;height:16px}
+.tt-w.ok .tt-c{background:var(--volt);color:#0B0B0C;box-shadow:0 0 16px rgba(212,255,58,.4)}
+.tt-wt{display:flex;flex-direction:column;min-width:0}
+.tt-wt b{font-size:15px;font-weight:600;line-height:1.3}.tt-w.ok .tt-wt b{color:var(--tx2)}
+.tt-wt span{font-size:12.5px;color:var(--mu2);margin-top:2px}
+.tk-yd{display:inline-flex;gap:5px;margin-right:10px;vertical-align:1px}.tk-yd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}.tk-yd i.on{background:var(--volt)}
 .tk-sum.all{color:var(--volt)}
-.tk-list{display:flex;flex-direction:column;margin-top:8px}
-.tk{display:flex;align-items:center;gap:14px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
-.tk:first-child{border-top:0}
-.tk-ic{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%}
-.tk-ic svg{width:32px;height:32px;display:block}
-.tk-ic.ok{background:var(--volt);color:#0B0B0C;box-shadow:0 0 16px rgba(212,255,58,.45)}
-.tk-ic.fail{background:var(--org-dim);color:var(--org)}
-.tk-ic.ok svg,.tk-ic.fail svg{width:16px;height:16px}
-.tk-t{display:flex;flex-direction:column;min-width:0}
-.tk-t b{font-size:15px;font-weight:600;color:var(--tx);line-height:1.3}
-.tk.ok .tk-t b{color:var(--tx2)}
-.tk-t span{font-size:13px;color:var(--mu2);margin-top:2px}
-.tk.fail .tk-t span{color:var(--org)}
 .tk-all{margin-top:6px;font-size:13px;font-weight:600;color:var(--volt)}
-.tk-y{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mu);line-height:1.4}
+.tk-y{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mu2);line-height:1.4}
 .ptr{position:absolute;top:6px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#1E1E21;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(-20px) scale(.6);transition:opacity .2s,transform .25s;z-index:6;pointer-events:none}
 .ptr i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(212,255,58,.22);border-top-color:var(--volt);display:block}
 .ptr.on{opacity:1;transform:translateY(14px) scale(1)}
@@ -84,7 +95,6 @@ svg{display:block}
 
 /* ---------- home ---------- */
 .h-top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0}
-.h-date{font-size:15px;color:var(--mu);font-weight:500}
 .wb-gear{width:34px;height:34px;border-radius:50%;background:var(--s2);color:var(--mu);display:grid;place-items:center;flex:none;margin-left:10px}.h-top .sync-host{margin-left:auto}
 .h1{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.04em;margin:8px 0 22px}
 .resume{width:100%;display:flex;align-items:center;gap:14px;background:var(--volt);color:var(--ink);border-radius:22px;padding:16px 18px;margin-bottom:12px;text-align:left}
@@ -737,6 +747,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .empty-tab{padding:18px}
 .sn{margin-top:12px}
 .sl{margin-top:12px}
+.glass+.rec-card{margin-top:12px} /* on «Сон» the recovery card follows the night card directly */
 .sl-bw{display:flex;gap:18px;text-align:right}
 .sl-bw div{font-size:11px;color:var(--mu2)}
 .sl-bw b{display:block;font-size:20px;font-weight:600;color:var(--tx);letter-spacing:-.01em;margin-bottom:2px;font-variant-numeric:tabular-nums}
@@ -796,16 +807,23 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .btn2:disabled{opacity:.55}
 .goal-skip{font-size:15px;font-weight:500;color:var(--mu);padding:10px 4px}
 .meals{margin-top:12px}
-.ml-g{margin-top:14px}
-.ml-gh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);padding-bottom:6px;border-bottom:1px solid var(--line)}
-.ml-gh span:first-child{color:var(--org)}
-.ml-r{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
-.ml-g .ml-r:last-child{border-bottom:0}
-.ml-n{font-size:15px;line-height:1.3;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ml-n i,.ma-d i{font-style:normal;color:var(--mu2)}
-.ml-k,.ma-k{flex:none;text-align:right;font-variant-numeric:proportional-nums}
-.ml-k b,.ma-k b{display:block;font-size:15px;font-weight:600;color:var(--tx)}
-.ml-k small,.ma-k small{font-size:12px;color:var(--volt)}
+.mc{margin-top:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.mc-h{display:flex;align-items:center;gap:12px}
+.mc-r{width:44px;height:44px;flex:none}
+.mc-r text{fill:var(--mu);font-family:var(--f);font-size:11px;font-weight:700}
+.mc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.mc-t b{font-size:16px;font-weight:700}.mc-t span{font-size:12.5px;color:var(--mu2)}
+.mc-k{font-family:var(--d);font-size:20px;font-weight:700;letter-spacing:-.04em;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.mc-k small{font-family:var(--f);font-size:11px;font-weight:600;letter-spacing:0;color:var(--mu2)}
+.mc-x{display:flex;gap:2px;height:6px;margin:12px 0 5px;border-radius:3px;overflow:hidden}
+.mc-x i{display:block;min-width:3px}
+.mc-l{display:flex;gap:14px;font-size:12px;color:var(--mu2)}.mc-l b{color:var(--tx2);font-weight:700}.mc-l span:first-child b{color:var(--volt)}
+.mc-i{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.3;color:var(--tx2)}
+.mc-i b{flex:none;font-size:14px;font-weight:600;color:var(--mu)}
+.mc-i i,.ma-d i{font-style:normal;color:var(--mu2)}
+.ma-k{flex:none;text-align:right;font-variant-numeric:proportional-nums}
+.ma-k b{display:block;font-size:15px;font-weight:600;color:var(--tx)}
+.ma-k small{font-size:12px;color:var(--volt)}
 .meal-ai{margin-top:12px}
 .co-v.ma-t{font-size:17px}
 .ma-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
@@ -829,8 +847,25 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .hab-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .hab-c{height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.06);color:var(--tx2);border:1px solid transparent;transition:background .15s,color .15s}
 .hab-c.on{background:rgba(255,122,51,.16);color:var(--org);border-color:rgba(255,122,51,.4)}
-.hab-act{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}
-.hab-act .nb-n{margin-top:0}
+.hab-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.hab-tl{height:84px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 6px;border:0;border-radius:18px;
+  background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:var(--c);font:inherit;transition:background .15s,box-shadow .15s}
+.hab-tl svg{width:26px;height:26px;flex:none}
+.hab-tl span{max-width:100%;font-size:12.5px;font-weight:600;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hab-tl.on{background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1.5px var(--c)}
+.hab-tl.on span{color:var(--tx)}
+.hab-tl.clean{color:var(--volt);background:rgba(212,255,58,.08);box-shadow:inset 0 0 0 1px rgba(212,255,58,.28)}
+.hab-tl.clean span{color:var(--volt)}
+.hab-tl.go{background:var(--volt);color:#0B0B0C;box-shadow:0 8px 24px rgba(212,255,58,.25)}
+.hab-tl.go span{color:#0B0B0C;font-weight:700}
+.hab-tl.go:disabled{opacity:.4}
+.hab-tl.clean svg,.hab-tl.go svg{width:24px;height:24px}
+.hab-st{display:flex;gap:4px;margin-top:16px}
+.hab-st i{flex:1;height:20px;border-radius:6px;background:rgba(212,255,58,.32)}
+.hab-st i.al{background:var(--org)}.hab-st i.ot{background:#9B85FF}.hab-st i.no{background:rgba(255,255,255,.07)}
+.hab-stc{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11.5px;color:var(--mu2)}
+.hab-lg{display:inline-flex;align-items:center;gap:5px}.hab-lg i{width:7px;height:7px;border-radius:2px;background:rgba(212,255,58,.5);margin-left:9px}.hab-lg i:first-child{margin-left:0}
+.hab-lg i.al{background:var(--org)}.hab-lg i.ot{background:#9B85FF}
 /* alcohol: what and how much in the evening card, the morning line, «Алкоголь и следующий день» on «Сон» */
 .alc-pick{margin-top:12px;padding:12px;border-radius:18px;background:rgba(255,122,51,.06);border:1px solid rgba(255,122,51,.18)}
 .alc-l{font-size:13px;color:var(--mu);margin:0 2px 10px}
@@ -1043,8 +1078,18 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ui-glass .tap-card{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .ui-glass .tap-card:active{transform:scale(.985);transition-duration:.1s}
 /* the day's fuel: a big instrument, calories (white, outer) and protein (volt, inner) left today */
-.h1-day{font-size:26px;margin:6px 0 2px}
-.h1-day+.resume{margin-top:16px}
+.h-top .h1-day{font-size:26px;margin:0;flex:1;min-width:0}
+.h-top:has(.h1-day){padding-top:10px} /* the greeting lines up with the other tabs' titles */
+.h-top+.resume{margin-top:16px}
+.h-top .wb-gear{width:40px;height:40px;margin-left:12px;position:relative;transition:color .3s}
+.h-top .wb-gear.saving{color:var(--blue-b)}
+.h-top .wb-gear.saving svg{animation:ptrspin 1.6s linear infinite}
+.h-top .wb-gear.off{color:var(--warn)}
+.h-st b{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--warn);color:#0B0B0C;font-size:11px;font-weight:800;line-height:17px;text-align:center;display:none}
+.h-st.off b{display:block}
+/* outside the phone app there is no gear: a small dot shows only while saving or waiting for the network */
+.h-dot{position:relative;width:10px;height:10px;border-radius:50%;flex:none;margin-left:12px}
+.h-dot.saving{background:var(--blue-b);animation:pulse 1s infinite}.h-dot.off{background:var(--warn)}.h-dot b{top:-14px;right:-16px}
 .gauge .dl.t-none{color:var(--mu)}
 .orb{display:block;width:100%;color:inherit;text-align:center;position:relative;margin-top:2px}
 .orb-w{position:relative;width:300px;max-width:100%;aspect-ratio:1;margin:0 auto}
@@ -1057,7 +1102,11 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .orb-v{font-family:var(--d);font-size:40px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:8px;white-space:nowrap}
 .orb.over .orb-v{color:var(--org)}
 .orb-u{font-size:14px;font-weight:600;color:var(--mu);margin-top:5px}
-.orb-p{margin-top:12px;padding:6px 12px;border-radius:999px;background:rgba(212,255,58,.12);color:var(--volt);font-size:14px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(212,255,58,.28);white-space:nowrap}
+.orb-p{margin-top:10px;display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.orb-p i{width:28px;height:1.5px;border-radius:1px;background:rgba(212,255,58,.55);margin-bottom:9px}
+.orb-p>span{display:flex;align-items:baseline;gap:6px}
+.orb-p b{font-family:var(--d);font-size:17px;font-weight:700;letter-spacing:-.04em;color:var(--volt);text-shadow:0 0 18px rgba(212,255,58,.35)}
+.orb-p small{font-size:13px;font-weight:600;color:var(--mu)}
 .enter .fr-a{animation:g2draw 1.1s cubic-bezier(.2,.8,.2,1) .15s backwards}
 .enter .orb-spark{animation:g2fade .5s ease-out 1.1s backwards}
 @keyframes g2draw{from{stroke-dashoffset:var(--L)}}
@@ -1070,9 +1119,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .mac b small{font-family:var(--f);font-size:11px;color:var(--mu2);font-weight:600;letter-spacing:0}
 .mac i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
 .mac i em{display:block;height:100%;border-radius:2px}
-.orb-f{display:flex;justify-content:center;gap:12px;margin-top:12px;font-size:13px;color:var(--mu)}
-.orb-f b{color:var(--tx);font-weight:600}
-.orb-f em{font-style:normal;color:var(--volt);font-weight:600}
 /* «Питание» (Стекло 2.0): title with the weight chip, the eaten-today hero, macro rings, meal timeline */
 .tab-hr{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .tab-hr .h1{margin-right:auto}
@@ -1101,15 +1147,6 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .fh-l{font-size:14px;font-weight:600;margin-top:8px}
 .fh-m .nb-n{margin-top:2px}
 .enter .fr-2{animation-delay:.9s}
-.ml-share{display:flex;gap:2px;height:6px;margin-top:14px;border-radius:3px;overflow:hidden}
-.ml-share i{display:block;min-width:4px}
-.ml-g{position:relative;padding-left:22px}
-.ml-g:before{content:'';position:absolute;left:3px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--mc,#fff);box-shadow:0 0 10px var(--mc,#fff)}
-.ml-g:after{content:'';position:absolute;left:7px;top:20px;bottom:-12px;width:1px;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0))}
-.ml-g:last-child:after{display:none}
-.ui-glass .ml-gh{border-bottom:0;padding-bottom:2px}
-.ui-glass .ml-gh span:first-child{color:var(--tx)}
-.ui-glass .ml-k small{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:999px;background:var(--volt-dim)}
 .ui-glass .meal-btn{background:linear-gradient(135deg,rgba(212,255,58,.17),rgba(212,255,58,.03) 62%),var(--s1);border-color:rgba(212,255,58,.32);box-shadow:0 14px 40px -16px rgba(212,255,58,.45)}
 .ui-glass .meal-btn .mb-ic{background:var(--volt);color:var(--ink);box-shadow:0 0 24px rgba(212,255,58,.45)}
 .ui-glass .wt-v{font-family:var(--d);font-size:40px;letter-spacing:-.05em}
@@ -1153,7 +1190,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ui-glass .pitem.ss-z:before{bottom:16px;border-radius:0 0 2px 2px}
 .ui-glass .pitem .badge{padding:2px 8px;border-radius:999px;background:rgba(122,167,255,.14);color:var(--blue-b);font-size:12px;vertical-align:2px}
 /* «Сон» (Стекло 2.0): the night on a 24-hour dial */
-.sl-dial{position:relative;width:236px;max-width:100%;aspect-ratio:1;margin:10px auto 0}
+.sl-dial{position:relative;width:236px;max-width:100%;aspect-ratio:1;margin:-8px auto 0} /* the ring sits inside the box with air around it */
 .sl-dial svg{width:100%;height:100%;overflow:visible}
 .sl-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sl-dc b{font-family:var(--d);font-size:28px;font-weight:700;letter-spacing:-.05em;line-height:1;white-space:nowrap}
@@ -2081,16 +2118,16 @@ function tkState(t,date,i){
       else{var a=(S.hs||[]).filter(function(x){return x.date===date})[0],r=(S.boot.health||[]).filter(function(x){return x.date===date})[0];
         if(a)v=a.steps;else if(r&&r.steps!=null)v=r.steps} // the app's total first: it may not be in «Шаги» yet
       if(v==null)return wait(past?'нет данных':'шаги придут из Здоровья');
-      if(v>=t.target)return {st:'ok',p:1,note:fmtK(v)+' шагов'};
-      return {st:past?'fail':'wait',p:v/t.target,note:fmtK(v)+' из '+fmtK(t.target)+(!past&&n.at?' · на '+hhmm(n.at):'')}}
+      if(v>=t.target)return {v:v,st:'ok',p:1,note:fmtK(v)+' шагов'};
+      return {v:v,st:past?'fail':'wait',p:v/t.target,note:fmtK(v)+' из '+fmtK(t.target)+(!past&&n.at?' · на '+hhmm(n.at):'')}}
     case 'no_alcohol':{var h=(S.boot.habits||[]).filter(function(x){return x.date===date})[0];
-      if(!h)return wait(past?'вечером не отмечено':'отметь вечером в привычках');
+      if(!h)return wait(past?'вечером не отмечено':'отметь вечером');
       return h.tags.indexOf('alcohol')>=0?{st:'fail',p:0,note:'был алкоголь'}:{st:'ok',p:1,note:'без алкоголя'}}
     case 'protein':{var p=mealSum(date,'p');if(p==null)return wait(past?'еда не записана':'по «Питанию» пока пусто');
-      p=Math.round(p);return p>=t.target?{st:'ok',p:1,note:p+' г белка'}:{st:past?'fail':'wait',p:p/t.target,note:p+' из '+t.target+' г'}}
+      p=Math.round(p);return p>=t.target?{v:p,st:'ok',p:1,note:p+' г белка'}:{v:p,st:past?'fail':'wait',p:p/t.target,note:p+' из '+t.target+' г'}}
     case 'kcal_max':{var k=mealSum(date,'kcal');if(k==null)return wait(past?'еда не записана':'по «Питанию» пока пусто');
-      k=Math.round(k);if(k>t.target)return {st:'fail',p:1,note:fmtK(k)+' — больше '+fmtK(t.target)+' ккал'};
-      return {st:past||new Date().getHours()>=21?'ok':'wait',p:k/t.target,note:fmtK(k)+' из '+fmtK(t.target)+' ккал'}}
+      k=Math.round(k);if(k>t.target)return {v:k,st:'fail',p:1,note:fmtK(k)+' — больше '+fmtK(t.target)+' ккал'};
+      return {v:k,st:past||new Date().getHours()>=21?'ok':'wait',p:k/t.target,note:fmtK(k)+' из '+fmtK(t.target)+' ккал'}}
     case 'sleep':{var nx=isoAdd(date,1);if(nx>today)return {st:'wait',p:0,note:'проверю утром'};
       var r2=healthRows().filter(function(x){return x.date===nx})[0];
       if(!r2||r2.sleep==null)return {st:'na',p:0,note:'сна нет в Здоровье'};
@@ -2115,25 +2152,54 @@ function tkDone(){var out=[];
   [1,2,3].forEach(function(k){var d=isoAdd(todayISO(),-k),T=tasksFor(d);if(!T)return;
     T.forEach(function(x,i){var s=tkState(x,d,i);out.push({date:d,text:x.text,ok:s.st==='ok'?true:s.st==='fail'?false:null,note:s.note||''})})});
   return out.length?out:null}
-function tkIcon(s){
-  if(s.st==='ok')return '<span class="tk-ic ok">'+I.check+'</span>';
-  if(s.st==='fail')return '<span class="tk-ic fail">'+I.x+'</span>';
-  var r=13,L=2*Math.PI*r,p=Math.min(1,s.p||0);
-  return '<span class="tk-ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="'+r+'" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>'+
-    (p>0?'<circle cx="16" cy="16" r="'+r+'" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(L*p).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 16 16)"/>':'')+'</svg></span>';
+/* Each task is a tile like an iPhone widget: what it is, one big number, and its progress ring.
+   A task ticked by hand is a wide button under the tiles. */
+var TK_IC={
+  steps:'<path d="M7 4c2 0 3 2 3 5s-1 4-3 4-3-1.5-3-4 1-5 3-5zM17 8c2 0 3 2.5 3 5s-1 4-3 4-3-1.5-3-4 1-5 3-5z"/>',
+  protein:'<path d="M14.5 4a5.5 5.5 0 0 1 5.5 5.5c0 3.2-3 5.5-6 5.5l-3.5 3.5a2 2 0 1 1-3-1 2 2 0 1 1-1-3L10 11c0-3.5 1.5-7 4.5-7z"/>',
+  kcal_max:'<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-4.5 3-6.5 1 2 2 2.5 3 2.5 0-2 0-4 0-6z"/>',
+  no_alcohol:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8"/>',
+  sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  workout:'<path d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11"/>'};
+TK_IC.bed=TK_IC.sleep;
+var TK_META={steps:['Шаги','#7AA7FF'],protein:['Белок','#D4FF3A'],kcal_max:['Калории','#FFB35C'],no_alcohol:['Алкоголь','#FF7A33'],
+  sleep:['Сон','#9B85FF'],bed:['Отбой','#9B85FF'],workout:['Тренировка','#5BE3C8']};
+function tkSvg(k,w){return '<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TK_IC[k]+'</svg>'}
+function tkTile(x,s){
+  var m=TK_META[x.kind],tg=x.target,big,sub=s.note,ring=false,u='';
+  switch(x.kind){
+    case 'steps':if(s.v!=null){big=fmtK(s.v);sub='из '+fmtK(tg);ring=true}else big='—';break;
+    case 'protein':if(s.v!=null){big=fmtK(s.v);u='г';sub='из '+fmtK(tg)+' г';ring=true}else big='—';break;
+    case 'kcal_max':if(s.v!=null){big=fmtK(s.v);sub='до '+fmtK(tg)+' ккал';ring=s.st!=='fail'}else big='—';break;
+    case 'no_alcohol':big=s.st==='ok'?'0':s.st==='fail'?'был':'—';if(s.st==='ok')u='рюмок';break;
+    case 'sleep':big=fmtN(tg);u='ч';break;
+    case 'bed':var bm=tg%1440;big=Math.floor(bm/60)+':'+('0'+bm%60).slice(-2);
+      var wk=/встань в (\d{1,2}:\d{2})/.exec(x.text||'');if(s.st==='wait'&&wk)sub='подъём '+wk[1]+' · проверю утром';break;
+    case 'workout':big=s.st==='ok'?'есть':'—';break;
+  }
+  var r=13,L=2*Math.PI*r,pp=Math.min(1,s.p||0);
+  var mark=s.st==='ok'?'<span class="tt-m ok">'+I.check+'</span>':s.st==='fail'?'<span class="tt-m fail">'+I.x+'</span>':
+    ring?'<svg class="tt-r" viewBox="0 0 32 32"><circle cx="16" cy="16" r="'+r+'" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/>'+(pp>0?'<circle cx="16" cy="16" r="'+r+'" fill="none" stroke="'+m[1]+'" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="'+(L*pp).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 16 16)"/>':'')+'</svg>':'';
+  return '<div class="tt '+s.st+'" style="--c:'+m[1]+'" title="'+esc(x.text)+'"><span class="tt-h">'+tkSvg(x.kind,15)+m[0]+'</span>'+mark+
+    '<b class="tt-v">'+big+(u?'<small>'+u+'</small>':'')+'</b><span class="tt-s">'+esc(sub)+'</span></div>';
 }
 function tasksCardHtml(){
   if(!S.boot)return '';
   var t=todayISO(),y=isoAdd(t,-1),T=tasksFor(t),Y=tasksFor(y);if(!T&&!Y)return '';
   var h='<div class="glass tasks">';
   if(T){var st=T.map(function(x,i){return tkState(x,t,i)}),done=st.filter(function(s){return s.st==='ok'}).length;
-    h+='<div class="row-b"><span class="eyebrow">Задания на сегодня</span><span class="tk-sum'+(done===T.length?' all':'')+'">'+done+' из '+T.length+'</span></div><div class="tk-list">';
-    h+=T.map(function(x,i){var s=st[i],btn=x.kind==='custom'&&t===todayISO();
-      return '<'+(btn?'button data-act="tk-tap" data-i="'+i+'"':'div')+' class="tk '+s.st+'">'+tkIcon(s)+'<span class="tk-t"><b>'+esc(nbspNum(x.text))+'</b><span>'+esc(s.note)+'</span></span></'+(btn?'button':'div')+'>'}).join('')+'</div>';
+    h+='<div class="row-b"><span class="eyebrow">Задания на сегодня</span><span class="tk-sum'+(done===T.length?' all':'')+'"><b>'+done+'</b> из '+T.length+'</span></div>';
+    var tiles=[],hand=[];
+    T.forEach(function(x,i){if(TK_META[x.kind])tiles.push(tkTile(x,st[i]));
+      else{var s=st[i],btn=t===todayISO();
+        hand.push('<'+(btn?'button data-act="tk-tap" data-i="'+i+'"':'div')+' class="tt-w '+s.st+'"><span class="tt-c">'+(s.st==='ok'?I.check:'')+'</span><span class="tt-wt"><b>'+esc(nbspNum(x.text))+'</b><span>'+esc(s.note)+'</span></span></'+(btn?'button':'div')+'>')}});
+    if(tiles.length%2)tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="tt ','class="tt span ');
+    h+='<div class="tk-g">'+tiles.join('')+hand.join('')+'</div>';
     if(done===T.length)h+='<div class="tk-all">Все задания на сегодня выполнены</div>';
   }else h+='<div class="row-b"><span class="eyebrow">Задания</span></div><div class="note-s" style="margin-top:8px">Новые задания появятся вместе с советом тренера.</div>';
-  if(Y){var ys=Y.map(function(x,i){return tkState(x,y,i)}),yd=ys.filter(function(s){return s.st==='ok'}).length,miss=Y.filter(function(x,i){return ys[i].st==='fail'}).map(function(x){return x.text});
-    h+='<div class="tk-y">Вчера выполнено '+yd+' из '+Y.length+(miss.length?' — не вышло '+miss.map(function(m){return '«'+esc(nbspNum(m))+'»'}).join(', '):'')+'</div>'}
+  if(Y){var ys=Y.map(function(x,i){return tkState(x,y,i)}),yd=ys.filter(function(s){return s.st==='ok'}).length,
+      miss=Y.filter(function(x,i){return ys[i].st==='fail'}).map(function(x){return TK_META[x.kind]?TK_META[x.kind][0].toLowerCase():'«'+nbspNum(x.text)+'»'});
+    h+='<div class="tk-y"><span class="tk-yd">'+ys.map(function(s){return '<i'+(s.st==='ok'?' class="on"':'')+'></i>'}).join('')+'</span><span>вчера '+yd+' из '+Y.length+(miss.length?' · не вышло: '+esc(miss.join(', ')):'')+'</span></div>'}
   return h+'</div>';
 }
 function tkRefresh(){if(S.view==='home'){var c=$('#tk-card');if(c)c.innerHTML=tasksCardHtml()}}
@@ -2574,9 +2640,11 @@ function mergeLog(p){
 function unmergeLog(p){S._wl=null;S.boot.log=(S.boot.log||[]).filter(function(r){return !(r.date===p.date&&r.workout===p.workout&&r.exercise===p.exercise&&r.setNo===p.setNo)})}
 window.addEventListener('online',function(){clearTimeout(S.retryT);flushNow()});
 
+function syncState(){var n=S.queue.length;return !n?'':S.syncErr&&!S.inflight?'off':'saving'}
 function renderSync(){
-  var html=syncPill();
+  var html=syncPill(),st=syncState(),n=S.queue.length;
   $$('.sync-host').forEach(function(h){h.innerHTML=html});
+  $$('.h-st').forEach(function(g){g.classList.toggle('saving',st==='saving');g.classList.toggle('off',st==='off');var b=g.querySelector('b');if(b)b.textContent=st==='off'?n:''});
   var ds=$('#done-save');if(ds)ds.innerHTML=doneSaveState();
 }
 function syncPill(){
@@ -2777,8 +2845,8 @@ function emptyNote(t){return '<div class="glass empty-tab"><div class="note-s" s
 function homeToday(){
   var today=todayISO(),rec=recovery(),nd=nextDay(),draft=sheetDraft();
   var greet=['Доброй ночи','Доброе утро','Добрый день','Добрый вечер'][Math.floor(new Date().getHours()/6)];
-  var h='<div class="h-top"><span class="h-date">'+esc(fmtWd(today))+', '+esc(fmtDay(today))+'</span><span class="sync-host">'+syncPill()+'</span>'+(NB?'<button class="wb-gear" data-act="app-settings" aria-label="Настройки приложения">'+I.gear+'</button>':'')+'</div>';
-  h+='<h1 class="h1 h1-day">'+greet+', Сергей</h1>';
+  // one line: the greeting and the gear; the gear also shows saving (it turns) and waiting for the network (an orange badge)
+  var h='<div class="h-top"><h1 class="h1 h1-day">'+greet+', Сергей</h1>'+(NB?'<button class="wb-gear h-st '+syncState()+'" data-act="app-settings" aria-label="Настройки приложения">'+I.gear+'<b>'+(syncState()==='off'?S.queue.length:'')+'</b></button>':'<span class="h-st h-dot '+syncState()+'" aria-hidden="true"><b>'+(syncState()==='off'?S.queue.length:'')+'</b></span>')+'</div>';
   if(S.session){
     var tt=totals();
     h+='<button class="resume" data-act="resume"><span class="t"><b>Тренировка идёт · Full Body '+esc(S.session.day)+'</b><span>'+(S.session.backfill?'Задним числом за '+fmtDay(S.session.date):tt.done+' из '+tt.planned+' подходов')+'</span></span>'+I.play+'</button>';
@@ -2823,13 +2891,12 @@ function fuelHtml(){
   var svg='<svg viewBox="0 0 300 300" aria-hidden="true">'+defs+ticks+ring(118,kf,'url(#'+id+'k)','rgba(255,255,255,.07)')+(gp?ring(94,pf,'url(#'+id+'p)','rgba(212,255,58,.10)'):'')+'</svg>';
   var left=gk-k,over=left<0;
   var center='<div class="orb-c"><span class="eyebrow">'+(over?'Сверх цели':'Осталось')+'</span><b class="orb-v">'+(over?'+':'')+'<span data-count="'+Math.round(Math.abs(left))+'">'+fmt(Math.abs(left))+'</span></b><span class="orb-u">ккал</span>'+
-    (gp?'<span class="orb-p">'+(p>=gp?'Белок закрыт':fmt(gp-p)+' г белка')+'</span>':'')+'</div>';
+    (gp?'<span class="orb-p"><i></i><span><b>'+(p>=gp?'Белок':fmt(gp-p)+' г')+'</b><small>'+(p>=gp?'закрыт':over?'белка осталось':'белка')+'</small></span></span>':'')+'</div>';
   var mac=function(lbl,v,g,col){if(!g)return '';var w=v!=null?Math.min(100,v/g*100):0,ov=lbl!=='Белок'&&v>g*1.05;if(ov)col='var(--bad)';
     return '<span'+(ov?' class="ov"':'')+'><s>'+lbl+'</s><b>'+(v!=null?fmt(v):'—')+'<small> / '+fmt(g)+' г</small></b><i><em style="width:'+w.toFixed(0)+'%;background:'+col+'"></em></i></span>'};
   var macs=mac('Белок',r?r.p:null,gp,'#D4FF3A')+mac('Жиры',r?r.f:null,gf,'#FF7A33')+mac('Углеводы',r?r.c:null,gc,'#7AA7FF');
-  var foot=(r?'<span>Съедено <b>'+fmt(k)+'</b> из '+fmt(gk)+'</span>':'<span>Сегодня ещё ничего не внесено</span>')+'<em>'+(over?'Еда за день':'Что съесть')+' →</em>';
   return '<button class="orb tap-card'+(over?' over':k>0?'':' idle')+'" data-act="tab" data-tab="food" aria-label="Питание: осталось '+fmt(Math.max(0,left))+' ккал'+(gp?' и '+fmt(Math.max(0,gp-p))+' г белка':'')+'">'+
-    '<div class="orb-w"><div class="orb-halo" aria-hidden="true"></div>'+svg+center+'</div>'+(macs?'<div class="mac">'+macs+'</div>':'')+'<div class="orb-f">'+foot+'</div></button>';
+    '<div class="orb-w"><div class="orb-halo" aria-hidden="true"></div>'+svg+center+'</div>'+(macs?'<div class="mac">'+macs+'</div>':'')+'</button>';
 }
 /* the hero number counts up when its tab opens */
 function countUp(root){
@@ -3805,12 +3872,17 @@ function mealsCardHtml(){
   rows.forEach(function(m){var k=m.meal||'Другое';if(!by[k]){by[k]={name:k,items:[],kcal:0};groups.push(by[k])}by[k].items.push(m);by[k].kcal+=m.kcal||0;tot+=m.kcal||0});
   var label=d===t?'сегодня':d===isoAdd(t,-1)?'вчера':fmtDay(d);
   var h='<div class="glass meals"><div class="row-b"><span class="eyebrow">Еда · '+esc(label)+'</span><span class="nb-cap">'+plural(rows.length,'блюдо','блюда','блюд')+' · '+fmtK(tot)+' ккал</span></div>';
-  // each meal's share of the day; the same shade marks the meal on the timeline below
-  var SH=[.9,.62,.42,.28,.18],sh=function(i){return 'rgba(255,255,255,'+SH[Math.min(i,SH.length-1)]+')'};
-  if(groups.length>1&&tot>0)h+='<div class="ml-share">'+groups.map(function(g,i){return '<i style="flex:'+Math.max(1,g.kcal)+';background:'+sh(i)+'"></i>'}).join('')+'</div>';
-  groups.forEach(function(g,gi){
-    h+='<div class="ml-g" style="--mc:'+sh(gi)+'"><div class="ml-gh"><span>'+esc(g.name)+'</span><span>'+fmtK(g.kcal)+' ккал'+(tot>0?' · '+Math.round(g.kcal/tot*100)+'%':'')+'</span></div>';
-    g.items.forEach(function(m){h+='<div class="ml-r"><span class="ml-n">'+esc(m.dish)+(m.n!=null&&m.n!==1?' <i>×'+fmtN(m.n)+'</i>':'')+'</span><span class="ml-k"><b>'+fmtK(m.kcal||0)+'</b><small>Б '+fmtK(m.p||0)+'</small></span></div>'});
+  // a card per meal: its share of the day in a ring, and protein / fat / carbs as a bar split by calories
+  groups.forEach(function(g){
+    var P=0,F=0,C=0;g.items.forEach(function(m){P+=m.p||0;F+=m.f||0;C+=m.c||0});
+    var sh=tot>0?g.kcal/tot:0,R=18,L=2*Math.PI*R;
+    h+='<div class="mc"><div class="mc-h"><svg class="mc-r" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="'+R+'" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/>'+
+      (sh>0?'<circle cx="22" cy="22" r="'+R+'" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(L*sh).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 22 22)"/>':'')+
+      '<text x="22" y="26" text-anchor="middle">'+Math.round(sh*100)+'%</text></svg>'+
+      '<span class="mc-t"><b>'+esc(g.name)+'</b><span>'+plural(g.items.length,'блюдо','блюда','блюд')+'</span></span><span class="mc-k">'+fmtK(g.kcal)+'<small>ккал</small></span></div>';
+    if(P+F+C>0)h+='<div class="mc-x"><i style="flex:'+(P*4).toFixed(0)+';background:var(--volt)"></i><i style="flex:'+(F*9).toFixed(0)+';background:var(--org)"></i><i style="flex:'+(C*4).toFixed(0)+';background:var(--blue-b)"></i></div>'+
+      '<div class="mc-l"><span>Б <b>'+fmtK(P)+'</b></span><span>Ж <b>'+fmtK(F)+'</b></span><span>У <b>'+fmtK(C)+'</b></span></div>';
+    g.items.forEach(function(m){h+='<div class="mc-i"><span>'+esc(m.dish)+(m.n!=null&&m.n!==1?' <i>×'+fmtN(m.n)+'</i>':'')+'</span><b>'+fmtK(m.kcal||0)+'</b></div>'});
     h+='</div>';
   });
   return h+'</div>';
@@ -3846,6 +3918,16 @@ function alcGlass(lv){var h=[0,9,17,26][lv]||0,id='ag'+(++agN),p='M6 4h18l-2.4 2
   return '<svg viewBox="0 0 30 38" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+p+'"/></clipPath></defs><rect x="0" y="'+(34-h)+'" width="30" height="'+h+'" fill="#FF7A33" clip-path="url(#'+id+')"/><path d="'+p+'" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round"/></svg>'}
 function alcIdx(k){for(var i=0;i<ALC_LV.length;i++)if(ALC_LV[i][0]===k)return i+1;return 0}
 function alcDrinks(list){return ALC_DR.filter(function(x){return (list||[]).indexOf(x[0])>=0}).map(function(x){return x[1].toLowerCase()}).join(', ')}
+var HAB_IC={alcohol:['#FF7A33','Алкоголь','<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8"/>'],
+  late:['#9B85FF','Поздний ужин','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
+  coffee:['#C8A27A','Кофе после 16','<path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3v3M12.5 3v3"/>'],
+  stress:['#FF6B8A','Стресс','<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'],
+  sauna:['#FFB35C','Баня','<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-4.5 3-6.5 1 2 2 2.5 3 2.5 0-2 0-4 0-6z"/>']};
+function habSvg(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+/* the two weeks before tonight: clean, alcohol, something else, or not marked */
+function habStrip(d){var H={};(S.boot.habits||[]).forEach(function(x){H[x.date]=x.tags||[]});var o='';
+  for(var i=14;i>=1;i--){var t=H[isoAdd(d,-i)];o+='<i class="'+(!t?'no':t.indexOf('alcohol')>=0?'al':t.length?'ot':'')+'"></i>'}
+  return '<div class="hab-st">'+o+'</div><div class="hab-stc"><span class="hab-lg"><i></i>чисто<i class="al"></i>алкоголь<i class="ot"></i>другое</span><span>2 недели · по вчера</span></div>'}
 function habitDate(){var h=new Date().getHours();return h>=19?todayISO():h<4?isoAdd(todayISO(),-1):null}
 function habitsCardHtml(){
   var d=habitDate();if(!d||!S.boot)return '';
@@ -3859,9 +3941,11 @@ function habitsCardHtml(){
     pick='<div class="alc-pick"><div class="alc-l">Что пил? <span>можно несколько</span></div><div class="hab-chips">'+ALC_DR.map(function(x){return '<button class="hab-c'+(dr.indexOf(x[0])>=0?' on':'')+'" data-act="alc-dr" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
       '<div class="alc-l" style="margin-top:14px">Сколько всего?</div><div class="alc-lv">'+ALC_LV.map(function(x,i){return '<button class="alc-am'+(lv===i+1?' on':'')+'" data-act="alc-lv" data-k="'+x[0]+'">'+alcGlass(i+1)+x[1]+'<small>'+shown.map(function(k){return ALC_EX[k][i]}).join('<br>')+'</small></button>'}).join('')+'</div></div>'}
   return '<div class="glass hab"><div class="row-b"><span class="eyebrow">Как прошёл вечер?</span><span class="nb-cap">'+(n?plural(n,'вечер','вечера','вечеров')+' отмечено':'отметь, что было')+'</span></div>'+
-    '<div class="hab-chips">'+HABITS.map(function(x){return '<button class="hab-c'+(sel.indexOf(x[0])>=0?' on':'')+'" data-act="hab-t" data-k="'+x[0]+'">'+x[1]+(x[0]==='alcohol'&&drank&&lv?' · '+ALC_WORD[lv]:'')+'</button>'}).join('')+'</div>'+pick+
-    '<div class="hab-act">'+(sel.length?'<button class="btn2 volt" data-act="hab-save"'+(drank&&!lv?' disabled':'')+'>Записать</button>':'<button class="btn2 ghost" data-act="hab-none">Ничего из этого</button>')+
-    '<span class="nb-n">'+(drank&&!lv?'Выбери, сколько всего — одно нажатие.':'Через пару недель покажу во вкладке «Сон», как это влияет на сон, пульс и утро.')+'</span></div></div>';
+    '<div class="hab-g">'+HABITS.map(function(x){var c=HAB_IC[x[0]]||['#A1A1AA',x[1],''];return '<button class="hab-tl'+(sel.indexOf(x[0])>=0?' on':'')+'" style="--c:'+c[0]+'" data-act="hab-t" data-k="'+x[0]+'" aria-label="'+esc(x[1])+'">'+habSvg(c[2])+'<span>'+esc(c[1])+'</span></button>'}).join('')+
+      // the sixth tile: one tap for a clean evening, or «Записать» once something is picked
+      (sel.length?'<button class="hab-tl go" data-act="hab-save"'+(drank&&!lv?' disabled':'')+'>'+I.check+'<span>Записать</span></button>':'<button class="hab-tl clean" data-act="hab-none">'+I.check+'<span>Чистый вечер</span></button>')+'</div>'+pick+
+    (drank&&!lv?'<div class="nb-n" style="margin-top:10px">Выбери, сколько всего — одно нажатие.</div>':'')+
+    (n?habStrip(d):'<div class="nb-n" style="margin-top:12px">Через пару недель покажу во вкладке «Сон», как это влияет на сон, пульс и утро.</div>')+'</div>';
 }
 function habRefresh(){var c=$('#hab-card');if(c)c.innerHTML=habitsCardHtml();tkRefresh()}
 function habToggle(k){var s=S.habSel=(S.habSel||[]).slice(),i=s.indexOf(k);if(i>=0)s.splice(i,1);else s.push(k);if(k==='alcohol'&&i>=0){S.habAlc=null;S.habDr=[]}habRefresh()}
