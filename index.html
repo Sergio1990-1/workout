@@ -2227,7 +2227,7 @@ function tkTile(x,s){
     case 'steps':if(s.v!=null){big=fmtK(s.v);sub='из '+fmtK(tg);ring=true}else big='—';break;
     case 'protein':if(s.v!=null){big=fmtK(s.v);u='г';sub='из '+fmtK(tg)+' г';ring=true}else big='—';break;
     case 'kcal_max':if(s.v!=null){big=fmtK(s.v);sub='до '+fmtK(tg)+' ккал';ring=s.st!=='fail'}else big='—';break;
-    case 'no_alcohol':big=s.st==='ok'?'0':s.st==='fail'?'был':'—';if(s.st==='ok')u='рюмок';break;
+    case 'no_alcohol':big=s.st==='fail'?'был':s.st==='na'?'—':'0';if(big==='0')u='рюмок';break; // open: its goal, 0, not a blank
     case 'sleep':big=fmtN(tg);u='ч';break;
     case 'bed':var bm=tg%1440;big=Math.floor(bm/60)+':'+('0'+bm%60).slice(-2);
       var wk=/встань в (\d{1,2}:\d{2})/.exec(x.text||'');if(s.st==='wait'&&wk)sub='подъём '+wk[1]+' · проверю утром';break;
@@ -2959,11 +2959,11 @@ function fuelHtml(){
   var svg='<svg viewBox="0 0 300 300" aria-hidden="true">'+defs+ticks+ring(118,kf,'url(#'+id+'k)','rgba(255,255,255,.07)')+(gp?ring(94,pf,'url(#'+id+'p)','rgba(212,255,58,.10)'):'')+'</svg>';
   var left=gk-k,over=left<0;
   var center='<div class="orb-c"><span class="eyebrow">'+(over?'Сверх цели':'Осталось')+'</span><b class="orb-v">'+(over?'+':'')+'<span data-count="'+Math.round(Math.abs(left))+'">'+fmt(Math.abs(left))+'</span></b><span class="orb-u">ккал</span>'+
-    (gp?'<span class="orb-p"><i></i><span><b>'+(p>=gp?'Белок':fmt(gp-p)+' г')+'</b><small>'+(p>=gp?'закрыт':over?'белка осталось':'белка')+'</small></span></span>':'')+'</div>';
+    (gp?'<span class="orb-p"><i></i><span>'+(p>=gp?'<b>Белок ✓</b>':'<b>'+fmt(gp-p)+' г</b><small>'+(over?'белка осталось':'белка')+'</small>')+'</span></span>':'')+'</div>';
   var mac=function(lbl,v,g,col){if(!g)return '';var w=v!=null?Math.min(100,v/g*100):0,ov=lbl!=='Белок'&&v>g*1.05;if(ov)col='var(--bad)';
     return '<span'+(ov?' class="ov"':'')+'><s>'+lbl+'</s><b>'+(v!=null?fmt(v):'—')+'<small> / '+fmt(g)+' г</small></b><i><em style="width:'+w.toFixed(0)+'%;background:'+col+'"></em></i></span>'};
   var macs=mac('Белок',r?r.p:null,gp,'#D4FF3A')+mac('Жиры',r?r.f:null,gf,'#FF7A33')+mac('Углеводы',r?r.c:null,gc,'#7AA7FF');
-  return '<button class="orb tap-card'+(over?' over':k>0?'':' idle')+'" data-act="tab" data-tab="food" aria-label="Питание: осталось '+fmt(Math.max(0,left))+' ккал'+(gp?' и '+fmt(Math.max(0,gp-p))+' г белка':'')+'">'+
+  return '<button class="orb tap-card'+(over?' over':k>0?'':' idle')+'" data-act="tab" data-tab="food" aria-label="Питание: '+(over?'сверх цели '+fmt(-left):'осталось '+fmt(left))+' ккал'+(gp?(p>=gp?', белок закрыт':' и '+fmt(gp-p)+' г белка'):'')+'">'+
     '<div class="orb-w"><div class="orb-halo" aria-hidden="true"></div>'+svg+center+'</div>'+(macs?'<div class="mac">'+macs+'</div>':'')+'</button>';
 }
 /* the hero number counts up when its tab opens */
