@@ -56,6 +56,7 @@ svg{display:block}
 .tt-v small{font-family:var(--f);font-size:13px;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:4px}
 .tt.fail .tt-v{color:var(--org)}
 .tt-s{font-size:12.5px;color:var(--mu2);margin-top:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tt:not(.span) .tt-s{min-height:2.6em} /* every note keeps 2 lines, so the big numbers of a row share 1 line */
 .tt-w{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:20px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:inherit;font:inherit;text-align:left}
 .tt-c{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 .tt-c svg{width:16px;height:16px}
@@ -861,6 +862,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ma-k{flex:none;text-align:right;font-variant-numeric:proportional-nums}
 .ma-k b{display:block;font-size:15px;font-weight:600;color:var(--tx)}
 .ma-k small{font-size:12px;color:var(--volt)}
+.ma-k small.u{color:var(--mu2)}
 .meal-ai{margin-top:12px}
 .co-v.ma-t{font-size:17px}
 .ma-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
@@ -869,6 +871,8 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .ma-b{flex:1;min-width:0}
 .ma-d{font-size:15px;font-weight:600;line-height:1.3}
 .ma-w{font-size:13px;color:var(--mu);margin-top:3px;line-height:1.35}
+.ma-m{display:flex;gap:10px;margin-top:4px;font-size:12.5px;color:var(--mu2)}
+.ma-m b{font-weight:700;font-variant-numeric:tabular-nums}.ma-m .p b{color:var(--volt)}.ma-m .f b{color:var(--org)}.ma-m .c b{color:var(--blue-b)}
 .meal-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;border:1px solid rgba(212,255,58,.18)}
 .meal-btn .mb-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--volt-dim);color:var(--volt)}
 .meal-btn .mb-ic svg{width:22px;height:22px}
@@ -2178,7 +2182,7 @@ function tkState(t,date,i){
       return {v:v,st:past?'fail':'wait',p:v/t.target,note:fmtK(v)+' из '+fmtK(t.target)+(!past&&n.at?' · на '+hhmm(n.at):'')}}
     case 'no_alcohol':{var h=(S.boot.habits||[]).filter(function(x){return x.date===date})[0];
       if(!h)return wait(past?'вечером не отмечено':'отметь вечером');
-      return h.tags.indexOf('alcohol')>=0?{st:'fail',p:0,note:'был алкоголь'}:{st:'ok',p:1,note:'без алкоголя'}}
+      return h.tags.indexOf('alcohol')>=0?{st:'fail',p:0,note:'был алкоголь'}:{st:'ok',p:1,note:'вечер без алкоголя'}}
     case 'protein':{var p=mealSum(date,'p');if(p==null)return wait(past?'еда не записана':'по «Питанию» пока пусто');
       p=Math.round(p);return p>=t.target?{v:p,st:'ok',p:1,note:p+' г белка'}:{v:p,st:past?'fail':'wait',p:p/t.target,note:p+' из '+t.target+' г'}}
     case 'kcal_max':{var k=mealSum(date,'kcal');if(k==null)return wait(past?'еда не записана':'по «Питанию» пока пусто');
@@ -2227,7 +2231,7 @@ function tkTile(x,s){
     case 'steps':if(s.v!=null){big=fmtK(s.v);sub='из '+fmtK(tg);ring=true}else big='—';break;
     case 'protein':if(s.v!=null){big=fmtK(s.v);u='г';sub='из '+fmtK(tg)+' г';ring=true}else big='—';break;
     case 'kcal_max':if(s.v!=null){big=fmtK(s.v);sub='до '+fmtK(tg)+' ккал';ring=s.st!=='fail'}else big='—';break;
-    case 'no_alcohol':big=s.st==='fail'?'был':s.st==='na'?'—':'0';if(big==='0')u='рюмок';break; // open: its goal, 0, not a blank
+    case 'no_alcohol':big=s.st==='fail'?'Выпил':s.st==='na'?'—':'Трезво';break; // open: the day's goal in a word, not a blank
     case 'sleep':big=fmtN(tg);u='ч';break;
     case 'bed':var bm=tg%1440;big=Math.floor(bm/60)+':'+('0'+bm%60).slice(-2);
       var wk=/встань в (\d{1,2}:\d{2})/.exec(x.text||'');if(s.st==='wait'&&wk)sub='подъём '+wk[1]+' · проверю утром';break;
@@ -3975,13 +3979,13 @@ function mealsCardHtml(){
 }
 /* «Что съесть дальше»: asked on a tap; the answer is kept for the food logged so far, so it shows again until
    more food is logged (the server uses the same "kcal/protein" signature). */
-function mealSig(){var t=todayISO(),k=0,p=0;(S.boot.meals||[]).forEach(function(m){if(m.date===t){k+=m.kcal||0;p+=m.p||0}});return Math.round(k)+'/'+Math.round(p)}
+function mealSig(){var t=todayISO(),k=0,p=0;(S.boot.meals||[]).forEach(function(m){if(m.date===t){k+=m.kcal||0;p+=m.p||0}});return Math.round(k)+'/'+Math.round(p)+'/2'} // '/2': AI_MEAL_V in Coach.js
 function mealAiHtml(){
   if(!aiOn())return '';
   var x=aiGet('meal',todayISO(),mealSig());
   if(x&&x.data&&x.data.options){
     return '<div class="glass ai coach meal-ai">'+coachHead('подобрал из того, что ты обычно ешь')+'<div class="co-v ma-t">'+esc(String(x.data.title||x.text).replace(/~\s*/g,'≈ '))+'</div><div class="ma-list">'+
-      x.data.options.map(function(q,i){return '<div class="ma-o"><span class="ma-i">'+(i+1)+'</span><div class="ma-b"><div class="ma-d">'+esc(q.dish)+(q.portions&&q.portions!==1?' <i>×'+fmtN(q.portions)+'</i>':'')+'</div><div class="ma-w">'+esc(q.why)+'</div></div><div class="ma-k"><b>'+fmtK(q.kcal)+'</b><small>Б '+fmtK(q.p)+'</small></div></div>'}).join('')+
+      x.data.options.map(function(q,i){return '<div class="ma-o"><span class="ma-i">'+(i+1)+'</span><div class="ma-b"><div class="ma-d">'+esc(q.dish)+(q.portions&&q.portions!==1?' <i>×'+fmtN(q.portions)+'</i>':'')+'</div>'+(q.f!=null?'<div class="ma-m"><span class="p">Б <b>'+fmtK(q.p)+'</b></span><span class="f">Ж <b>'+fmtK(q.f)+'</b></span><span class="c">У <b>'+fmtK(q.c)+'</b></span></div>':'')+'<div class="ma-w">'+esc(q.why)+'</div></div><div class="ma-k"><b>'+fmtK(q.kcal)+'</b><small'+(q.f!=null?' class="u">ккал':'>Б '+fmtK(q.p))+'</small></div></div>'}).join('')+
       '</div></div>';
   }
   if(S.aiBusy.meal)return '<div class="glass ai coach meal-ai">'+coachHead('смотрю, что ты уже съел сегодня')+'<div class="wait" style="margin-top:12px"><i></i>Подбираю из твоих блюд — до минуты</div></div>';
