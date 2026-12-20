@@ -42,9 +42,9 @@ svg{display:block}
 .tk-sum{font-size:13px;font-weight:600;color:var(--mu2)}
 .tk-sum b{font-family:var(--d);font-size:15px;font-weight:700;color:var(--tx)}
 .tk-sum.all b{color:var(--volt)}
-.tk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.tt{position:relative;display:flex;flex-direction:column;min-height:128px;padding:14px;border-radius:20px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);min-width:0}
-.tt.span{grid-column:1/-1;min-height:0}
+.tk-g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;margin-top:14px} /* every row as tall as the tallest */
+.tt{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:116px;padding:14px;border:0;border-radius:20px;color:inherit;font:inherit;text-align:left;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);min-width:0}
+.tt.span{grid-column:1/-1}
 .tt.ok{background:linear-gradient(160deg,rgba(212,255,58,.13),rgba(212,255,58,.03)),rgba(255,255,255,.04)}
 .tt-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--c)}
 .tt-r{position:absolute;right:12px;top:12px;width:32px;height:32px}
@@ -55,18 +55,12 @@ svg{display:block}
 .tt-v{margin-top:auto;padding-top:14px;font-family:var(--d);font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--tx)}
 .tt-v small{font-family:var(--f);font-size:13px;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:4px}
 .tt.fail .tt-v{color:var(--org)}
-.tt-s{font-size:12.5px;color:var(--mu2);margin-top:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tt:not(.span) .tt-s{min-height:2.6em} /* every note keeps 2 lines, so the big numbers of a row share 1 line */
-.tt-w{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:20px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:inherit;font:inherit;text-align:left}
-.tt-c{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-.tt-c svg{width:16px;height:16px}
-.tt-w.ok .tt-c{background:var(--volt);color:#0B0B0C;box-shadow:0 0 16px rgba(212,255,58,.4)}
-.tt-wt{display:flex;flex-direction:column;min-width:0}
-.tt-wt b{font-size:15px;font-weight:600;line-height:1.3}.tt-w.ok .tt-wt b{color:var(--tx2)}
-.tt-wt span{font-size:12.5px;color:var(--mu2);margin-top:2px}
+.tt-s{width:100%;font-size:12.5px;color:var(--mu2);margin-top:3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-t{margin-top:auto;padding-top:14px;font-size:15px;font-weight:600;line-height:1.3;color:var(--tx);overflow-wrap:anywhere}
+.tt-m.todo{box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
 .tk-yd{display:inline-flex;gap:5px;margin-right:10px;vertical-align:1px}.tk-yd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}.tk-yd i.on{background:var(--volt)}
 .tk-sum.all{color:var(--volt)}
-.tk-all{margin-top:6px;font-size:13px;font-weight:600;color:var(--volt)}
+.tk-all{margin-top:12px;font-size:13px;font-weight:600;color:var(--volt)}
 .tk-y{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mu2);line-height:1.4}
 .ptr{position:absolute;top:6px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#1E1E21;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(-20px) scale(.6);transition:opacity .2s,transform .25s;z-index:6;pointer-events:none}
 .ptr i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(212,255,58,.22);border-top-color:var(--volt);display:block}
@@ -2227,7 +2221,7 @@ function tkState(t,date,i){
       var r2=healthRows().filter(function(x){return x.date===nx})[0];
       if(!r2||r2.sleep==null)return {st:'na',p:0,note:'сна нет в Здоровье'};
       return r2.sleep>=t.target-0.05?{st:'ok',p:1,note:'поспал '+fmtHM(r2.sleep)}:{st:'fail',p:r2.sleep/t.target,note:'поспал '+fmtHM(r2.sleep)}}
-    case 'bed':{var nb=isoAdd(date,1);if(nb>today)return {st:'wait',p:0,note:'проверю утром по часам'};
+    case 'bed':{var nb=isoAdd(date,1);if(nb>today)return {st:'wait',p:0,note:'проверю утром'};
       var sn=sleepNightsAll().filter(function(x){return x.date===nb})[0],bm=sn?clockMin(sn.bed):null;
       if(bm==null)return {st:'na',p:0,note:'отбоя нет в данных сна'};
       return bm<=t.target+10?{st:'ok',p:1,note:'лёг в '+sn.bed+(sn.wake?', встал в '+sn.wake:'')}:{st:'fail',p:0,note:'лёг в '+sn.bed+(sn.wake?', встал в '+sn.wake:'')}}
@@ -2247,36 +2241,41 @@ function tkDone(){var out=[];
   [1,2,3].forEach(function(k){var d=isoAdd(todayISO(),-k),T=tasksFor(d);if(!T)return;
     T.forEach(function(x,i){var s=tkState(x,d,i);out.push({date:d,text:x.text,ok:s.st==='ok'?true:s.st==='fail'?false:null,note:s.note||''})})});
   return out.length?out:null}
-/* Each task is a tile like an iPhone widget: what it is, one big number, and its progress ring.
-   A task ticked by hand is a wide button under the tiles. */
+/* Each task is a tile like an iPhone widget: what it is, one big number, and its progress ring. Before there is data
+   the big number is the day's goal, never a dash. A task ticked by hand is the same tile, with a circle to tap. */
 var TK_IC={
   steps:'<path d="M7 4c2 0 3 2 3 5s-1 4-3 4-3-1.5-3-4 1-5 3-5zM17 8c2 0 3 2.5 3 5s-1 4-3 4-3-1.5-3-4 1-5 3-5z"/>',
   protein:'<path d="M14.5 4a5.5 5.5 0 0 1 5.5 5.5c0 3.2-3 5.5-6 5.5l-3.5 3.5a2 2 0 1 1-3-1 2 2 0 1 1-1-3L10 11c0-3.5 1.5-7 4.5-7z"/>',
   kcal_max:'<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-4.5 3-6.5 1 2 2 2.5 3 2.5 0-2 0-4 0-6z"/>',
   no_alcohol:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8"/>',
   sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-  workout:'<path d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11"/>'};
+  workout:'<path d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11"/>',
+  custom:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/>'};
 TK_IC.bed=TK_IC.sleep;
 var TK_META={steps:['Шаги','#7AA7FF'],protein:['Белок','#D4FF3A'],kcal_max:['Калории','#FFB35C'],no_alcohol:['Алкоголь','#FF7A33'],
-  sleep:['Сон','#9B85FF'],bed:['Отбой','#9B85FF'],workout:['Тренировка','#5BE3C8']};
+  sleep:['Сон','#9B85FF'],bed:['Отбой','#9B85FF'],workout:['Тренировка','#5BE3C8'],custom:['Дело дня','#FF9EC4']};
 function tkSvg(k,w){return '<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TK_IC[k]+'</svg>'}
-function tkTile(x,s){
-  var m=TK_META[x.kind],tg=x.target,big,sub=s.note,ring=false,u='';
+function tkHand(x){return x.kind==='custom'||!TK_META[x.kind]}
+function tkTile(x,s,i,span){
+  var hand=tkHand(x),kind=hand?'custom':x.kind,m=TK_META[kind],tg=x.target,big='',sub=s.note,ring=false,u='',txt='';
   switch(x.kind){
-    case 'steps':if(s.v!=null){big=fmtK(s.v);sub='из '+fmtK(tg);ring=true}else big='—';break;
-    case 'protein':if(s.v!=null){big=fmtK(s.v);u='г';sub='из '+fmtK(tg)+' г';ring=true}else big='—';break;
-    case 'kcal_max':if(s.v!=null){big=fmtK(s.v);sub='до '+fmtK(tg)+' ккал';ring=s.st!=='fail'}else big='—';break;
-    case 'no_alcohol':big=s.st==='fail'?'Выпил':s.st==='na'?'—':'Трезво';break; // open: the day's goal in a word, not a blank
+    case 'steps':if(s.v!=null){big=fmtK(s.v);sub='из '+fmtK(tg)}else{big=fmtK(tg);sub='цель на день'}ring=true;break;
+    case 'protein':u='г';if(s.v!=null){big=fmtK(s.v);sub='из '+fmtK(tg)+' г'}else{big=fmtK(tg);sub='цель на день'}ring=true;break;
+    case 'kcal_max':if(s.v!=null){big=fmtK(s.v);sub='до '+fmtK(tg)+' ккал'}else{big=fmtK(tg);sub='ккал, не больше'}ring=s.st!=='fail';break;
+    case 'no_alcohol':big=s.st==='fail'?'Выпил':s.st==='na'?'—':'Трезво';if(s.st==='ok')sub='без алкоголя';break; // open: the day's goal in a word, not a blank
     case 'sleep':big=fmtN(tg);u='ч';break;
     case 'bed':var bm=tg%1440;big=Math.floor(bm/60)+':'+('0'+bm%60).slice(-2);
-      var wk=/встань в (\d{1,2}:\d{2})/.exec(x.text||'');if(s.st==='wait'&&wk)sub='подъём '+wk[1]+' · проверю утром';break;
-    case 'workout':big=s.st==='ok'?'есть':'—';break;
+      var wk=/встань в (\d{1,2}:\d{2})/.exec(x.text||'');if(s.st==='wait'&&wk)sub='подъём '+wk[1];break;
+    case 'workout':big=s.st==='ok'?'есть':'День '+esc(nextDay());break;
+    default:var mn=/^(\d+)\s*мин\S*\s+(.+)$/i.exec(x.text||''); // «10 минут мобилити плеч»: the minutes are the big number
+      if(mn){big=mn[1];u='мин';sub=mn[2]}else{txt=nbspNum(x.text);sub=''}
   }
   var r=13,L=2*Math.PI*r,pp=Math.min(1,s.p||0);
-  var mark=s.st==='ok'?'<span class="tt-m ok">'+I.check+'</span>':s.st==='fail'?'<span class="tt-m fail">'+I.x+'</span>':
+  var mark=s.st==='ok'?'<span class="tt-m ok">'+I.check+'</span>':s.st==='fail'?'<span class="tt-m fail">'+I.x+'</span>':hand?'<span class="tt-m todo"></span>':
     ring?'<svg class="tt-r" viewBox="0 0 32 32"><circle cx="16" cy="16" r="'+r+'" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/>'+(pp>0?'<circle cx="16" cy="16" r="'+r+'" fill="none" stroke="'+m[1]+'" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="'+(L*pp).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 16 16)"/>':'')+'</svg>':'';
-  return '<div class="tt '+s.st+'" style="--c:'+m[1]+'" title="'+esc(x.text)+'"><span class="tt-h">'+tkSvg(x.kind,15)+m[0]+'</span>'+mark+
-    '<b class="tt-v">'+big+(u?'<small>'+u+'</small>':'')+'</b><span class="tt-s">'+esc(sub)+'</span></div>';
+  var tag=hand?'button':'div';
+  return '<'+tag+(hand?' data-act="tk-tap" data-i="'+i+'" aria-pressed="'+(s.st==='ok')+'" aria-label="'+esc(x.text)+'"':'')+' class="tt '+s.st+(span?' span':'')+'" style="--c:'+m[1]+'" title="'+esc(x.text)+'"><span class="tt-h">'+tkSvg(kind,15)+m[0]+'</span>'+mark+
+    (txt?'<b class="tt-t">'+esc(txt)+'</b>':'<b class="tt-v">'+big+(u?'<small>'+u+'</small>':'')+'</b>')+(sub?'<span class="tt-s">'+esc(sub)+'</span>':'')+'</'+tag+'>';
 }
 function tasksCardHtml(){
   if(!S.boot)return '';
@@ -2284,16 +2283,13 @@ function tasksCardHtml(){
   var h='<div class="glass tasks">';
   if(T){var st=T.map(function(x,i){return tkState(x,t,i)}),done=st.filter(function(s){return s.st==='ok'}).length;
     h+='<div class="row-b"><span class="eyebrow">Задания на сегодня</span><span class="tk-sum'+(done===T.length?' all':'')+'"><b>'+done+'</b> из '+T.length+'</span></div>';
-    var tiles=[],hand=[];
-    T.forEach(function(x,i){if(TK_META[x.kind])tiles.push(tkTile(x,st[i]));
-      else{var s=st[i],btn=t===todayISO();
-        hand.push('<'+(btn?'button data-act="tk-tap" data-i="'+i+'"':'div')+' class="tt-w '+s.st+'"><span class="tt-c">'+(s.st==='ok'?I.check:'')+'</span><span class="tt-wt"><b>'+esc(nbspNum(x.text))+'</b><span>'+esc(s.note)+'</span></span></'+(btn?'button':'div')+'>')}});
-    if(tiles.length%2)tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="tt ','class="tt span ');
-    h+='<div class="tk-g">'+tiles.join('')+hand.join('')+'</div>';
+    // the hand task goes last; with an odd number of tasks the last tile takes the whole row
+    var ord=T.map(function(x,i){return i}).sort(function(a,b){return tkHand(T[a])-tkHand(T[b])||a-b});
+    h+='<div class="tk-g">'+ord.map(function(i,n){return tkTile(T[i],st[i],i,n===T.length-1&&T.length%2===1)}).join('')+'</div>';
     if(done===T.length)h+='<div class="tk-all">Все задания на сегодня выполнены</div>';
   }else h+='<div class="row-b"><span class="eyebrow">Задания</span></div><div class="note-s" style="margin-top:8px">Новые задания появятся вместе с советом тренера.</div>';
   if(Y){var ys=Y.map(function(x,i){return tkState(x,y,i)}),yd=ys.filter(function(s){return s.st==='ok'}).length,
-      miss=Y.filter(function(x,i){return ys[i].st==='fail'}).map(function(x){return TK_META[x.kind]?TK_META[x.kind][0].toLowerCase():'«'+nbspNum(x.text)+'»'});
+      miss=Y.filter(function(x,i){return ys[i].st==='fail'}).map(function(x){return !tkHand(x)?TK_META[x.kind][0].toLowerCase():'«'+nbspNum(x.text)+'»'});
     h+='<div class="tk-y"><span class="tk-yd">'+ys.map(function(s){return '<i'+(s.st==='ok'?' class="on"':'')+'></i>'}).join('')+'</span><span>вчера '+yd+' из '+Y.length+(miss.length?' · не вышло: '+esc(miss.join(', ')):'')+'</span></div>'}
   return h+'</div>';
 }
