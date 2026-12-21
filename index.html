@@ -2098,8 +2098,11 @@ function aiRetryNet(){
 }
 /* Training days: Monday, Wednesday, Friday (Date.getDay numbers). Any other day is a rest day. */
 var TRAIN_DAYS=[1,3,5];
+/* One-off changes to that week, by date: 1 = a training day, 0 = a rest day. 21.12.2026: Monday's workout was put off,
+   so the week goes Tuesday C, Thursday A; from 26.12 the trip. */
+var TRAIN_SHIFT={'2026-12-21':0,'2026-12-22':1,'2026-12-23':0,'2026-12-24':1,'2026-12-25':0};
 var WD_ACC=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
-function isTrainDay(iso){return TRAIN_DAYS.indexOf(dObj(iso).getDay())>=0}
+function isTrainDay(iso){return TRAIN_SHIFT[iso]!=null?!!TRAIN_SHIFT[iso]:TRAIN_DAYS.indexOf(dObj(iso).getDay())>=0}
 function nextTrainDate(iso){for(var i=1;i<=7;i++){var d=isoAdd(iso,i);if(isTrainDay(d))return d}return isoAdd(iso,1)}
 function whenText(iso){var t=todayISO();return iso===isoAdd(t,1)?'завтра':WD_ACC[dObj(iso).getDay()]}
 function doneToday(){var t=todayISO();return (S.boot.sessions||[]).some(function(x){return x.date===t})||S.fin.some(function(k){return k.indexOf(t+'|')===0})}
@@ -2195,7 +2198,9 @@ function plRowsHtml(rows){
    evening marks, protein and calories from «Питание», sleep from the next morning, the workout from the log.
    Custom tasks are ticked by hand and kept on this phone. */
 function tasksFor(date){var it=(S.boot&&S.boot.ai&&S.boot.ai.items)||[],r=null;
-  it.forEach(function(x){if(x.date===date&&(x.type==='day'||x.type==='plan')&&x.data&&Array.isArray(x.data.tasks)&&x.data.tasks.length)r=x});return r?r.data.tasks:null}
+  it.forEach(function(x){if(x.date===date&&(x.type==='day'||x.type==='plan')&&x.data&&Array.isArray(x.data.tasks)&&x.data.tasks.length)r=x});if(!r)return null;
+  // a workout put off to another day is not a task of the day it left
+  return TRAIN_SHIFT[date]===0?r.data.tasks.filter(function(x){return x.kind!=='workout'}):r.data.tasks}
 function mealSum(date,k){var s=0,n=0;(S.boot.meals||[]).forEach(function(m){if(m.date===date&&m[k]!=null){s+=m[k];n++}});return n?s:null}
 function nbspNum(s){return String(s).replace(/(\d) (\d{3})/g,'$1\u00a0$2')} // 8 000 never breaks across lines
 function hhmm(ms){var d=new Date(ms);return d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
@@ -3575,7 +3580,7 @@ function bedtimePlan(now){
   var d0=dObj(todayISO()).getTime(),m=wt.bed-BED_LEAD_MIN,at=null;
   [d0-864e5,d0].forEach(function(b){var t=b+m*6e4;if(at==null&&t>now+6e4&&t-now<20*36e5)at=t});
   if(at==null)return null;
-  var train=TRAIN_DAYS.indexOf(new Date(at+12*36e5).getDay())>=0;
+  var tm=new Date(at+12*36e5),train=isTrainDay(tm.getFullYear()+'-'+('0'+(tm.getMonth()+1)).slice(-2)+'-'+('0'+tm.getDate()).slice(-2));
   return {at:at,title:'Недосып за неделю — '+fmtHM(x.debt),
     body:'Ляг до '+minClock(wt.bed)+', чтобы встать в '+minClock(wt.wake)+' и поспать '+fmtHM(x.need)+'.'+(train?' Завтра силовая — Full Body '+nextDay()+'.':'')};
 }
