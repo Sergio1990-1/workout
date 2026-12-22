@@ -2236,6 +2236,16 @@ function tkState(t,date,i){
       return m?{st:'ok',p:1,note:'отмечено'}:wait(past?'не отмечено':'нажми, когда сделаешь')}
   }
 }
+/* Today's tasks for the app's Home Screen widget; it brings food and steps up to date itself. Sent when something changed. */
+var tkSent='';
+function tkPost(){
+  if(!NB||!S.boot)return;
+  var d=todayISO(),T=tasksFor(d);if(!T)return;
+  var items=T.map(function(x,i){var s=tkState(x,d,i),h=tkHand(x);
+    return {kind:h?'custom':x.kind,text:x.text,target:+x.target||0,st:s.st,v:s.v==null?null:s.v,day:x.kind==='workout'?nextDay():''}});
+  items=items.filter(function(x){return x.kind!=='custom'}).concat(items.filter(function(x){return x.kind==='custom'})); // as on the home screen
+  var m={type:'tasks',date:d,items:items},j=JSON.stringify(m);if(j!==tkSent){tkSent=j;nbPost(m)}
+}
 function tkToggle(i){
   var d=todayISO(),T=tasksFor(d)||[];if(!T[i])return;var k=T[i].text,all=lsGet(LS.tk,{})||{},m=all[d]=all[d]||{};m[k]=!m[k];
   Object.keys(all).forEach(function(k){if(k<isoAdd(d,-3))delete all[k]});lsSet(LS.tk,all);
@@ -5254,8 +5264,9 @@ function nbSnap(){
   return {active:true,workout:s.workout||'',startedAt:s.startedAt,done:t.done,total:t.planned,
     rest:s.rest?{endAt:s.rest.endAt,total:s.rest.total}:null,queue:nbQueue()};
 }
-var nbLast='',nbDone=-1,nbBuzz=0;
+var nbLast='',nbDone=-1,nbBuzz=0,nbTicks=0;
 function nbTick(force){
+  if(force===true||nbTicks++%4===0){try{tkPost()}catch(e){}} // every 3 s and when the app is left
   var st;try{st=nbSnap()}catch(e){return}
   var msg=JSON.stringify({s:st,v:S.view});
   if(force||msg!==nbLast){nbLast=msg;nbPost({type:'state',state:st,view:S.view})}
@@ -5380,6 +5391,14 @@ if(NB){
       var wn=S.view==='home'&&$('#wt-nudge');if(wn)wn.innerHTML=wtNudgeHtml();
       var wcp=S.view==='home'&&$('#wt-chip');if(wcp)wcp.innerHTML=wtChipHtml();
       weightsSync();
+    },
+    // tasks ticked on the Home Screen widget: {date, done: {text: true|false}}; true once they are kept
+    ticks:function(x){
+      if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!x.done)return false;
+      var all=lsGet(LS.tk,{})||{},m=all[x.date]=all[x.date]||{};
+      Object.keys(x.done).forEach(function(k){m[k]=!!x.done[k]});
+      if(!lsSet(LS.tk,all))return false;
+      tkRefresh();tkPost();return true;
     },
     // each whole day's steps as Health shows them: «Apple Health» has iPhone and Watch added together
     steps:function(list){
