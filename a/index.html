@@ -2094,7 +2094,7 @@ button.st{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 .skin-a[data-tab=workout]{--a-amb:rgba(122,167,255,.10)}
 .skin-a[data-tab=workout] body.resting{--a-amb:rgba(255,122,51,.13)}
 .skin-a #app:has(>#wo,>#wu){padding-top:0}
-.skin-a .wo{--stage:clamp(150px,26dvh,250px);--clock:clamp(150px,calc(100dvh - var(--a-sat) - var(--a-sab) - 484px),340px);padding-top:var(--a-sat);max-width:none}
+.skin-a .wo{--stage:clamp(150px,19.7dvh,190px);--clock:clamp(150px,calc(100dvh - var(--a-sat) - var(--a-sab) - 484px),340px);padding-top:var(--a-sat);max-width:none}
 .skin-a .wo>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
 
 /* head */
@@ -2319,8 +2319,8 @@ body.resting .page.src .wo-rir.in-page{display:none}
 .wo-next svg{width:18px;height:18px;flex:none;color:var(--a-tx3)}
 
 /* the sets */
-.wo-rows{margin-top:6px}
-.wo-row{position:relative;display:flex;align-items:center;min-height:52px}
+.wo-rows{margin-top:8px}
+.wo-row{position:relative;display:flex;align-items:center;min-height:52px;padding:0 6px} /* the light of the current set is as wide as the card above it */
 .wo-row+.wo-row{border-top:1px solid var(--a-line)}
 .wo-row-b{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:10px;text-align:left}
 .wo-row-b i{flex:none;width:26px;font:600 15px/1 var(--f);font-style:normal;color:var(--a-tx3);text-align:center}
@@ -2332,6 +2332,14 @@ body.resting .page.src .wo-rir.in-page{display:none}
 .skin-a .wo-row.cur:not(.done) .wo-ck .a-check{box-shadow:inset 0 0 0 2.5px var(--a-volt)}
 .skin-a .wo-row.warm.cur:not(.done) .wo-ck .a-check{box-shadow:inset 0 0 0 2.5px var(--a-org)}
 .wo-row.cur .wo-row-b i{color:var(--a-tx)}
+/* the set to do now, in a rest the next one: a quiet capsule of light round its row; a done set opened again gets a grey one */
+.wo-row.cur{--cl:212,255,58;border-top-color:transparent}.wo-row.warm.cur{--cl:255,122,51}.wo-row.done.cur{--cl:200,212,235}
+.wo-row.cur+.wo-row{border-top-color:transparent}
+.wo-row.cur:before{content:'';position:absolute;inset:-1px 0 0;border-radius:27px;pointer-events:none;background:linear-gradient(90deg,rgba(var(--cl),.17),rgba(var(--cl),.07));box-shadow:inset 0 0 0 1px rgba(var(--cl),.16)}
+.wo-row.cur>*{position:relative}
+.wo-row.cur .wo-row-b em:not(.pr){color:var(--a-tx2)}
+.wo-row.pop:not(.warm)+.wo-row.cur:before{animation:wo-cur .45s var(--a-out) both}
+@keyframes wo-cur{from{opacity:0;transform:translateY(-52px)}}
 .wo-row.done .wo-row-b b{color:var(--a-tx)}
 .wo-row.done.cur .wo-row-b b{color:var(--a-volt)}
 .wo-row.warm .wo-row-b i{color:#FF9A62}
@@ -2391,7 +2399,7 @@ html.a-plain #rest{display:flex!important}
 @media (max-height:780px){.wo.r-on:not(.fin) #wo-where,.wo.r-on:not(.fin) #wo-ex.long+span{display:none}.wo.r-on:not(.fin) #wo-ex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.wo.r-on:not(.fin) #wo-ex.long{font-size:16px}.wo.r-on:not(.fin) .wo-name,.wo.r-on:not(.fin) .wo-segs.wo-segs{display:none}.skin-a .wo.r-on{--clock:clamp(150px,min(calc(100dvh - var(--a-sat) - var(--a-sab) - 342px),calc(100vw - 20px)),400px)}.skin-a .wo.r-on.uni{--clock:clamp(150px,min(calc(100dvh - var(--a-sat) - var(--a-sab) - 366px),calc(100vw - 20px)),400px)}}
 @media (max-height:700px){.wo-name{height:50px;font-size:20px}.wo-name.long{font-size:17px}.wo-name button{min-height:44px}.wo-name span{-webkit-line-clamp:2}.wo-bar{height:46px}.skin-a .segs.wo-segs{height:38px}.wo-heart{inset:-2px 0}}
 @media (max-width:389px){.wo-pen{display:none}}
-@media (max-width:374px){.wo:not(.r-on) .wo-v.ask .wo-fit i,.skin-a.ui-glass .wo:not(.r-on) .wo-card .wo-v.ask input.num.num{font-size:25px}.wo.r-on .wo-v.ask .wo-fit i,.skin-a.ui-glass .wo.r-on .wo-card .wo-v.ask input.num.num{font-size:14px}.wo-row-b{gap:7px}.wo-row-b b,.wo-row.done.cur .wo-row-b b{font-size:16px}.wo-row-b em{padding-right:9px;font-size:14px}.wo.r-on .wo-card.set-row{padding-left:6px;padding-right:6px}.skin-a .wo-was .chips5 button{width:46px}.wo-rir em{display:none}.wo-rir>span:first-letter{text-transform:uppercase}.wo-rir>span{display:block}.wo-cap{font-size:14px}.wo-15{width:60px}.skin-a .wo-go{font-size:17px}.wo-pm{width:58px}.wo-fit i,.skin-a.ui-glass .wo-card input.num.num{font-size:38px}.wo-lr .wo-pm{width:48px}}
+@media (max-width:374px){.wo:not(.r-on) .wo-v.ask .wo-fit i,.skin-a.ui-glass .wo:not(.r-on) .wo-card .wo-v.ask input.num.num{font-size:25px}.wo.r-on .wo-v.ask .wo-fit i,.skin-a.ui-glass .wo.r-on .wo-card .wo-v.ask input.num.num{font-size:14px}.wo-row{padding:0 4px}.wo-row-b{gap:5px}.wo-row-b b,.wo-row.done.cur .wo-row-b b{font-size:16px}.wo-row-b em{padding-right:7px;font-size:14px}.wo.r-on .wo-card.set-row{padding-left:6px;padding-right:6px}.skin-a .wo-was .chips5 button{width:46px}.wo-rir em{display:none}.wo-rir>span:first-letter{text-transform:uppercase}.wo-rir>span{display:block}.wo-cap{font-size:14px}.wo-15{width:60px}.skin-a .wo-go{font-size:17px}.wo-pm{width:58px}.wo-fit i,.skin-a.ui-glass .wo-card input.num.num{font-size:38px}.wo-lr .wo-pm{width:48px}}
 
 /* 52-pad.css */
 /* Version A, the workout: our own keys for the numbers, and the page of a note */
