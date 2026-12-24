@@ -10003,9 +10003,6 @@ function openNote(t){
   a.addEventListener('input',function(){var x=P&&$(P.note);if(x){x.value=a.value;x.dispatchEvent(new Event('input',{bubbles:true}))}});
   a.focus();a.setSelectionRange(a.value.length,a.value.length)}
 function high(){var v=window.visualViewport;return v?v.height:innerHeight}
-/* right after a letter the phone may take the tap for itself (the suggestion above the keys) and no click follows: the lifted finger is enough */
-document.addEventListener('pointerup',function(e){
-  if(P&&P.note&&box&&e.target.closest&&box.contains(e.target)&&e.target.closest('.pd-ok')&&Math.abs(Date.now()-P.at)>250)try{noteDone()}catch(x){skinFail(x,'note');close()}},{passive:true});
 /* first the keyboard goes, then the page is shown: it already has its full height */
 function noteDone(){
   var p=P,t=Date.now(),a=$('textarea',box),x=$(p.note);if(p.out)return;p.out=1;a.blur();if(x)x.rows=W.lines(a.value);

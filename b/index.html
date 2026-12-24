@@ -8645,7 +8645,8 @@ try{(function(){
     var app=$('#app'),fr=$('.b-home',app),first=!fr;if(first)fr=frame(app);
     document.documentElement.classList.remove('b-classic');TW.stage.show();
     TW.stage.mount();TW.stage.light();
-    if(first){TW.stage.at=TW.at;if(P[TW.at]&&P[TW.at].enter)P[TW.at].enter(true)}
+    if(first){var was=TW.stage.at;TW.stage.at=TW.at;if(was&&was!==TW.at)TW.stage.camera(TW.at,0); // back from the result of a workout: the figure still stands there
+      if(P[TW.at]&&P[TW.at].enter)P[TW.at].enter(true)}
     paint(TW.at);if(!$('.b-home',app))return;dock();
     if(TW.launch)TW.launch(first)};
   TW.go=function(k){
