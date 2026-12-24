@@ -7200,7 +7200,7 @@ void main(){vec2 u=uv();u.x-=.022;vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(u*.2
   c=mix(vec3(.030,.033,.040)+vec3(.05,.055,.065)*ed+O*(hot*.5+OV*.30*(.4+ed)),em,on)+env(reflect(rd,n))*(.10+.75*fr)*mix(1.,.55,on);}
  c+=mix(C,O,V*.35)*gw*(.85+.5*V);
  float s=exp(-P*1.7)*step(.0,P)*step(P,3.);c+=C*s*exp(-abs(rr-.28-P*.55)*16.)*.5;
- float al=1.;if(!hit){float q=(-ro.z)/rd.z;vec3 p=ro+rd*q;float r=length(p.xy),g=fract(atan(p.x,p.y)/6.28318+1.);al=.76*smoothstep(.86,.70,r); /* dark glass inside the ring: by day the sun passes behind the words */
+ float al=1.;if(!hit){float q=(-ro.z)/rd.z;vec3 p=ro+rd*q;float r=length(p.xy),g=fract(atan(p.x,p.y)/6.28318+1.);al=0.; /* nothing inside the ring: the sky itself */
   if(PR>=0.)c+=cB*(smoothstep(.013,.006,abs(r-.557))*mix(.14,.95,step(g,PR))+exp(-abs(r-.557)*40.)*.30*step(g,PR));}
  put(c,al);}`,
 HD+`float gi;
@@ -7852,19 +7852,22 @@ FX.scene('record',{full:true,fps:60,aa:true,depth:true,cost:4,
 
 /* sky.js */
 /* The sky over the home screen by the time of day. data: hour 0..24 (left out: the phone's clock), fade px the bottom dissolves over,
-   text {x,y,w,h} px where white words lie: glare and clouds stay away from there */
+   text {x,y,w,h} px where white words lie: glare and clouds stay away from there; ring [x,y,inner,outer] px of a ring that stands before the sky
+   with words in it: the sun passes behind the ring itself and shines round it, never through the middle */
 (function(){
 var u=FX.u,mix=u.mix,sm=u.sm,cl=u.cl;
 var S=[[5,[.03,.04,.13],[.16,.13,.32],[.55,.28,.38],.7],[7,[.10,.15,.36],[.62,.36,.44],[1,.62,.36],0],[10,[.07,.25,.52],[.22,.50,.72],[.62,.80,.80],0],[15,[.06,.24,.50],[.20,.46,.66],[.72,.76,.62],0],[19,[.13,.08,.30],[.66,.22,.34],[1,.50,.20],0],
  [21.5,[.03,.03,.12],[.12,.09,.28],[.30,.17,.36],.75],[24,[.010,.012,.035],[.03,.045,.11],[.07,.10,.20],1],[27.5,[.010,.012,.035],[.03,.045,.11],[.07,.10,.20],1],[29,[.03,.04,.13],[.16,.13,.32],[.55,.28,.38],.7]];
-var FS=u.NOISE+`uniform vec3 C1,C2,C3;uniform vec4 X;uniform vec2 SP,MP;uniform float N,S,F;
+var FS=u.NOISE+`uniform vec3 C1,C2,C3;uniform vec4 X,Q;uniform vec2 SP,MP;uniform float N,S,F;
 void main(){vec2 v=gl_FragCoord.xy/R;float H=R.y/R.x*.65;vec2 p=vec2(v.x*.65,(R.y-gl_FragCoord.y)/R.x*.65);float up=1.-v.y;
  float w=fb(vec2(p.x,-p.y)*1.7+vec2(T*.03,T*.02)),y=v.y+(w-.5)*.42;vec3 c=mix(C3,C2,smoothstep(.12,.52,y));c=mix(c,C1,smoothstep(.45,.95,y));
  /* white words stay readable: around them the sky never gets lighter than a middle tone; the sun and the moon keep clear by themselves */
  vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D,e=max(abs(px-X.xy-X.zw*.5)-X.zw*.5,0.);float z=exp(-dot(e,e)/10000.)*step(1.,X.z);
  float cd=smoothstep(.52,.85,fb(vec2(p.x*2.2-T*.02,-p.y*5.)+3.));c+=(1.-N)*cd*.13*smoothstep(.25,.6,v.y);float l=dot(c,vec3(.3,.59,.11));c*=mix(1.,min(1.,.36/max(l,.001)),z);
+ /* inside the ring: the sky as it is, only the sun's own light stays out of the words; the edge of that lies under the crystals */
+ float rq=length(px-Q.xy),qs=Q.w>0.?mix(.03,1.,smoothstep(Q.z*.96,Q.z*1.22,rq)):1.;if(Q.w>0.){l=dot(c,vec3(.3,.59,.11));c*=mix(1.,min(1.,.47/max(l,.001)),exp(-pow(max(rq-Q.z,0.)/(Q.w*1.1),2.)));}
  float day=1.-N,hi=sin(clamp(S,0.,1.)*3.1416),d=length(p-SP);
- c+=day*(mix(vec3(1.,.52,.24),vec3(1.,.93,.78),smoothstep(.1,.85,hi))*(.62*smoothstep(.060,.020,d)+.42*exp(-d*13.)+.26*exp(-d*4.5))+vec3(1.,.95,.86)*.55*smoothstep(.052,.0,d));
+ c+=qs*day*(mix(vec3(1.,.52,.24),vec3(1.,.93,.78),smoothstep(.1,.85,hi))*(.62*smoothstep(.060,.020,d)+.42*exp(-d*13.)+.26*exp(-d*4.5))+vec3(1.,.95,.86)*.55*smoothstep(.052,.0,d));
  float m=length(p-MP),m2=length(p-MP-vec2(-.022,-.014));c+=N*(vec3(.92,.94,1.)*.95*smoothstep(.042,.037,m)*smoothstep(.034,.042,m2)+vec3(.4,.5,.8)*.22*exp(-m*7.));
  vec2 q=gl_FragCoord.xy/R.x*70.,g=floor(q);float s=h(g);c+=N*step(.965,s)*smoothstep(.22,.0,length(fract(q)-.5))*(.45+.55*sin(T*(1.+s*3.)+s*400.))*smoothstep(.25,.7,v.y);
  float a=fb(vec2(p.x*3.+T*.05,-p.y*.9-T*.04)+fb(vec2(p.x,-p.y)*2.+T*.04)),br=smoothstep(.42,.75,a)*smoothstep(.3,.55,v.y)*smoothstep(.98,.6,v.y);c+=N*br*mix(vec3(.10,.45,.40),vec3(.35,.5,.1),v.y)*.55;
@@ -7876,9 +7879,10 @@ FX.scene('sky',{ambient:true,cost:2,
   if(s.h===null||c.still)s.h=to;else{var e=to-s.h;e-=Math.round(e/24)*24;s.h+=e*(1-Math.exp(-dt*3.2));if(Math.abs(e)>.02)c.busy(.2)}
   var h=((s.h%24)+24)%24;if(h<5)h+=24;var i=0;while(i<S.length-2&&h>S[i+1][0])i++;var a=S[i],b=S[i+1],k=sm((h-a[0])/(b[0]-a[0])),o={},t=d.text===undefined?{x:0,y:0,w:c.w*.56,h:Math.min(130,c.h*.3)}:d.text;
   /* sun and moon keep below the words when they stand over the same place */
-  var W=c.w,kk=Math.min(1,c.h/W/1.14)*W/.65,S1=(h-5.6)/14.6,hi=Math.sin(cl(S1)*Math.PI),clear=function(x,y,r){return t&&t.w?Math.max(y,(t.y+t.h+r)*sm((t.x+t.w+r+40-x)/40)):y},sx=W*(.08+.84*S1),q2=function(x,y){return[x/W*.65,y/W*.65]};
-  o.SP=q2(sx,clear(sx,mix(.42,.17,hi)*kk,46));o.MP=q2(W*.80,clear(W*.80,.20*kk,34));
-  for(var j=1;j<4;j++)o['C'+j]=a[j].map(function(v,q){return mix(v,b[j][q],k)});o.N=mix(a[4],b[4],k);o.S=S1;o.F=d.fade===undefined?0:+d.fade;o.X=t?[t.x||0,t.y||0,t.w||0,t.h||0]:[0,0,0,0];
+  var W=c.w,kk=Math.min(1,c.h/W/1.14)*W/.65,S1=(h-5.6)/14.6,hi=Math.sin(cl(S1)*Math.PI),clear=function(x,y,r){return t&&t.w?Math.max(y,(t.y+t.h+r)*sm((t.x+t.w+r+40-x)/40)):y},sx=W*(.08+.84*S1),rg=d.ring,q2=function(x,y){return[x/W*.65,y/W*.65]};
+  var sy=mix(.42,.17,hi)*kk;if(rg&&rg[3]){var ex=sx-rg[0],ey=Math.min(sy-rg[1],-1),el=Math.sqrt(ex*ex+ey*ey),f=Math.max(1,rg[3]*1.02/el);if(el<rg[3]*1.02){sx=rg[0]+ex*f;sy=rg[1]+ey*f}}
+  o.SP=q2(sx,clear(sx,sy,46));o.MP=q2(W*.80,clear(W*.80,.20*kk,34));
+  for(var j=1;j<4;j++)o['C'+j]=a[j].map(function(v,q){return mix(v,b[j][q],k)});o.N=mix(a[4],b[4],k);o.S=S1;o.F=d.fade===undefined?0:+d.fade;o.X=t?[t.x||0,t.y||0,t.w||0,t.h||0]:[0,0,0,0];o.Q=rg||[0,0,0,0];
   s.P.use().f(o).quad()}});
 })();
 
