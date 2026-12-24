@@ -1313,6 +1313,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .fx-num{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;letter-spacing:-.05em;line-height:1}
 /* no WebGL, or the scene has failed: a calm still picture in the same place */
 .fx-off[data-fx=sky]{background:linear-gradient(#16244f,#4b3a66 55%,#a8674f)}
+.fx-off[data-fx=dawn]{background:linear-gradient(#0b1430,#3a3350 74%,#0b0f22 84%)}
 .fx-off[data-fx=night]{background:linear-gradient(#0f3a55,#0a1c46 45%,#04060f)}
 .fx-off[data-fx=city]{background:linear-gradient(#0b0f1f,#15182c 60%,#0a0b12)}
 .fx-off[data-fx=fuel],.fx-off[data-fx=heart],.fx-off[data-fx=eclipse]{background:radial-gradient(circle closest-side,transparent 60%,rgba(212,255,58,.34) 66%,rgba(212,255,58,.10) 78%,transparent)}
@@ -7055,6 +7056,41 @@ FX.scene('coach',{ambient:true,cost:4,touch:'x',at:2,
 FX.shapes=['orb'].concat(Object.keys(IC));
 })();
 
+/* dawn.js */
+/* The morning mark: a sun over water. data: x 0..1 mood (left is bad), y 0..1 (0 is the top, full of strength), on: touched; pad px the sun keeps from the edges (42).
+   Height is strength, colour is mood, a bad mood draws clouds over the sun. Until it is touched the sun waits on the horizon.
+   api.at() → {x,y} px of the sun. Opaque, no finger of its own: the screen moves it */
+(function(){
+var u=FX.u,cl=u.cl;
+var FS=u.NOISE+`uniform vec2 P;uniform float E,M,A,H;
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D,d=p-P;float r=length(d),g=.42+.58*A;
+ vec3 S=mix(mix(vec3(1.,.27,.33),vec3(1.,.60,.26),clamp(M*2.,0.,1.)),cV,clamp(M*2.-1.,0.,1.));S=mix(S,vec3(.66,.64,.74),(1.-E)*.34*A);
+ float up=clamp((H-p.y)/H,0.,1.);
+ vec3 tp=mix(vec3(.014,.018,.050),vec3(.045,.105,.215),E),lo=mix(vec3(.060,.055,.125),S*.40+vec3(.015,.045,.095),.22+.78*E*A);vec3 c=mix(lo,tp,pow(up,.52));
+ vec2 q=p/5.4;float s=h(floor(q));c+=step(.965,s)*smoothstep(.24,.0,length(fract(q)-.5))*(.5+.5*sin(T*(1.+s*3.)+s*400.))*smoothstep(.25,.7,up)*(1.-E)*.75;
+ c+=S*(.62*exp(-r/30.)+.30*exp(-r/92.)*(.35+E))*g;
+ vec2 dr=d/max(r,.001);float ry=smoothstep(.40,.80,fb(dr*3.1+vec2(T*.05,-T*.03)))*.8+smoothstep(.5,.8,fb(dr*8.+T*.04))*.4;c+=S*ry*exp(-r/84.)*smoothstep(24.,58.,r)*(.18+.75*E)*g;
+ c+=S*exp(-abs(r-70.)*.42)*.20*smoothstep(.62,1.,M)*E*A;
+ float ds=smoothstep(29.,27.4,r);c=mix(c,mix(S,vec3(1.,1.,.93),.42+.50*smoothstep(28.,2.,r))*(.80+.32*E)*(.72+.28*A),ds);
+ /* a bad mood: long clouds, dark in front of the sun, lit at their edges */
+ float w=fb(vec2(p.x*.011+T*.018,p.y*.050))+.30*fb(vec2(p.x*.030-T*.02,p.y*.12)),k=clamp(1.-M*1.9,0.,1.)*A,cd=smoothstep(.60,.86,w)*k*smoothstep(1.,.75,up);c=mix(c,lo*.42+S*.13*exp(-r/70.),cd*.86);c+=S*.34*exp(-r/54.)*cd*(1.-cd)*2.;
+ if(p.y>H){float y=p.y-H,wv=n(vec2(p.x*.050,y*.42-T*.9))-.5;vec3 b=mix(lo*.60,vec3(.010,.012,.030),clamp(y/46.,0.,1.));
+  float gl=exp(-abs(d.x+wv*30.)/(15.+y*.55)),rp=smoothstep(.36,.72,n(vec2(p.x*.055+T*.2,y*.62-T*1.3)));c=b+S*gl*(.16+1.05*rp)*(.30+.75*E)*exp(-y/52.)*g;}
+ c+=S*.62*exp(-abs(p.y-H)/1.1)*exp(-abs(d.x)/(70.+80.*E))*g;
+ c=c/(1.+c*.16);c+=(h(gl_FragCoord.xy+T)-.5)*.014;gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
+function aim(c){var d=c.data,m=d.pad||42,on=!!d.on;return[m+(c.w-2*m)*(on?cl(+d.x||0):.5),m+(c.h-2*m)*(on?cl(+d.y||0):1),on?1-cl(+d.y||0):.12,on?cl(+d.x||0):.5]}
+FX.scene('dawn',{ambient:true,cost:3,at:3,
+ init:function(c){c.s={x:null}},
+ setup:function(c){c.s.P=c.prog(u.QUAD,FS)},
+ set:function(c){c.busy(.8)},
+ frame:function(c,dt){var s=c.s,t=aim(c),on=c.data.on?1:0,k=c.data.held?26:11;
+  if(s.x===null||c.still){s.x=t[0];s.y=t[1];s.e=t[2];s.m=t[3];s.a=on}
+  else{s.x=c.go(s.x,t[0],k,dt);s.y=c.go(s.y,t[1],k,dt);s.e=c.go(s.e,t[2],k*.6,dt);s.m=c.go(s.m,t[3],k*.6,dt);s.a=c.go(s.a,on,4,dt)}
+  /* it waits: a slow breath over the water that shows where it wants to go */
+  var b=c.still?0:(1-s.a)*(5+5*Math.sin(c.T*1.5));s.P.use().f({P:[s.x,s.y-b],E:s.e,M:s.m,A:s.a,H:c.h-(c.data.pad||42)}).quad()},
+ api:{at:function(c){var t=aim(c);return{x:t[0],y:t[1]}}}});
+})();
+
 /* dive.js */
 /* From the body into the muscle, one move of the camera. data: muscle (name or id), tired 0..1 (share of orange, tired fibres; blue ones are fresh),
    thick 0..1 (how far the fibres have grown), inside true|false (where to stand without a flight), colour c of the muscle ('hot'), fade px at the bottom.
@@ -7153,7 +7189,8 @@ var FS=[
 HD+`float gi;vec3 gl;
 vec4 loc(vec3 p){float a=atan(p.x,p.y)/6.28318;a=fract(a+1.)*N;float i=floor(a),r=length(p.xy);return vec4(r-.80,(a-i-.5)*6.28318/N*r,p.z,i);}
 float map(vec3 p){vec4 l=loc(p);float w=3.14159/N*(l.x+.80)-.013,pop=.05*exp(-abs(L*N-l.w-.5)*1.3)*V;gi=l.w;gl=l.xyz;return rb(l.xyz-vec3(pop,0.,0.),vec3(.135,w,.15),.028);}
-void main(){vec2 u=uv();vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(u*.262,-1.));float a=-.36+Dr.y,b=.14+Dr.x;ro.yz*=rt(a);rd.yz*=rt(a);ro.xz*=rt(b);rd.xz*=rt(b);
+/* at rest it looks almost straight at you, turned a little; the near side is larger, so the whole ring moves a little to stay in the middle */
+void main(){vec2 u=uv();u.x-=.022;vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(u*.262,-1.));float a=-.02+Dr.y,b=.235+Dr.x;ro.yz*=rt(a);rd.yz*=rt(a);ro.xz*=rt(b);rd.xz*=rt(b);
  float rr=length(u);vec3 c=C*.10*exp(-rr*rr*2.2)*(.35+L);float t=3.,gw=0.,d;bool hit=false;
  for(int i=0;i<58;i++){vec3 p=ro+rd*t;d=map(p);float f=sv(L*N-gi);gw+=f*exp(-max(d,0.)*16.)*.016;if(d<.0015){hit=true;break;}t+=max(d*.8,.004);if(t>5.6)break;}
  if(hit){vec3 p=ro+rd*t;map(p);float i=gi;vec3 l=gl;vec2 e=vec2(.002,0.);vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
@@ -7163,8 +7200,9 @@ void main(){vec2 u=uv();vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(u*.262,-1.));f
   c=mix(vec3(.030,.033,.040)+vec3(.05,.055,.065)*ed+O*(hot*.5+OV*.30*(.4+ed)),em,on)+env(reflect(rd,n))*(.10+.75*fr)*mix(1.,.55,on);}
  c+=mix(C,O,V*.35)*gw*(.85+.5*V);
  float s=exp(-P*1.7)*step(.0,P)*step(P,3.);c+=C*s*exp(-abs(rr-.28-P*.55)*16.)*.5;
- if(PR>=0.&&!hit){float q=(-ro.z)/rd.z;vec3 p=ro+rd*q;float r=length(p.xy),g=fract(atan(p.x,p.y)/6.28318+1.);c+=cB*(smoothstep(.013,.006,abs(r-.585))*mix(.14,.95,step(g,PR))+exp(-abs(r-.585)*40.)*.30*step(g,PR));}
- put(c,hit?1.:0.);}`,
+ float al=1.;if(!hit){float q=(-ro.z)/rd.z;vec3 p=ro+rd*q;float r=length(p.xy),g=fract(atan(p.x,p.y)/6.28318+1.);al=.76*smoothstep(.86,.70,r); /* dark glass inside the ring: by day the sun passes behind the words */
+  if(PR>=0.)c+=cB*(smoothstep(.013,.006,abs(r-.557))*mix(.14,.95,step(g,PR))+exp(-abs(r-.557)*40.)*.30*step(g,PR));}
+ put(c,al);}`,
 HD+`float gi;
 #define S (2.212/N)
 float one(vec3 p,float i){if(i<0.||i>N-1.)return 9.;float f=L*N-i,go=V*exp(-abs(f-.2)*1.1);p.y-=(i+.5)*S+go*.03;p.xz*=rt(i*.098+T*.16+Dr.x*3.);float w=.355-.10*sin(i/N*3.1416*1.05+.35)+go*.05;return rb(p,vec3(w,S*.28,w),.012);}
@@ -7183,7 +7221,7 @@ void main(){vec2 u=uv();vec3 ro=vec3(0.,1.106,6.),rd=normalize(vec3(u*.212,-1.))
  put(c,hit?1.:0.);}`,
 HD+`void main(){vec2 u=uv();vec3 ro=vec3(0.,0.,13.),rd=normalize(vec3(u*.50,-1.));rd.xy*=rt(.055+Dr.x*.20);float a=-.43-Dr.y*.4;ro.yz*=rt(a);rd.yz*=rt(a);
  /* the front of the disc passes under the words: inside the shadow nothing shines above its lowest part */
- float H=dot(cross(ro,rd),cross(ro,rd)),low=mix(1.,smoothstep(.55,.74,-u.y/.408),smoothstep(6.9,6.2,H)),al=1.,rmin=99.,out_=mix(3.0,5.6,L);vec3 p=ro,v=rd,c=vec3(0.);bool cap=false;
+ float H=dot(cross(ro,rd),cross(ro,rd)),low=mix(1.,smoothstep(.55,.74,-u.y/.408),smoothstep(6.9,6.2,H)),al=1.,rmin=99.,out_=mix(3.0,4.9,L);vec3 p=ro,v=rd,c=vec3(0.);bool cap=false;
  for(int i=0;i<96;i++){float r=length(p);rmin=min(rmin,r);if(r<1.){cap=true;break;}if(r>15.&&dot(p,v)>0.)break;float s=clamp(r*.10,.05,.9);v+=-1.5*H*p/(r*r*r*r*r)*s;vec3 o=p;p+=v*s;
   if(o.y*p.y<0.){vec3 x=mix(o,p,o.y/(o.y-p.y));float q=length(x.xz);
    if(q>1.9&&q<out_+1.2){float an=atan(x.z,x.x),w=T*2.6/pow(q,1.5)*2.,b=smoothstep(2.3,3.1,q)*smoothstep(out_+.9,out_-1.1,q)*smoothstep(0.,.06,L)*low;
@@ -7480,7 +7518,7 @@ FX.scene('jump',{full:true,fps:60,cost:4,aa:true,depth:true,
    var begin=function(){if(c.off||c.phase!=='live'){if(c.shown)stop(c);end();return}if(!c.shown)open(c);c.el.style.pointerEvents='auto';if(s.want>=.98||s.c>.9)fire(c);else{s.auto=true;FX.haptic('charge',{gain:.8})}
     /* whatever happens to the picture, the training begins */
     u.later(4200,function(){end();if(s.run>=0&&s.done===end)stop(c)})};
-   if(c.phase==='live')begin();else{open(c);u.ready(c,900).then(begin)}})}}});
+   if(c.phase==='live')begin();else{open(c);u.ready(c,2200).then(begin)}})}}});
 function fire(c){var s=c.s;s.auto=false;s.c=1;s.run=0;s.n=0;s.S=0;s.swap=0;s.rows=0;u.cover(c);var H=FX.haptics,p=[],add=function(n,t){H[n].forEach(function(e){p.push([e[0]+t,e[1],e[2],e[3]||0])})};
  add('boom',E);add('flight',E+.14);for(var i=0;i<3;i++)add('digit',E+DG+i*DS+.05);FX.haptic(p.filter(function(e){return e[0]+e[3]<=L}))}
 function down(c){var s=c.s,l=[].slice.call(document.querySelectorAll('[data-fx-land]')).filter(function(e){var r=e.getBoundingClientRect();return r.width&&r.top<innerHeight&&r.bottom>0}).slice(0,8),p=FX.haptics.land.slice();s.rows=l.length;u.cover(null);c.el.style.pointerEvents='none';
