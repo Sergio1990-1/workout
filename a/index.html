@@ -7436,12 +7436,13 @@ FX.scene('eclipse',{ambient:true,cost:4,at:5,
 })();
 
 /* fuel.js */
-/* What is left to eat today. data: kcal [eaten,target], protein [eaten,target] (optional: a thin blue arc, crystals and tower only), look 'hole' | 'crystals' | 'tower',
+/* The day's food. The ring of crystals is charged by it: dark in the morning, one more crystal lights up for every 100 kcal eaten, orange past the goal;
+   the crystal that waits for the next bite breathes. The tower and the black hole show what is left to eat. data: kcal [eaten,target], protein [eaten,target] (optional: a thin blue arc, crystals and tower only), look 'hole' | 'crystals' | 'tower',
    at [x,y] the centre in fractions of the element, scale. One crystal or plate is 100 kcal. event 'eat': the bite (call it together with set).
    callback onvalue(kcal eaten as shown now) while it walks, so that the digits beside go in step */
 (function(){
 var u=FX.u,cl=u.cl,sm=u.sm,LOOK=['crystals','tower','hole'];
-var HD=u.NOISE+`uniform float L,P,V,N,PR,OV;uniform vec2 Dr,C0;uniform float Sc;
+var HD=u.NOISE+`uniform float L,P,V,N,PR,OV,NX;uniform vec2 Dr,C0;uniform float Sc;
 #define C cV
 #define O cO
 #define K vec3(.043,.043,.047)
@@ -7458,16 +7459,17 @@ vec4 loc(vec3 p){float a=atan(p.x,p.y)/6.28318;a=fract(a+1.)*N;float i=floor(a),
 float map(vec3 p){vec4 l=loc(p);float w=3.14159/N*(l.x+.80)-.013,pop=.05*exp(-abs(L*N-l.w-.5)*1.3)*V;gi=l.w;gl=l.xyz;return rb(l.xyz-vec3(pop,0.,0.),vec3(.135,w,.15),.028);}
 /* at rest it looks almost straight at you, turned a little; the near side is larger, so the whole ring moves a little to stay in the middle */
 void main(){vec2 u=uv();u.x-=.022;vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(u*.262,-1.));float a=-.02+Dr.y,b=.235+Dr.x;ro.yz*=rt(a);rd.yz*=rt(a);ro.xz*=rt(b);rd.xz*=rt(b);
- float rr=length(u);vec3 c=C*.10*exp(-rr*rr*2.2)*(.35+L);float t=3.,gw=0.,d;bool hit=false;
+ float rr=length(u);vec3 Q=mix(C,O,OV),c=Q*.10*exp(-rr*rr*2.2)*(.35+L);float t=3.,gw=0.,d,al=1.;bool hit=false;
  for(int i=0;i<58;i++){vec3 p=ro+rd*t;d=map(p);float f=sv(L*N-gi);gw+=f*exp(-max(d,0.)*16.)*.016;if(d<.0015){hit=true;break;}t+=max(d*.8,.004);if(t>5.6)break;}
  if(hit){vec3 p=ro+rd*t;map(p);float i=gi;vec3 l=gl;vec2 e=vec2(.002,0.);vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
   float fr=pow(1.-max(dot(n,-rd),0.),3.),f=sv((L*N-i)-(l.y/(6.28318/N*.80)+.5)+.5),w=.72+.28*sin(i*.55-T*2.4),W=3.14159/N*(l.x+.80)-.013-abs(l.y),ed=smoothstep(.045,.0,min(max(.135-abs(l.x),0.)+max(.15-abs(l.z),0.),min(max(.135-abs(l.x),0.),max(.15-abs(l.z),0.))+max(W,0.)));
   float on=smoothstep(.35,.65,f)*step(i+.02,L*N),hot=exp(-abs(L*N-i-.5)*1.1)*V;float cr=max(dot(n,-rd),0.),bd=smoothstep(.02,.0,abs(fract(dot(reflect(rd,n),vec3(.7,1.3,.4))*1.7+i*.13)-.5)-.10);
-  vec3 em=(C*(.16+.55*pow(1.-cr,1.6)+.22*bd)+mix(C,vec3(1.),.35)*ed*.95)*w;em=mix(em,vec3(1.,.97,.85)*1.7,hot*.8);
-  c=mix(vec3(.030,.033,.040)+vec3(.05,.055,.065)*ed+O*(hot*.5+OV*.30*(.4+ed)),em,on)+env(reflect(rd,n))*(.10+.75*fr)*mix(1.,.55,on);}
- c+=mix(C,O,V*.35)*gw*(.85+.5*V);
- float s=exp(-P*1.7)*step(.0,P)*step(P,3.);c+=C*s*exp(-abs(rr-.28-P*.55)*16.)*.5;
- float al=1.;if(!hit){float q=(-ro.z)/rd.z;vec3 p=ro+rd*q;float r=length(p.xy),g=fract(atan(p.x,p.y)/6.28318+1.);al=0.; /* nothing inside the ring: the sky itself */
+  vec3 em=(Q*(.16+.55*pow(1.-cr,1.6)+.22*bd)+mix(Q,vec3(1.),.35)*ed*.95)*w;em=mix(em,vec3(1.,.97,.85)*1.7,hot*.8);
+  c=mix(vec3(.034,.038,.047)+vec3(.105,.115,.135)*ed+Q*(hot*.45+NX*step(abs(i-floor(L*N+.02)),.5)*(.10+.55*ed)),em,on)+env(reflect(rd,n))*(.10+.75*fr)*mix(1.,.55,on);
+  al=mix(.42+.40*ed+.25*fr,1.,on);} /* an empty crystal is clear glass: what is behind it shows through */
+ c+=Q*gw*(.85+.5*V);
+ float s=exp(-P*1.7)*step(.0,P)*step(P,3.);c+=Q*s*exp(-abs(rr-.28-P*.55)*16.)*.5;
+ if(!hit){float q=(-ro.z)/rd.z;vec3 p=ro+rd*q;float r=length(p.xy),g=fract(atan(p.x,p.y)/6.28318+1.);al=0.; /* nothing inside the ring: the sky itself */
   if(PR>=0.)c+=cB*(smoothstep(.013,.006,abs(r-.557))*mix(.14,.95,step(g,PR))+exp(-abs(r-.557)*40.)*.30*step(g,PR));}
  put(c,al);}`,
 HD+`float gi;
@@ -7508,11 +7510,12 @@ FX.scene('fuel',{ambient:true,cost:9,touch:'x',at:6,
   if(!c.gl[m])c.gl[m]=c.prog(u.QUAD,FS[m]);if(!c.ok(c.gl[m])){m=s.look;if(m===null||!c.gl[m])return}
   if(m!==s.look){if(s.look!==null)s.t=0;s.look=m;c.busy(1.2)}
   if(c.still){s.kc=e;s.pr=pr;s.P=9;s.t=9}else{s.P+=dt;s.t+=dt;if(s.kc===null)s.kc=e;if(s.pr===null)s.pr=pr;if(!c.drag){s.tx*=Math.exp(-3.7*dt);s.ty*=Math.exp(-3.7*dt)}}
+  if(m===0&&!c.still&&s.got!=null&&e>s.got+20)s.P=0;s.got=e; // new food: a wave goes out to the crystals
   var go=e<s.kc||s.P>[.15,.15,1.5][m];if(go&&s.kc!==e){var df=e-s.kc,st=df*Math.min(1,dt*(m===2?2.6:2.2));s.kc+=Math.abs(df)<1?df:st+Math.sign(st)*Math.min(Math.abs(df),dt*tg/70)*.5;c.busy(.2)}
   if(go)s.pr=c.go(s.pr<0?0:s.pr,Math.max(0,pr),2.4,dt);s.rx=c.go(s.rx,s.tx,7,dt);s.ry=c.go(s.ry,s.ty,7,dt);
   var kc=Math.round(s.kc);if(kc!==s.em){s.em=kc;c.emit('value',kc)}
-  var U=Math.min(c.w,c.h*fit[m])*c.d*(d.scale||1),a=d.at||[.5,.5],sp=cl(Math.abs(e-s.kc)/160)*(e>s.kc?1:.25),q=cl(s.t/.9),b=c.still?0:1;
-  c.gl[m].use().f({L:cl((tg-s.kc)/tg)*u.mix(1,sm(q),b),P:s.P,V:cl(sp+(1-q)*.8*b),N:cl(Math.round(tg/100),12,48),PR:pr<0?-1:s.pr*u.mix(1,sm(q),b),OV:cl((s.kc-tg)/250),Dr:[s.rx+Math.sin(c.T*.5)*.05*b,s.ry+Math.cos(c.T*.4)*.03*b],C0:[a[0],1-a[1]],Sc:U}).quad()},
+  var U=Math.min(c.w,c.h*fit[m])*c.d*(d.scale||1),a=d.at||[.5,.5],sp=cl(Math.abs(e-s.kc)/160)*(e>s.kc?1:.25),q=cl(s.t/(m?.9:1.5)),b=c.still?0:1;
+  c.gl[m].use().f({L:cl((m?tg-s.kc:s.kc)/tg)*u.mix(1,sm(q),b),NX:q<1?0:(.5-.5*Math.cos(c.T*2.2))*b,P:s.P,V:cl(sp+(1-q)*.8*b),N:cl(Math.round(tg/100),12,48),PR:pr<0?-1:s.pr*u.mix(1,sm(q),b),OV:cl((s.kc-tg)/250),Dr:[s.rx+Math.sin(c.T*.5)*.05*b,s.ry+Math.cos(c.T*.4)*.03*b],C0:[a[0],1-a[1]],Sc:U}).quad()},
  move:function(c,x,y,dx,dy){var s=c.s;s.tx=cl(s.tx+dx*.004,-.7,.7);s.ty=cl(s.ty+dy*.003,-.35,.35)},
  /* the free place in the middle: centre and radius in px of the element */
  api:{disc:function(c){var a=c.data.at||[.5,.5],m=look(c),U=Math.min(c.w,c.h*fit[m])*(c.data.scale||1);return{x:a[0]*c.w,y:a[1]*c.h,r:U*[.215,0,.204][m]}}},
@@ -7805,7 +7808,7 @@ FX.hold=function(b,o){o=o||{};var off=null,k=0;b.style.touchAction='none';b.styl
    the hit splits it into three rings that lock one by one, the emblem lights up. Then the rings fly past and the app opens inside them.
    FX.play('launch','open',{short, to, emblem}) → Promise at the end (3.45 s, short 1.15 s). A tap skips. short: only the rings lock and the emblem.
    to: an element, a selector or {x,y,r} in client px: the rings settle there instead of flying past.
-   emblem (also as data) — inside of an <svg viewBox="0 0 200 200">, rings — three colours, outer first */
+   emblem (also as data) — inside of an <svg viewBox="-64 -64 328 328">, nothing outside of it (an iPhone cuts it off); the disc itself is 0…200, rings — three colours, outer first */
 (function(){
 var u=FX.u,cl=u.cl,sm=u.sm,HIT=1.36,LK=[1.88,2.02,2.16],IG=2.16,M=2.86,OUT=.60,CYK=.42;
 var FACE='<radialGradient id="fxlA" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#43464d"/><stop offset=".6" stop-color="#202125"/><stop offset="1" stop-color="#0e0f11"/></radialGradient><radialGradient id="fxlB" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#3d4046"/><stop offset="1" stop-color="#17181b"/></radialGradient><linearGradient id="fxlC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FFC4"/><stop offset=".5" stop-color="#D4FF3A"/><stop offset="1" stop-color="#9bbd1a"/></linearGradient><circle cx="100" cy="100" r="100" fill="url(#fxlA)"/><circle cx="100" cy="100" r="93" fill="none" stroke="#D4FF3A" stroke-opacity=".55" stroke-width="1.6"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="6" stroke-dasharray="2 8.17"/><circle cx="100" cy="100" r="66" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2"/><circle cx="100" cy="100" r="67.5" fill="none" stroke="#fff" stroke-opacity=".1"/><circle cx="100" cy="100" r="56" fill="url(#fxlB)" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="#000" opacity=".6" transform="translate(2.5 3.5)"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="#fff" opacity=".3" transform="translate(-1 -1.5)"/><path d="M58 66H130L144 80V86H109V138H91V86H58Z" fill="url(#fxlC)"/>';
@@ -7867,7 +7870,7 @@ void main(){vec2 P=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D,o=vec2(W*.5,CY);flo
  c+=(h(dot(floor(gl_FragCoord.xy),vec2(1.,57.31))+T)-.5)*.012*A;c=max(c+cK*A,0.);gl_FragColor=vec4(min(c,1.),clamp(max(A,max(c.r,max(c.g,c.b))),0.,1.));}`]};
 FX.scene('launch',{full:true,fps:60,cost:3,
  init:function(c){c.s={on:false,t:0}},
- attach:function(c){var s=c.s,e=c.el;s.em=document.createElement('div');s.em.style.cssText='position:absolute;width:116px;height:116px;opacity:0;pointer-events:none;will-change:transform,opacity;z-index:1';e.appendChild(s.em)},
+ attach:function(c){var s=c.s,e=c.el;s.em=document.createElement('div');s.em.style.cssText='position:absolute;width:190px;height:190px;opacity:0;pointer-events:none;will-change:transform,opacity;z-index:1';e.appendChild(s.em)},
  setup:function(c){var g=c.g,G=c.gl={},k,n=1500,a=new Float32Array((n+1)*4),i;for(k in P)G[k]=c.prog(P[k][0],P[k][1]);
   for(i=0;i<=n;i++){var x=i/n*2-1;a.set([x,1,x,-1],i*4)}G.strip=c.buf(a);G.ns=(n+1)*2;var q=new Float32Array(600);for(i=0;i<600;i++)q[i]=i/300-1;G.dots=c.buf(q);q=new Float32Array(2200);for(i=0;i<2200;i++)q[i]=i+1;G.dust=c.buf(q)},
  frame:function(c,dt){var s=c.s;if(!s.on)return;
@@ -7883,17 +7886,17 @@ FX.scene('launch',{full:true,fps:60,cost:3,
   if(t<M+.3){base(G.D).f({T:t,R:[W,H],J:0,K:0}).bind('s',G.dust,1);g.drawArrays(g.POINTS,0,2200)}
   var q=0,sh=[[.56,5],[HIT,8],[LK[0],3],[LK[1],3.5],[IG,9]];for(i=0;i<5;i++)if(t>sh[i][0])q=Math.max(q,sh[i][1]*Math.exp(-(t-sh[i][0])*13));c.cv.style.transform=q>.15&&!c.still?'translate('+(Math.random()-.5)*q+'px,'+(Math.random()-.5)*q*1.4+'px) scale(1.02)':'';
   var z=t-IG,b=z>0?Math.exp(-z*6):0,m=cl((t-M)/OUT),mm=s.to?u.inout(m):m*m,e=s.em;e.style.opacity=z>0?1-sm(m*(s.to?1.5:2.2)):0;
-  e.style.transform='translate('+(W/2-58+(s.to?mm*(h[0]-W/2):0))+'px,'+(cy-58+(s.to?mm*(h[1]-cy):0))+'px) scale('+(1+b*.16)*(s.to?1-mm*.5:1+mm*3)+')';e.style.filter=b>.01?'brightness('+(1+b*s.fl)+')':'none';
+  e.style.transform='translate('+(W/2-95+(s.to?mm*(h[0]-W/2):0))+'px,'+(cy-95+(s.to?mm*(h[1]-cy):0))+'px) scale('+(1+b*.16)*(s.to?1-mm*.5:1+mm*3)+')';e.style.filter=b>.01?'brightness('+(1+b*s.fl)+')':'none';
   if(t>=M)u.cover(null); // the screen under the rings is alive before it is seen
   if(t>=M+OUT)s.end&&s.end()},
  tap:function(c){var s=c.s;if(!s.on||s.cut||!s.go){if(s.on&&!s.go)s.end();return}var t=s.t+(s.short?1.88:0);if(t<M-.05){s.cut=s.t||.001;FX.haptic(null);FX.haptic('tap')}},
  events:{open:function(c,o){var s=c.s;if(c.still||s.on)return Promise.resolve();var t=o.to;if(typeof t==='string')t=document.querySelector(t);if(t&&t.getBoundingClientRect){var r=t.getBoundingClientRect();t=r.width?{x:r.left+r.width/2,y:r.top+r.height/2,r:Math.min(r.width,r.height)*.42}:null}
   s.to=t?[t.x,t.y,t.r||60]:null;s.short=!!o.short;s.t=0;s.cut=0;s.go=false;s.on=true;s.at=u.now();s.first=0;s.fl=o.emblem?.9:3.2;s.hue=(c.data.rings||['B','O','V']).map(FX.color);
-  s.em.innerHTML='<svg width="116" height="116" viewBox="0 0 200 200" style="overflow:visible">'+(o.emblem||c.data.emblem||FACE)+'</svg>';s.em.style.opacity=0;s.em.style.transform='';c.el.style.background='var(--bg,#0B0B0C)';c.el.style.opacity='';c.el.style.transition='';
+  s.em.innerHTML='<svg width="190" height="190" viewBox="-64 -64 328 328" style="display:block">'+(o.emblem||c.data.emblem||FACE)+'</svg>';s.em.style.opacity=0;s.em.style.transform='';c.el.style.background='var(--bg,#0B0B0C)';c.el.style.opacity='';c.el.style.transition='';
   return new Promise(function(res){var end=s.end=function(){if(!s.on||s.end!==end)return;s.on=false;s.end=null;u.show(c,false);c.el.style.background='none';res();setTimeout(function(){if(!s.on)FX._.I[c.key]===c&&FX.get(c.key).drop()},400)};
    u.show(c,true);u.cover(c);
    /* no picture in time (old phone, no WebGL): only the emblem, and out of the way. A picture that is still being made (a cold start) is waited for, up to 2.6 s */
-   u.later(1100,function late(){if(s.end===end&&!s.go){if(!c.off&&/setup|link/.test(c.phase)&&u.now()-s.at<2600){u.later(120,late);return}var e=s.em,W=innerWidth,H=innerHeight;c.stopped=true;e.style.transform='translate('+(W/2-58)+'px,'+(H*CYK-58)+'px)';e.style.opacity=1;c.el.style.transition='opacity .35s';u.later(450,function(){c.el.style.opacity=0});u.later(820,function(){c.el.style.opacity='';end()})}});
+   u.later(1100,function late(){if(s.end===end&&!s.go){if(!c.off&&/setup|link/.test(c.phase)&&u.now()-s.at<2600){u.later(120,late);return}var e=s.em,W=innerWidth,H=innerHeight;c.stopped=true;e.style.transform='translate('+(W/2-95)+'px,'+(H*CYK-95)+'px)';e.style.opacity=1;c.el.style.transition='opacity .35s';u.later(450,function(){c.el.style.opacity=0});u.later(820,function(){c.el.style.opacity='';end()})}});
    u.later(s.short?2400:6800,end)})}}});
 })();
 
@@ -8586,7 +8589,7 @@ A.wait=function(t){return '<div class="a-wait"><i></i><span>'+t+'</span></div>'}
 A.err=function(slot,act,more){return '<div class="a-err"><span>'+(S.aiNet[slot]||A.noNet()||A.NET.test(S.aiErr[slot])?'Нет сети.':'Тренер не ответил.')+(more?' '+more:'')+'</span><button class="a-btn sm" data-act="'+act+'">Повторить</button></div>'};
 A.call=function(o){return '<'+(o.tag||'div')+(o.attr?' '+o.attr:'')+' class="a-card a-call'+(o.tag==='button'?' a-press':'')+'"'+(o.c?' style="--c:'+o.c+'"':'')+'><span class="ic">'+o.ic+'</span><span class="tx"><b>'+o.t+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+'</span>'+(o.btn||'')+'</'+(o.tag||'div')+'>'};
 
-/* ---------- fuel: what is left. One black hole for «Сегодня» and «Питание» (the same key), so it can fly between them ---------- */
+/* ---------- fuel: food charges the ring, the number says what is left. One scene for «Сегодня» and «Питание» (the same key), so it can fly between them ---------- */
 A.food=function(){
   var N=S.boot.nutrition||[],t=todayISO(),r=null,i;for(i=N.length-1;i>=0;i--)if(N[i].date===t){r=N[i];break}
   var g=function(k){if(r&&r[k]!=null)return r[k];for(var j=N.length-1;j>=0;j--)if(N[j][k]!=null)return N[j][k];return null};
