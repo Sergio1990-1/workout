@@ -2121,7 +2121,7 @@ button.hb-t{transition:transform var(--a-t2) var(--a-spring)}button.hb-t:active{
 /* the page is being made under the film: dark, as the first frame of it */
 .a-dark body:after{content:'';position:fixed;inset:0;z-index:8999;background:var(--a-bg)}
 /* under the film of the app: the cards wait below, then rise one after another while the ring flies in */
-.a-wait #home-scroll>*>*:not(:first-child),.a-wait .tabbar{opacity:0}
+.a-film #home-scroll>*>*:not(:first-child),.a-film .tabbar{opacity:0}
 .a-land #home-scroll>*>*:not(:first-child){animation:a-rise .62s .12s cubic-bezier(.2,.9,.25,1) backwards}
 .a-land #home-scroll>*>*:nth-child(3){animation-delay:.18s}.a-land #home-scroll>*>*:nth-child(n+4){animation-delay:.24s}
 .a-land .td-fuel .a-num{transition:font-size .3s var(--a-out)}
@@ -10025,13 +10025,13 @@ function byApp(done){
     html.classList.add('a-land');pour(false);setTimeout(function(){pour(true)},Math.max(0,ms-60));
     // fresh numbers are drawn when everything stands, or at the first touch
     var rest=function(){removeEventListener('pointerdown',rest,true);clearTimeout(tm);A.hold=0;html.classList.remove('a-land');done()},tm=setTimeout(rest,ms+1900);addEventListener('pointerdown',rest,true)};
-  film1=true;html.classList.add('a-wait');setTimeout(function(){end(0)},9000); // whatever happens to the film, the app goes on
-  var W=window.wbNative;if(W)W.filmLanded=function(ms){html.classList.remove('a-wait');end(ms||0)};
+  film1=true;html.classList.add('a-film');setTimeout(function(){end(0)},9000); // whatever happens to the film, the app goes on
+  var W=window.wbNative;if(W)W.filmLanded=function(ms){html.classList.remove('a-film');end(ms||0)};
   var say=function(h){nbPost(h?{type:'film',x:h.x,y:h.y,r:h.r}:{type:'film'});nbPost({type:'log',text:'start: first screen ready in '+(Date.now()-t0)+' ms'})};
-  if(S.view!=='home'||A.still()){html.classList.remove('a-wait');say(null);told=true;A.hold=0;return Promise.resolve(done())}
+  if(S.view!=='home'||A.still()){html.classList.remove('a-film');say(null);told=true;A.hold=0;return Promise.resolve(done())}
   var pic=new Image();pic.src=A.RING||'';
   return Promise.all([readied(),pic.decode?pic.decode().catch(function(){}):0]).then(function(){
-    if(S.view!=='home'){html.classList.remove('a-wait');say(null);return}
+    if(S.view!=='home'){html.classList.remove('a-film');say(null);return}
     if(A.hold)pour(false);var h=S.boot?hole():null;say(h&&{x:h.x,y:h.y,r:h.r*1.419})}).catch(function(e){skinFail(e,'launch');say(null)})}
 function open(){
   A.launching=true;var html=document.documentElement,t0=0,tp=0,done=function(){
