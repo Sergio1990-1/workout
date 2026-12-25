@@ -1812,7 +1812,7 @@ button.tl{transition:transform var(--a-t2) var(--a-spring)}button.tl:active{tran
 /* «Как ты сегодня?»: four suns, each one higher */
 .fl{padding:16px 14px 16px!important}.fl>.a-cap,.fl-s{padding:0 6px}
 .fl-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.fl-b{min-width:0;padding:8px 3px 11px;border-radius:18px;background:var(--a-g2);font-size:clamp(12px,3.05vw,13px);font-weight:600;letter-spacing:-.01em;line-height:1.2;text-align:center;color:var(--a-tx2);transition:background .2s,box-shadow .2s,color .2s,transform var(--a-t2) var(--a-spring)}
+.fl-b{min-width:0;padding:8px 3px 11px;border-radius:18px;background:var(--a-g2);font-size:clamp(12px,3.3vw,13px);font-weight:600;letter-spacing:-.01em;line-height:1.2;text-align:center;color:var(--a-tx2);transition:background .2s,box-shadow .2s,color .2s,transform var(--a-t2) var(--a-spring)}
 @media (max-width:389px){.fl-g{gap:6px}.fl-b{padding:6px 1px 10px;font-size:12px;letter-spacing:-.02em}}
 .fl-b:active{transform:scale(.96);transition-duration:.1s}
 .fl-b .sun{margin-bottom:9px;height:56px;border-color:rgba(255,255,255,.16);opacity:.62;transition:opacity .2s}.fl-b .sun i{--k:28px;bottom:calc(var(--s)*-.5 + var(--e,0)*var(--k))}
@@ -2089,21 +2089,20 @@ button.hb-t{transition:transform var(--a-t2) var(--a-spring)}button.hb-t:active{
 .p-t>span{margin-top:8px;font-size:15px;font-weight:600;line-height:1.4;color:var(--a-tx2);max-width:190px}
 .p-t .dy-f{gap:18px}
 .past .scroll .pad{padding-bottom:calc(var(--a-sab) + 28px)}
-.xc-h{display:flex;justify-content:space-between;gap:14px}
-.xc-h>div:first-child{flex:1;min-width:0}
-.xc-h b{display:block;font-size:17px;font-weight:700;line-height:1.28}.xc-h>div>span{display:block;margin-top:5px;font-size:15px;font-weight:600;line-height:1.35;color:var(--a-tx2)}
-.xc-h .c-volt{color:var(--a-volt)!important}.xc-h .c-org{color:#FF9A62!important}
-.tr2{flex:none;width:96px;text-align:right}.tr2 span{font-size:13px!important;margin-top:2px!important}.tr2 small{display:block;font-size:13px;color:var(--a-tx3)}
-/* sets as columns, last time as a line */
-.sb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,78px);gap:8px;margin-top:16px;text-align:center}
-.sb>span{min-width:0}.sb .c{position:relative;display:flex;align-items:flex-end;height:60px}
-.sb i{display:block;width:100%;border-radius:10px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 28%,transparent))}
-.sb u{position:absolute;left:-3px;right:-3px;height:2px;border-radius:2px;background:#fff}.sb i{position:relative} /* last time's level runs behind the bar: a small gain stays in sight above it */
-.sb b{display:block;margin-top:8px;font-size:16px;font-weight:700}.sb em{display:block;margin-top:1px;font-style:normal;font-size:15px;color:var(--a-tx2)}
-.sb s{display:block;text-decoration:none;font-size:13px;color:#FF9A62}
-.gob{height:190px}.gob button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
-.gob i{height:calc((100% - 72px)*var(--v))}
-.gob small{margin-top:8px;font-size:13px;line-height:1.35;color:var(--a-tx3)}.gob .on small{color:var(--a-tx)}
+.xc-h{display:flex;align-items:center;gap:14px}
+.xc-h>div{flex:1;min-width:0}.xc-h .wo-th{width:76px;height:57px;border-radius:16px}
+.xc-h b{display:block;font-size:17px;font-weight:700;line-height:1.25;text-wrap:balance}.xc-h>div>span{display:block;margin-top:4px;font-size:15px;font-weight:600;line-height:1.35;color:var(--a-tx2)}
+.xc-n{margin:12px 0 0;font-size:15px;line-height:1.4;color:var(--a-tx3)}
+/* every set is a tile over the whole width: weight × reps in one line as in the workout itself, under it the difference with last time */
+.xs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.xs>span{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:14px 6px 13px;border-radius:18px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.xs .s-u{background:linear-gradient(rgba(212,255,58,.05),rgba(212,255,58,.17));box-shadow:inset 0 1px 0 rgba(212,255,58,.22)}
+.xs .s-d{background:linear-gradient(rgba(255,122,51,.05),rgba(255,122,51,.17));box-shadow:inset 0 1px 0 rgba(255,122,51,.22)}
+.xs b{font-size:min(20px,calc(100cqw/var(--em)));line-height:1.2;white-space:nowrap}.xs b i{margin:0 .26em;font-style:normal;color:var(--a-tx3)}.xs b u{margin-left:4px;font:600 13px/1 var(--f);text-decoration:none;color:var(--a-tx2);letter-spacing:0}
+.xs s{margin-top:7px;text-decoration:none;font-size:13px;font-weight:600;line-height:1.2;color:var(--a-tx3)}.xs .s-u s{color:var(--a-volt)}.xs .s-d s{color:#FF9A62}.xs .s-n s{color:var(--a-blue)}
+.tr2{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.tr2 span{display:block;font-size:15px;font-weight:600;color:var(--a-tx2)}.tr2 b{font-weight:700;color:var(--a-tx)}.tr2 small{display:block;margin-top:2px;font-size:13px;color:var(--a-tx3)}
+.tr2 .c-volt{color:var(--a-volt)}.tr2 .c-org{color:#FF9A62}.tr2 svg{flex:none;width:150px;height:40px;overflow:visible}
 /* seven days against a goal */
 .gb{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px;margin-top:20px;padding-bottom:0}
 .gb span{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:calc(100% - 26px);font-size:13px;min-width:0}
@@ -2111,6 +2110,10 @@ button.hb-t{transition:transform var(--a-t2) var(--a-spring)}button.hb-t:active{
 .gb b{position:absolute;bottom:6px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(7,8,12,.6)}
 .gb small{position:absolute;top:calc(100% + 8px);font-size:13px;color:var(--a-tx3)}
 .gb u{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.6);z-index:1}
+/* tonnage of the last workouts: the bars of «Тренер», each one opens its workout */
+.tb-w{height:178px}.tb-w button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%;padding:0;border:0;background:none;color:inherit;font:inherit}
+.tb-w .xt{height:calc((100% - 62px)*var(--h))}.tb-w small{margin-top:7px;font-size:13px;font-weight:600;line-height:16px;color:var(--a-tx3)}.tb-w .on small{color:var(--a-tx)}
+@media (max-width:389px){.past .rc3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,max-content)}.past .rc3 s{font-size:14px;letter-spacing:-.02em}}
 
 /* 16-launch.css */
 /* ===== the start ===== */
@@ -2170,7 +2173,8 @@ button.hb-t{transition:transform var(--a-t2) var(--a-spring)}button.hb-t:active{
 .rv-bat{position:relative;display:block;width:calc(100% - 7px);height:28px;margin:6px 0;padding:3px;border-radius:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 2px 5px rgba(0,0,0,.35)}
 .rv-bat:after{content:"";position:absolute;left:calc(100% + 2px);top:9px;bottom:9px;width:4px;border-radius:0 3px 3px 0;background:rgba(255,255,255,.22)}
 .rv-bat i{display:block;width:var(--k);height:100%;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%),linear-gradient(90deg,var(--t),var(--t2));box-shadow:0 0 14px color-mix(in srgb,var(--t) 45%,transparent)}
-@media (max-width:389px){.rv-g{gap:10px}.rv .n{font-size:14px}.rv .n .a-num{font-size:17px}}
+@media (max-width:429px){.rv em{letter-spacing:-.03em}}
+@media (max-width:389px){.rv-g{gap:4px}.rv em{letter-spacing:-.06em}.rv .n{font-size:14px}.rv .n .a-num{font-size:17px}}
 
 /* 50-workout.css */
 /* Version A, the workout screen. From top to bottom: where I am, the name, the stage (implement or rest clock),
@@ -9165,17 +9169,41 @@ selectDay=A.safe(sel0,function(d,sc){
   if(f){if(A.has('holo'))dayFig(d);else f.innerHTML=dayFig(d)}});
 
 /* ---------- load corridor ---------- */
+/* Counted in workouts, not in calendar days: the last N (a week's plan, A+B+C) against the four such groups before them. A workout
+   moved by a day, a trip or a skipped one changes nothing by itself. Rhythm counts apart: N workouts take 7 days, a day more or less is
+   the same rhythm; deload days are taken out of the count and deload workouts out of the level.
+   L — ordinary workouts from old to new [{date,ton}], off(iso) — a deload day. Tests: dev/skins-load-test.mjs */
+A.loadOf=function(L,t,off,N){
+  var days=function(a,b){for(var n=0,d=isoAdd(a,1);d<=b;d=isoAdd(d,1))if(!off(d))n++;return n},
+    raw=function(i){for(var s=0,k=0;k<N;k++)s+=L[i-k].ton;return s},pts=[];
+  for(var i=N-1;i<L.length;i++){
+    var sp=i>=N?days(L[i-N].date,L[i].date):null,e=sp==null||Math.abs(sp-7)<=1?7:sp>8?sp-1:Math.max(3,sp+1),b=0,n=0;
+    for(var k=1;k<=4&&i-k*N>=N-1;k++){b+=raw(i-k*N);n++}
+    pts.push({end:L[i].date,raw:raw(i),ton:raw(i)*7/e,span:sp,base:n>=2?b/n:null})}
+  var z=L[L.length-1];
+  return {pts:pts,last:L.slice(-N),gap:z?days(z.date,t):null,off:!!off(t),need:Math.max(0,3*N-L.length)}};
+/* ordinary finished workouts, old to new: no deload ones, not the one that is going on */
+A.plain=function(){return workoutsList().filter(function(w){return (w.date!==todayISO()||(!S.session&&doneToday()))&&!deloadWeek(w.date)&&sessMode(w.date,w.workout)!=='deload'}).reverse()};
+A.loadDates=function(L){ // «18, 22 и 24 декабря»
+  var o=L.map(function(w,i){var f=fmtDay(w.date),n=L[i+1];return n&&n.date.slice(0,7)===w.date.slice(0,7)?f.split(' ')[0]:f});return o.length>1?o.slice(0,-1).join(', ')+' и '+o[o.length-1]:o[0]||''};
+A.loadSay=function(Q,N){ // [verdict, class, line under it]
+  var c=Q.pts[Q.pts.length-1],nt=plural(N,'тренировку','тренировки','тренировок'),r=c&&c.base?c.ton/c.base:null,v=c&&c.base?c.raw/c.base:null,b=v!=null?Math.round((v-1)*100):0,
+    lv=v==null?'':Math.abs(b)<3?'как обычно':'на '+Math.abs(b)+'% '+(b>0?'больше':'меньше')+' обычного',dt=A.loadDates(Q.last);
+  if(Q.off){var m=deloadMove(todayISO());return ['Плановая разгрузка','c-2',(m?'До '+fmtDay(m.to)+'. ':'')+(c?'Перед ней '+fmtT(c.raw)+'\u00a0т за '+nt+(lv?', '+lv:''):'')]}
+  if(Q.gap>=6)return ['Пауза '+plural(Q.gap,'день','дня','дней'),'c-org',lv?'До неё нагрузка была '+lv:'Пора вернуться в зал'];
+  if(r==null)return ['Собираю твой обычный уровень','',Q.need?'Нужно ещё '+plural(Q.need,'тренировка','тренировки','тренировок'):''];
+  if(r<COR_LO&&v>=COR_LO)return ['Тренировки реже обычного','c-mild','Последние '+N+' заняли '+plural(c.span,'день','дня','дней')+' вместо 7, объём '+lv];
+  if(r>COR_HI&&v<=COR_HI)return ['Тренировки чаще обычного','c-org','Последние '+N+' уложились в '+plural(c.span,'день','дня','дней')+' вместо 7, объём '+lv];
+  if(r<COR_LO)return ['Нагрузка ниже обычной','c-org',capFirst(dt)+', '+lv];
+  if(r>COR_HI)return ['Нагрузка выше обычной','c-org',capFirst(dt)+', '+lv];
+  return [b>=3?'Нагрузка растёт ровно':'Нагрузка в норме','c-volt',capFirst(dt)+', '+lv]};
 corridorCardHtml=A.safe(corridorCardHtml,function(){
-  var L=loadSeries();if(!L||!L.pts.length)return '';
-  var P=L.pts,cur=P[P.length-1],prv=P[P.length-2],r=cur.base?cur.ton/cur.base:null,say,why,c='',b=r!=null?Math.round((r-1)*100):0,sub='',
-    dl=prv&&prv.ton?Math.round((cur.ton-prv.ton)/prv.ton*100):null,week=dl==null?'':Math.abs(dl)<3?'столько же, сколько в прошлые 7 дней':(dl>0?'+':'−')+Math.abs(dl)+'% к прошлым 7 дням';
-  if(!cur.ton){say='За 7 дней силовых не было';c='c-2';why='Если это не разгрузка и не болезнь, пора вернуться в зал.'}
-  else if(r==null){var dd=Math.max(1,dayDiff(L.ready,todayISO()));say='Собираю твой обычный уровень';why='Нужно две полные недели истории, появится через '+plural(dd,'день','дня','дней')+'.'}
-  else if(r>COR_HI){say='Нагрузка выше обычной';c='c-org';sub='на '+b+'% выше твоего уровня';why='Когда нагрузка больше чем на 30% выше уровня последних недель, растёт риск травмы. Прибавляй постепенно.'}
-  else if(r<COR_LO){say='Нагрузка ниже обычной';c='c-org';sub='на '+(-b)+'% ниже твоего уровня';why='Если это не разгрузка и не болезнь, верни подходы.'}
-  else{say=dl>=3?'Нагрузка растёт ровно':'Нагрузка в норме';c='c-volt';sub=week;why='Полоса это твой обычный уровень за прошлые недели. Выше неё рост слишком резкий, ниже нагрузка проседает.'}
-  return card('cor','<div class="a-head"><span class="a-cap">Нагрузка за 7 дней'+A.q+'</span>'+(cur.ton?'<span class="a-num a-22">'+A.n('cor',Math.round(cur.ton/100)/10,1)+'<u>т</u></span>':'')+'</div>'+A.qb(why)+'<div class="a-say '+c+'">'+say+'</div>'+(sub?'<p class="a-note cor-d">'+sub+'</p>':'')+
-    (P.length>=2?A.band(P.map(function(p){return p.ton}),P.map(function(p){return p.base?[p.base*COR_LO,p.base*COR_HI]:null}),fmtDay(P[0].end),'сегодня','Тоннаж за 7 дней по неделям'):''))});
+  var N=TRAIN_DAYS.length,Q=A.loadOf(A.plain().map(function(w){return {date:w.date,ton:wkStats(w).ton}}),todayISO(),deloadWeek,N);if(!Q.last.length)return '';
+  var P=Q.pts.slice(-10),c=P[P.length-1],s=A.loadSay(Q,N),nt=plural(N,'тренировку','тренировки','тренировок');
+  return card('cor','<div class="a-head"><span class="a-cap">Нагрузка за '+nt+A.q+'</span>'+(c&&!Q.off?'<span class="a-num a-22">'+A.n('cor',Math.round(c.raw/100)/10,1)+'<u>т</u></span>':'')+'</div>'+
+    A.qb('Складываю поднятый вес за последние '+nt+' и сравниваю с твоим обычным уровнем за '+4*N+' тренировок до них: это полоса. Считаю по тренировкам, поэтому сдвиг на день ничего не меняет, а разгрузка и поездка в обычный уровень не входят. Выше полосы рост слишком резкий, ниже нагрузка проседает.')+
+    '<div class="a-say '+s[1]+'">'+s[0]+'</div>'+(s[2]?'<p class="a-note cor-d">'+s[2]+'</p>':'')+
+    (P.length>=2?A.band(P.map(function(p){return p.ton}),P.map(function(p){return p.base?[p.base*COR_LO,p.base*COR_HI]:null}),fmtDay(P[0].end),fmtDay(c.end),'Вес за '+nt+', по тренировкам'):''))});
 /* a light line over a soft band. Values from old to new; band[i]=[lo,hi]|null */
 A.band=function(V,B,l,r,label,o){
   o=o||{};var W=340,H=o.h||120,px=8,py=14,all=V.filter(function(v){return v!=null}).concat((o.dots||[]).map(function(d){return d[1]}));(B||[]).forEach(function(b){if(b)all.push(b[0],b[1])});
@@ -9198,11 +9226,14 @@ A.musTip=function(v){
   var days=(S.boot.program&&S.boot.program.days)||{},nd=nextDay(),pick=null;
   [nd].concat(['A','B','C'].filter(function(d){return d!==nd})).some(function(d){return (days[d]||[]).some(function(it){if(mmIdx(String(it.group||'').split(',')[0])===w){pick={d:d,name:it.name};return true}return false})});
   return {i:w,n:Math.ceil(g),pick:pick}};
+/* the same window as the load: the last N ordinary workouts, not seven calendar days */
+A.musFrom=function(){var L=A.plain().slice(-TRAIN_DAYS.length);return L.length?[L[0].date,L[L.length-1].date]:[isoAdd(todayISO(),-6),todayISO()]};
+muscleWeek=function(){var f=A.musFrom();return muscleVol(f[0],f[1])};
 muscleCardHtml=A.safe(muscleCardHtml,function(){
   if(!workoutsList().length)return '';
   var m=muscleWeek(),on=[],low=[];m.v.forEach(function(x,i){if(x>=mmLo(i))on.push(i);else if(x>0)low.push(i)});
-  var t=A.musTip(m.v),few=m.v.filter(function(x,i){return x<mmLo(i)}).length;
-  var h='<div class="a-cap">Мышцы за 7 дней'+A.q+'</div>'+A.qb('Один кристалл это один подход. Более светлое стекло показывает недельную норму: 10⁠–⁠20 подходов на группу, для икр 6⁠–⁠16, для пресса 4⁠–⁠12. Если мышца только помогает в упражнении, считаю половину подхода.')+'<div class="a-say">'+(few?(few===MM.length?'Всем мышцам нужно больше подходов':esc(plural(few,'группе','группам','группам'))+' не хватает подходов'):'<span class="c-volt">Все мышцы получили своё</span>')+'</div>';
+  var t=deloadWeek(todayISO())?null:A.musTip(m.v),few=m.v.filter(function(x,i){return x<mmLo(i)}).length;
+  var h='<div class="a-cap">Мышцы за '+plural(TRAIN_DAYS.length,'тренировку','тренировки','тренировок')+A.q+'</div>'+A.qb('Один кристалл это один подход. Считаю последние '+plural(TRAIN_DAYS.length,'тренировку','тренировки','тренировок')+', это твоя неделя по плану, поэтому сдвиг на день ничего не меняет. Более светлое стекло показывает норму: 10⁠–⁠20 подходов на группу, для икр 6⁠–⁠16, для пресса 4⁠–⁠12. Если мышца только помогает в упражнении, считаю половину подхода.')+'<div class="a-say">'+(few?(few===MM.length?'Всем мышцам нужно больше подходов':esc(plural(few,'группе','группам','группам'))+' не хватает подходов'):'<span class="c-volt">Все мышцы получили своё</span>')+'</div>';
   if(t)h+='<p class="a-note">'+(t.pick?'Начни с группы «'+A.MS[t.i].toLowerCase()+'»: не хватает '+plural(t.n,'подхода','подходов','подходов')+'. Добавь подход упражнения «'+esc(short(t.pick.name))+'» в день\u00a0'+t.pick.d+'.':A.MS[t.i]+': не хватает '+plural(t.n,'подхода','подходов','подходов')+'.')+'</p>';
   h+=A.figure('a-holo-week',on,low,{cls:'mus-fig'});
   h+='<div class="hb-lg mus-lg"><span><i></i>хватает</span><span><i class="al"></i>мало</span><span><i class="no"></i>не было</span></div>';
@@ -9211,11 +9242,11 @@ muscleCardHtml=A.safe(muscleCardHtml,function(){
   return card('mus-card',h)});
 /* inside a muscle: what fed it this week and how its strength has grown */
 A.muscleInfo=function(i){
-  var t=todayISO(),from=isoAdd(t,-6),W=workoutsList(),ex={},best={},pts=[];
+  var f=A.musFrom(),from=f[0],W=workoutsList(),ex={},best={},pts=[];
   W.slice().reverse().forEach(function(w){var day=0,base=0;wkStats(w).list.forEach(function(x){
     var g=rawGroup(x.name).split(',')[0],main=mmIdx(g)===i;
     var c=catFor(x.name),sec=!main&&String(c&&c.secondary||'').split(/[,;]/).some(function(q){return mmIdx(q)===i});
-    if((main||sec)&&w.date>=from){var k=short(x.name);ex[k]=(ex[k]||0)+x.rows.length*(main?1:.5)}
+    if((main||sec)&&w.date>=from&&w.date<=f[1]){var k=short(x.name);ex[k]=(ex[k]||0)+x.rows.length*(main?1:.5)}
     if(main&&!x.counter&&x.cur.e1){if(!best[x.name])best[x.name]=x.cur.e1;day+=x.cur.e1/best[x.name];base++}});
     if(base)pts.push({d:w.date,v:day/base})});
   return {ex:Object.keys(ex).map(function(k){return [k,ex[k]]}).sort(function(a,b){return b[1]-a[1]}),pts:pts}};
@@ -9225,9 +9256,9 @@ A.act('dive',function(b){A.dive(+b.dataset.i)});
 A.dive=function(i){
   var x=Math.round(muscleWeek().v[i]*2)/2,lo=mmLo(i),hi=mmHi(i),inf=A.muscleInfo(i),P=inf.pts,last=P[P.length-1],g=last?Math.round((last.v-1)*100):0;
   if(!A.has('dive'))A.event('dive');
-  var say=x>hi?'Уже больше нормы, прибавлять не нужно':x>=lo?'Норма недели есть':x?'До нормы не хватает '+plural(Math.ceil(lo-x),'подхода','подходов','подходов'):'За неделю не работала';
+  var say=x>hi?'Уже больше нормы, прибавлять не нужно':x>=lo?'Норма недели есть':x?'До нормы не хватает '+plural(Math.ceil(lo-x),'подхода','подходов','подходов'):'В последних тренировках не работала';
   var h='<div class="dv">'+(A.has('dive')?A.scene('dive','a-dive',{muscle:A.MB[i][0],thick:1,tired:last&&last.d>=isoAdd(todayISO(),-1)?.55:.12,c:x>=lo?'volt':'hot',inside:false},'dv-s'):A.figure('a-holo-one',x>=lo?[i]:[],x>=lo?[]:[i],{cls:'dv-s'}))+(A.has('dive')&&!A.still()?mini(i,x>=lo?'hi':'low'):'')+'<div class="dv-h"><h3>'+A.MS[i]+'</h3><div class="'+(x>=lo?'c-volt':'c-org')+'">'+say+'</div></div></div>';
-  h+='<div class="a-tiles"><div class="a-tile"><span class="a-cap">Подходов</span><b class="a-num a-28">'+fmtN(x)+'</b><small>из '+lo+'–'+hi+' за неделю</small></div><div class="a-tile"><span class="a-cap">Сила</span>'+(P.length>1?'<b class="a-num a-28 '+(g>0?'c-volt':'')+'">'+(g>0?'+':g<0?'−':'')+Math.abs(g)+'%</b><small>с '+esc(fmtDay(P[0].d))+'</small>':'<b class="a-19">Скоро</b><small>после второй тренировки</small>')+'</div></div>';
+  h+='<div class="a-tiles"><div class="a-tile"><span class="a-cap">Подходов</span><b class="a-num a-28">'+fmtN(x)+'</b><small>из '+lo+'–'+hi+' нормы</small></div><div class="a-tile"><span class="a-cap">Сила</span>'+(P.length>1?'<b class="a-num a-28 '+(g>0?'c-volt':'')+'">'+(g>0?'+':g<0?'−':'')+Math.abs(g)+'%</b><small>с '+esc(fmtDay(P[0].d))+'</small>':'<b class="a-19">Скоро</b><small>после второй тренировки</small>')+'</div></div>';
   if(P.length>2){h+='<label class="dv-r"><span class="a-cap">Как росла сила</span><output id="dv-o"></output><input type="range" id="dv-i" min="0" max="'+(P.length-1)+'" value="'+(P.length-1)+'" aria-label="Тренировка"></label>'}
   if(inf.ex.length)h+='<div class="a-lbl">Что её загружало</div><div class="a-list">'+inf.ex.map(function(q){return '<div class="a-row"><span class="a-row-t">'+esc(q[0])+'</span><span class="a-row-v a-num a-19">'+fmtN(q[1])+'</span></div>'}).join('')+'</div>';
   else{var t=A.musTip(muscleWeek().v.map(function(v,k){return k===i?v:99}));if(t&&t.pick)h+='<p class="a-note" style="margin-top:18px">Ближайшее упражнение: '+esc(short(t.pick.name))+', день '+t.pick.d+'.</p>'}
@@ -9235,7 +9266,7 @@ A.dive=function(i){
   if(A.has('dive')&&!A.still())A.play('a-dive','in'); // without motion the lit muscle on the body stays
   var r=$('#dv-i'),moved=false;if(!r)return;
   var f=function(){var p=P[+r.value],q=Math.round((p.v-1)*100),mx=Math.max.apply(null,P.map(function(z){return z.v})),mn=Math.min.apply(null,P.map(function(z){return z.v}));
-    r.style.setProperty('--v',(+r.value/(P.length-1)*100)+'%');$('#dv-o').innerHTML='<b class="a-num">'+(q>0?'+':q<0?'−':'')+Math.abs(q)+'%</b> '+esc(fmtDay(p.d));if(moved)A.set('a-dive',{thick:.15+.85*(mx>mn?(p.v-mn)/(mx-mn):1)})};
+    r.style.setProperty('--v',(+r.value/(P.length-1)*100)+'%');$('#dv-o').innerHTML='<b class="a-num'+(q<0?' c-org':'')+'">'+(q>0?'+':q<0?'−':'')+Math.abs(q)+'%</b> '+esc(fmtDay(p.d));if(moved)A.set('a-dive',{thick:.15+.85*(mx>mn?(p.v-mn)/(mx-mn):1)})};
   r.oninput=function(){moved=true;f();A.hap('tick')};f()};
 
 /* ---------- the city: one house per workout, as high as its tonnage; without WebGL bars of weeks ---------- */
@@ -9489,12 +9520,12 @@ A.stages=function(x){
 
 /* tonight: when to go to bed, with the debt of the week behind it */
 /* seven nights around the goal: more sleep stands on the line, what was missing hangs under it. The length is the minutes and nothing else, one scale for both sides; 20 px for a number at each end */
-A.debt=function(N,need){
+A.debt=function(N,need,on){
   var D=N.map(function(q){return q.sleep==null?null:Math.round((q.sleep-need)*60)}),hi=Math.max.apply(null,[0].concat(D)),lo=-Math.min.apply(null,[0].concat(D)),k=Math.min(1.2,150/Math.max(1,hi+lo)),px=function(m){return Math.max(3,Math.round(Math.abs(m)*k))},
     up=hi?px(hi)+24:6,h=up+(lo?px(lo)+24:6)+11;
   return '<div class="db" style="--up:'+up+'px;--h:'+h+'px" role="img" aria-label="Сон по ночам против цели">'+N.map(function(q,i){
     var d=D[i],x=d?'<s style="height:'+px(d)+'px"></s>':'',b=d?'<b>'+(d>0?'+':'−')+A.hm(Math.abs(d)/60)+'</b>':'';
-    return '<span class="'+(i===6?'on':'')+'">'+(d==null?'<i class="no"></i>':!d?'<i class="eq"></i>':d>0?'<i class="up">'+b+x+'</i>':'<i class="dn">'+x+b+'</i>')+WD2[dObj(q.date).getDay()]+'</span>'}).join('')+'</div>'};
+    return '<span class="'+(i===(on==null?6:on)?'on':'')+'">'+(d==null?'<i class="no"></i>':!d?'<i class="eq"></i>':d>0?'<i class="up">'+b+x+'</i>':'<i class="dn">'+x+b+'</i>')+WD2[dObj(q.date).getDay()]+'</span>'}).join('')+'</div>'};
 sleepDebtHtml=A.safe(sleepDebtHtml,function(rec){
   var x=sleepDebt(rec),wt=wakeTarget(rec);if(!x&&!wt)return '';
   var need=sleepNeed(rec),extra=!x||x.debt<1?0:Math.min(1,Math.max(.25,Math.round(x.debt/4*4)/4)),h='';
@@ -9743,14 +9774,35 @@ function tone(v,b,up){if(v==null)return ['',''];if(!b)return ['норма коп
 function recRow(get,bs){var s=get('sleep'),h=get('hrv'),r=get('rhr'),a=tone(s,bs('sleep'),true),b=tone(h,bs('hrv'),true),c=tone(r,bs('rhr'),false);
   return rec3([['Сон',s==null?null:A.hmh(s),a[0],a[1]],['HRV',h==null?null:Math.round(h)+'<small>мс</small>',b[0],b[1]],['Пульс ночью',r==null?null:Math.round(r),c[0],c[1]]])}
 
-setBarsHtml=A.safe(setBarsHtml,function(x){
-  var use=x.counter||x.rows.every(function(r){return !(r.kg>0)}),val=function(r){return use?rowReps(r):r.kg*rowReps(r)},pv=x.prev?x.prev.sets:[],mx=Math.max.apply(null,x.rows.map(val).concat(pv.map(val)))||1;
-  return '<div class="sb">'+x.rows.map(function(r,i){var p=pv[i],lr=parseLR(r.note),reps=lr?lr[0]+'/'+lr[1]:fmtN(r.reps),rir=i===x.rows.length-1?num(r.rir):null;
-    return '<span><span class="c">'+(p?'<u style="bottom:'+(val(p)/mx*100).toFixed(0)+'%"></u>':'')+'<i style="height:'+Math.max(9,val(r)/mx*100).toFixed(0)+'%;--c:'+KC[x.st.k]+'"></i></span>'+(r.kg!=null?'<b>'+fmtN(r.kg)+'</b>':'')+'<em>×'+reps+(rir===0?' <s title="до отказа">отказ</s>':'')+'</em></span>'}).join('')+'</div>'});
+/* a set against the same set last time: [text, class]. The text is the plain difference, the colour is whether it was more work */
+function setDiff(x,r,p,soft){
+  if(!p)return x.prev?['новый','s-n']:['',''];
+  var lr=parseLR(r.note)?2:1,dr=(rowReps(r)-rowReps(p))/lr,dk=(r.kg||0)-(p.kg||0),up;
+  if(Math.abs(dk)<.01){if(!dr)return ['как было',''];up=dr>0?1:-1}
+  else if(x.counter)up=dk<0?1:-1; // a counterweight helps: less of it is more work
+  else{var a=e1rm(r.kg,rowReps(r)/lr),b=e1rm(p.kg,rowReps(p)/lr),q=b?a/b-1:0;up=q>.005?1:q<-.05?-1:0}
+  var sg=function(v){return (v>0?'+':'−')+fmtN(Math.abs(Math.round(v*100)/100))};
+  return [Math.abs(dk)<.01?sg(dr)+' '+plural(Math.abs(Math.round(dr)),'повтор','повтора','повторов').replace(/^\S+\s/,''):sg(dk)+' кг',up>0?'s-u':up<0&&!soft?'s-d':'']}
+setBarsHtml=A.safe(setBarsHtml,function(x,soft){
+  var pv=x.prev?x.prev.sets:[],n=x.rows.length,bare=x.rows.every(function(r){return !(r.kg>0)});
+  var S1=x.rows.map(function(r){var lr=parseLR(r.note),reps=lr?lr[0]===lr[1]?fmtN(+lr[0]):lr[0]+'/'+lr[1]:fmtN(r.reps);return bare?[reps,'']:[fmtN(r.kg),reps]}),
+    em=Math.max.apply(null,S1.map(function(q){return (q[0]+q[1]).replace(/[,\/]/g,'').length*.76+((q[0]+q[1]).match(/[,\/]/g)||[]).length*.4+(bare?2.2:1.5)})), // how wide the longest set is, in letters: one size for them all
+    pair=n%3===1&&n>1?4:n%3===2?2:0; // whole rows only: 4 stand two by two, 5 as three and two
+  return '<div class="xs" style="--em:'+em.toFixed(2)+'">'+S1.map(function(q,i){var d=setDiff(x,x.rows[i],pv[i],soft);
+    return '<span class="'+d[1]+'" style="grid-column:span '+(n===1?6:i>=n-pair?3:2)+'"><b class="a-num">'+q[0]+(bare?'<u>раз</u>':'<i>×</i>'+q[1])+'</b>'+(d[0]?'<s>'+d[0]+'</s>':'')+'</span>'}).join('')+'</div>'});
+/* the strength line at the foot of a card: old on the left, now is the bright point */
+A.spark=function(v,c){
+  var W=150,H=40,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),g=mx-mn,u='sp'+(++svgN),P=v.map(function(y,i){return [4+i*(W-14)/(v.length-1),g?H-8-(y-mn)/g*(H-16):H/2]}),z=P[P.length-1],d=smoothD(P);
+  return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs><linearGradient id="'+u+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="0"><stop offset="0" stop-color="'+c+'" stop-opacity=".15"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><path d="'+d+'" fill="none" stroke="url(#'+u+')" stroke-width="8" stroke-linecap="round" opacity=".14"/><path d="'+d+'" fill="none" stroke="url(#'+u+')" stroke-width="2.6" stroke-linecap="round"/><circle cx="'+z[0].toFixed(1)+'" cy="'+z[1].toFixed(1)+'" r="8" fill="'+c+'" opacity=".22"/><circle cx="'+z[0].toFixed(1)+'" cy="'+z[1].toFixed(1)+'" r="3.8" fill="#fff"/></svg>'};
 trendHtml=A.safe(trendHtml,function(x){
-  var v=x.trend;if(v.length<2)return '';var a=v[0],b=v[v.length-1],t,since=x.trendFrom?'с '+fmtShort(x.trendFrom):'';
-  if(x.counter||!x.cur.e1){var d=b-a;t=d?(d>0?'+':'−')+plural(Math.abs(d),'повтор','повтора','повторов'):'ровно'}else{var pc=a?Math.round((b-a)/a*100):0;t=pc?'сила '+(pc>0?'+':'−')+Math.abs(pc)+'%':'ровно'}
-  return '<div class="tr2">'+A.spark(v,0,b>a?'var(--a-volt)':b<a?'var(--a-org)':'var(--a-tx2)')+'<span class="'+(b>a?'c-volt':b<a?'c-org':'')+'">'+t+'</span><small>'+since+'</small></div>'});
+  var v=x.trend;if(v.length<2)return '';
+  var a=v[0],b=v[v.length-1],rep=x.counter||!x.cur.e1,q=rep?b-a:a?Math.round((b-a)/a*100):0,c=q>0?'var(--a-volt)':q<0?'var(--a-org)':'#C9C9CF';
+  return '<div class="tr2"><div><span>'+(rep?'Повторы ':'Сила ')+'<b class="'+(q>0?'c-volt':q<0?'c-org':'')+'">'+(q?(q>0?'+':'−')+fmtN(Math.abs(q))+(rep?'':'%'):rep?'те же':'прежняя')+'</b></span>'+(x.trendFrom?'<small>'+(+x.trendFrom.slice(8)===2?'со ':'с ')+esc(fmtDay(x.trendFrom))+'</small>':'')+'</div>'+A.spark(v,c)+'</div>'});
+/* one exercise of a past workout: what it is, how it went against last time, every set, where the strength is going */
+A.exCard=function(x,soft){
+  var th=A.wo&&A.wo.th?A.wo.th({img:libFor(x.name).img}):'',r=x.rows[x.rows.length-1],nt=[];
+  if(x.prev)nt.push('Сравнение '+(+x.prev.date.slice(8)===2?'со ':'с ')+fmtDay(x.prev.date));if(x.counter&&x.rows.some(function(q){return q.kg>0}))nt.push('Кг это противовес');if(num(r.rir)===0)nt.push('Последний до отказа');
+  return card('xc','<div class="xc-h">'+th+'<div><b>'+esc(short(x.name))+'</b><span class="'+(x.st.k==='up'?'c-volt':x.st.k==='down'&&!soft?'c-org':'')+'">'+esc(x.pr?soft?capFirst(x.st.t)+', рекорд':'Рекорд: '+x.st.t:capFirst(x.st.t)).replace(/ с (?=\d)/,' с\u00a0').replace(/ кг/,'\u00a0кг')+'</span></div></div>'+(nt.length?'<p class="xc-n">'+nt.map(esc).join('. ')+'</p>':'')+setBarsHtml(x,soft)+trendHtml(x))};
 
 renderHist=A.safe(renderHist,function(){
   var all=workoutsList(),w=null,i;for(i=0;i<all.length;i++)if(all[i].key===S.hist.key)w=all[i];if(!w){S.view='home';return render()}
@@ -9763,24 +9815,25 @@ renderHist=A.safe(renderHist,function(){
   h+=card('','<div class="a-cap">Против прошлого раза</div><div class="a-say '+(c.up>=n/2?'c-volt':'')+'">'+(c.up?plural(c.up,'упражнение','упражнения','упражнений')+' из '+n+' в плюсе':'В этот раз без прибавки')+'</div>'+A.mix(c)+(st.prs||feel?'<div class="a-foot">'+(feel?'<span>После: '+esc(feel.charAt(0).toLowerCase()+feel.slice(1).replace(/ — /g,', '))+'</span>':'')+(st.prs?'<b class="c-volt">'+plural(st.prs,'рекорд','рекорда','рекордов')+'</b>':'')+'</div>':''));
   var rv=aiGet('review',w.date,w.workout)||aiGet('review',w.date);
   if(rv)h+=card('','<div class="a-cap">Разбор тренера</div>'+aiFolded(rv));else if(S.lastDone&&S.lastDone.date===w.date&&aiOn())h+='<div id="ai-review">'+aiReviewHtml()+'</div>';
-  h+='<div class="a-sec" style="margin:18px 0 0"><h2 class="a-h2">Упражнения</h2></div>'+(st.list.some(function(x){return x.prev})?'<div class="hb-lg" style="margin:-4px 0 2px"><span><i></i>этот раз</span><span><i class="ln" style="border-top-style:solid"></i>прошлый</span></div>':'');
-  h+=st.list.map(function(x){return card('xc','<div class="xc-h"><div><b>'+esc(short(x.name))+'</b><span class="'+(x.st.k==='up'?'c-volt':x.st.k==='down'?'c-org':'')+'">'+esc(x.pr?'Рекорд: '+x.st.t:capFirst(x.st.t))+'</span></div>'+trendHtml(x)+'</div>'+setBarsHtml(x)+(x.prev?'<p class="a-tiny" style="margin:14px 0 0">'+esc(capFirst(fmtDay(x.prev.date)))+' было '+esc(setsStr(x.prev.sets))+(x.counter?', противовес':'')+'</p>':''))}).join('');
+  var md=sessMode(w.date,w.workout),soft=md==='light'||md==='deload'; // on a light day less is the plan, not a loss
+  h+='<div class="a-sec" style="margin:18px 0 0"><h2 class="a-h2">Упражнения</h2></div>'+st.list.map(function(x){return A.exCard(x,soft)}).join('');
   var ch=all.slice().reverse(),ix=ch.indexOf(w),end=Math.min(ch.length,Math.max(ix+3,7)),nb=innerWidth<380?5:innerWidth<420?6:7,win=ch.slice(Math.max(0,Math.min(end-nb,ix)),Math.max(0,Math.min(end-nb,ix))+nb);
   if(win.length>1){var mx=Math.max.apply(null,win.map(function(x){return wkStats(x).ton}))||1;
-    h+=card('','<div class="a-cap">Тоннаж по тренировкам</div><div class="tb gob" style="grid-template-columns:repeat('+win.length+',minmax(0,1fr))">'+win.map(function(x){var t=wkStats(x).ton;return '<button class="'+(x===w?'on':'')+'" data-act="hist-go" data-key="'+esc(x.key)+'"><b>'+fmtT(t)+'</b><i style="--v:'+Math.max(.06,t/mx).toFixed(3)+'"></i><small>'+esc(dayLetter(x.name))+'<br>'+fmtShort(x.date)+'</small></button>'}).join('')+'</div>')}
+    h+=card('','<div class="a-cap">Тоннаж по тренировкам</div><div class="tb tb-w" style="grid-template-columns:repeat('+win.length+',minmax(0,1fr))">'+win.map(function(x){var t=wkStats(x).ton;return '<button class="'+(x===w?'on':'')+'" data-act="hist-go" data-key="'+esc(x.key)+'" aria-label="День '+esc(dayLetter(x.name))+', '+esc(fmtDay(x.date))+', '+fmtT(t)+' т"><b>'+fmtT(t)+'</b>'+A.xt(1,x===w?'var(--a-volt)':'rgba(255,255,255,.34)','','--h:'+Math.max(.06,t/mx).toFixed(3))+'<small>'+esc(dayLetter(x.name))+'<br>'+(+x.date.slice(8))+'</small></button>'}).join('')+'</div>')}
   var hr=(S.boot.health||[]).filter(function(x){return x.date===w.date})[0];
-  if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var B=(S.boot.health||[]).filter(function(x){return x.date<w.date});h+=card('','<div class="a-cap">Каким ты был утром</div>'+recRow(function(k){return hr[k]},function(k){var t=stat(B,k);return t&&t.n>=5?t:null}))}
+  if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var B=(S.boot.health||[]).filter(function(x){return x.date<w.date});var q=A.batsOf(function(k){return hr[k]},function(k){var t=stat(B,k);return t&&t.n>=5?t:null});h+=card('rv '+q.c,'<div class="rv-h"><span class="a-cap">Утро этого дня</span><b>'+q.say+'</b></div>'+A.bats(q.q))}
   $('#app').innerHTML=h+'</div></div></div></div>'});
 
 renderWeek=A.safe(renderWeek,function(){
   var ws=S.week.ws,wd=weekData(ws),WDK=['воскресенью','понедельнику','вторнику','среде','четвергу','пятнице','субботе'],plan=planPerWeek(),t=todayISO(),cur=ws>=weekStart(t),pw=weekData(isoAdd(ws,-7),cur?isoAdd(t,-7):null),n=wd.list.length,dT=pw.ton&&wd.ton?Math.round((wd.ton-pw.ton)/pw.ton*100):null,c=wd.cnt;
   var h='<div class="screen past">'+top('week-back',cur?'Эта неделя':'Неделя',esc(weekRange(ws)),'<div class="p-nav"><button class="a-ic" data-act="week-nav" data-d="-7" aria-label="Прошлая неделя">'+I.back+'</button><button class="a-ic" data-act="week-nav" data-d="7" aria-label="Следующая неделя"'+(cur?' disabled':'')+'>'+I.fwd+'</button></div>')+'<div class="scroll" id="week-scroll"><div class="pad"><div class="td-list" style="margin-top:4px">';
   h+=card('','<div class="a-say '+(n>=plan?'c-volt':'')+'" style="margin:0">'+(n>=plan?'План недели сделан':n?plural(n,'тренировка','тренировки','тренировок')+' из '+plan:'Тренировок '+(cur?'пока ':'')+'не было')+'</div>'+(wd.ton?'<div class="gl-n"><b class="a-num a-44">'+A.n('wk'+ws,Math.round(wd.ton/100)/10,1)+'</b><span>тонн'+(cur?(pw.ton?'<br>к '+WDK[dObj(t).getDay()]+' прошлой недели было '+fmtT(pw.ton)+'\u00a0т':''):dT!=null?'<br>'+(Math.abs(dT)<3?'как неделей раньше':'на '+Math.abs(dT)+'% '+(dT>0?'больше':'меньше')+', чем неделей раньше'):'')+'</span></div>':'')+A.days(wd,true)+
-    (n?'<div class="rc3"><div><s>Подходов</s><b class="a-num">'+wd.sets+'</b></div><div><s>В плюсе</s><b class="a-num">'+c.up+'</b></div><div><s>Рекордов</s><b class="a-num">'+wd.prs+'</b></div></div>':''));
+    (n?'<div class="rc3"><div><s>Подходов</s><b class="a-num">'+wd.sets+'</b></div>'+(c.up+c.down+c['new']?'<div><s>В плюсе</s><b class="a-num">'+c.up+'</b></div>':'<div><s>Тренировок</s><b class="a-num">'+n+'</b></div>')+'<div><s>Рекордов</s><b class="a-num">'+wd.prs+'</b></div></div>':''));
   var ai=weekAi(ws);if(ai)h+=card('','<div class="a-cap">Тренер о неделе</div>'+aiFolded(ai));else if(cur&&S.aiBusy.week)h+=card('','<div class="a-cap">Тренер о неделе</div>'+A.wait('Собираю итоги'));
-  if(n&&wd.movers.length)h+=card('','<div class="a-cap">Что выросло</div>'+A.mix(c)+'<div class="a-list" style="margin-top:8px">'+wd.movers.slice(0,6).map(function(m){return '<div class="a-row"><span class="a-row-t">'+esc(short(m.name))+'<small class="c-volt">'+esc(capFirst(m.t))+(m.pr?', рекорд':'')+'</small></span></div>'}).join('')+'</div>');
-  if(n){var gs=Object.keys(wd.groups).sort(function(a,b){return wd.groups[b]-wd.groups[a]}),gm=Math.max.apply(null,gs.map(function(g){return Math.max(wd.groups[g],pw.groups[g]||0)}).concat([1]));
-    h+=card('','<div class="a-cap">Подходов на мышцы</div>'+(cur&&gs.some(function(g){return pw.groups[g]&&pw.groups[g]!==wd.groups[g]})?'<p class="a-tiny" style="margin:6px 0 0">«Было»: к '+WDK[dObj(t).getDay()]+' прошлой недели</p>':'')+'<div class="a-list mus" style="margin-top:4px">'+gs.map(function(g){var v=wd.groups[g],p=pw.groups[g];return '<div class="a-row"><span class="a-row-t">'+esc(g)+'<span class="a-bar" style="margin-top:9px"><i style="--v:'+Math.round(v/gm*100)+'%"></i></span></span><span class="a-row-v a-num a-19">'+v+(p&&p!==v?'<small>было '+p+'</small>':'')+'</span></div>'}).join('')+'</div>')}
+  if(n&&wd.movers.length)h+=card('','<div class="a-cap">Что выросло</div>'+A.mix(c)+'<div class="a-list" style="margin-top:8px">'+wd.movers.slice(0,6).map(function(m){return '<div class="a-row ex">'+(A.wo&&A.wo.th?A.wo.th({img:libFor(m.name).img}):'')+'<span class="a-row-t">'+esc(short(m.name))+'<small class="c-volt">'+esc((m.pr?'Рекорд: '+m.t:capFirst(m.t)))+'</small></span></div>'}).join('')+'</div>');
+  if(n){var mv=muscleVol(ws,cur?t:wd.we).v,mp=pw.list.length?muscleVol(isoAdd(ws,-7),cur?isoAdd(t,-7):isoAdd(ws,-1)).v:null,full=n>=plan;
+    h+=card('mus-card','<div class="a-cap">Подходов на мышцы</div>'+(mp&&cur?'<p class="a-tiny" style="margin:6px 0 0">«Было»: к '+WDK[dObj(t).getDay()]+' прошлой недели</p>':'')+'<div class="a-list mus" style="margin-top:4px">'+MM.map(function(g,i){var x=Math.round(mv[i]*2)/2,p=mp?Math.round(mp[i]*2)/2:null,ok=x>=mmLo(i)||!full; // a week still going is not «too little» yet
+      return '<div class="a-row" style="--c:'+(ok?'var(--a-volt)':'var(--a-org)')+'"><span class="a-row-t">'+A.MS[i]+A.setRow(x,mmLo(i),mmHi(i))+'</span><span class="a-row-v a-num a-19'+(ok?x?'':' c-3':' c-org')+'">'+fmtN(x)+'<small>'+(p!=null&&p!==x?'было '+fmtN(p):x%1?'подхода':plural(x,'подход','подхода','подходов').replace(/^\S+\s/,''))+'</small></span></div>'}).join('')+'</div>')}
   var H=S.boot.health||[],WH=H.filter(function(x){return x.date>=ws&&x.date<=wd.we}),N=(S.boot.nutrition||[]).filter(function(x){return x.date>=ws&&x.date<=wd.we&&x.kcal!=null});
   var bars=function(get,goal,f){var V=[0,1,2,3,4,5,6].map(function(i){return get(isoAdd(ws,i))}),mx=Math.max.apply(null,V.map(function(v){return v?v[0]:0}).concat([goal*1.12]));
     return '<div class="gb"><u style="bottom:calc(26px + '+(goal/mx*100).toFixed(1)+'*(100% - 26px)/100)"></u>'+V.map(function(v,i){return '<span><i style="height:'+(v?Math.max(4,v[0]/mx*100).toFixed(0):0)+'%;--c:'+(v?v[1]:'none')+'"></i><b>'+(v?f(v[0]):'')+'</b><small>'+WD2[(i+1)%7]+'</small></span>'}).join('')+'</div>'};
@@ -9790,7 +9843,8 @@ renderWeek=A.safe(renderWeek,function(){
       (G?bars(function(d){var r=N.filter(function(x){return x.date===d})[0];return r?[r.kcal,d===t?'#8A8A93':r.kcal>G*1.05?'var(--a-org)':'var(--a-volt)']:null},G,function(v){return fmtN(Math.round(v/100)/10)})+'<p class="a-tiny" style="margin:8px 0 0">Тысячи ккал по дням, линия это цель'+(cur&&N.some(function(x){return x.date===t})?'. Серый: день ещё идёт':'')+'</p>':''));
     var wt=N.filter(function(x){return x.weight!=null});if(wt.length)h=h.replace(/<\/div>$/,'<div class="a-foot"><span>Вес</span><b>'+(wt.length>1?fmtN(wt[0].weight)+' → ':'')+fmtN(wt[wt.length-1].weight)+' кг</b></div></div>')}
   if(WH.length){var B=H.filter(function(x){return x.date<ws}).slice(-21),nd=sleepNeed(recovery());
-    h+=card('','<div class="a-cap">Сон и восстановление</div>'+recRow(function(k){var t=stat(WH,k);return t?t.m:null},function(k){var t=stat(B,k);return t&&t.n>=5?t:null})+bars(function(d){var r=H.filter(function(x){return x.date===d})[0];return r&&r.sleep!=null?[r.sleep,r.sleep>=nd-.05?'var(--a-volt)':r.sleep>=6?'var(--a-blue)':'var(--a-org)']:null},nd,function(v){return A.hm(v)})+'<p class="a-tiny" style="margin:8px 0 0">Часы сна по дням, линия это цель</p>')}
+    var q=A.batsOf(function(k){var t=stat(WH,k);return t?t.m:null},function(k){var t=stat(B,k);return t&&t.n>=5?t:null}),NT=[0,1,2,3,4,5,6].map(function(i){var d=isoAdd(ws,i),r=WH.filter(function(x){return x.date===d})[0];return {date:d,sleep:r&&r.sleep!=null?r.sleep:null}}),nn=NT.filter(function(x){return x.sleep!=null}).length,db=Math.max(0,NT.reduce(function(a,x){return x.sleep==null?a:a+nd-x.sleep},0));
+    h+=card('rv '+q.c,'<div class="rv-h"><span class="a-cap">Сон и восстановление</span><b>'+q.say+'</b></div><p class="rv-y">В среднем за '+plural(nn||WH.length,'ночь','ночи','ночей')+'.</p>'+A.bats(q.q)+(nn>1?'<div class="a-say" style="margin-top:20px">'+(db<.1?'За неделю ты выспался':'За неделю недоспал <span class="c-org">'+fmtHM(db).replace(/ /g,'\u00a0')+'</span>')+'</div>'+A.debt(NT,nd,cur?dayDiff(t,ws):-1)+'<div class="hb-lg"><span><i class="go"></i>цель '+fmtHM(nd)+'</span></div>':''))}
   if(!n&&!N.length&&!WH.length)h+=card('','<p class="a-note" style="margin:0">За эту неделю пока нет данных.</p>');
   $('#app').innerHTML=h+'</div></div></div></div>'});
 })()}catch(e){skinFail(e,'15-past')}
@@ -9905,8 +9959,8 @@ A.RING+='Xje9amaDV0KKY5toSlaj6a0DOfc0hCtEAHjWM5YM3dK34wga5ArAl/xHHuLhaWAQHP03TAM
 
 /* 18-recovery.js */
 /* Recovery on «Сегодня» and «Сон»: is everything all right, in one row. Three batteries, a full green one is good; the pulse is turned round, for it less is better. */
-A.recThree=function(rec){
-  var need=sleepNeed(rec),sl=rec.night!=null?rec.night:(rec.t.sleep?rec.t.sleep.m:null),d=sl==null?0:sl-need;
+A.recThree=function(rec,need0){
+  var need=need0||sleepNeed(rec),sl=rec.night!=null?rec.night:(rec.t.sleep?rec.t.sleep.m:null),d=sl==null?0:sl-need;
   // how good it is, 0…1: his norm begins at .6 and is full from «лучше нормы» on; for the pulse less is better
   var lvl=function(z){return Math.max(.1,Math.min(1,z>=-.75?.7+(z+.75)*.24:z>=-2?.4+(z+2)*.2:.4+(z+2)*.2))};
   var o=[{n:'Сон',v:sl==null?null:A.hm(sl),tone:sl==null?'none':normTone(sl,{m:need,sd:.6},true),z:d/.6}];
@@ -9946,10 +10000,15 @@ A.recWhy=function(rec){
   else if(hr)y=act?'Похоже, ты устал.':'Сна хватило. Похоже, ты устал.';
   else y=debt||'Последние 3\u00a0дня ты спал меньше обычного.';
   return act?y+' '+act:y};
+A.bats=function(q){return '<div class="rv-g">'+q.map(function(x){
+    return '<div class="'+x.c+'"><span class="n">'+x.n+'<b class="a-num">'+(x.v==null?'':x.v)+'</b></span><span class="rv-bat" style="--k:'+Math.round(x.k*100)+'%"><i></i></span><em>'+x.w+'</em></div>'}).join('')+'</div>'};
+/* the same three batteries for a past morning or a whole week: get(k) the value, base(k) his norm then */
+A.batsOf=function(get,base){var s=get('sleep'),r={night:s,t:{},b:{hrv:base('hrv'),rhr:base('rhr')}};['hrv','rhr'].forEach(function(k){var v=get(k);if(v!=null)r.t[k]={m:v}});
+  var q=A.recThree(r,sleepNeed(recovery())),bad=q.filter(function(x){return x.c==='low'}).length,mild=q.filter(function(x){return x.c==='mild'}).length;
+  return {q:q,say:bad>1?'Тело не отдохнуло':bad?{'Сон':'Не хватило сна','HRV':'HRV ниже нормы','Пульс':'Пульс выше нормы'}[q.filter(function(x){return x.c==='low'})[0].n]:mild?'Почти в норме':'Всё в порядке',c:bad?'bad':mild?'mild':'ok'}};
 A.recCard=function(rec,more,why){
   var s=A.recSay(rec),q=A.recThree(rec),y=A.recWhy(rec);
-  return '<div class="a-card rv '+(s[1]?s[1]==='c-org'?'bad':'mild':'ok')+'"><div class="rv-h"><span class="a-cap">Восстановление'+(why?A.q:'')+'</span><b>'+esc(s[0])+'</b></div>'+(y?'<p class="rv-y">'+y+'</p>':'')+(why?A.qb(why):'')+'<div class="rv-g">'+q.map(function(x){
-    return '<div class="'+x.c+'"><span class="n">'+x.n+'<b class="a-num">'+(x.v==null?'':x.v)+'</b></span><span class="rv-bat" style="--k:'+Math.round(x.k*100)+'%"><i></i></span><em>'+x.w+'</em></div>'}).join('')+'</div>'+more+'</div>'};
+  return '<div class="a-card rv '+(s[1]?s[1]==='c-org'?'bad':'mild':'ok')+'"><div class="rv-h"><span class="a-cap">Восстановление'+(why?A.q:'')+'</span><b>'+esc(s[0])+'</b></div>'+(y?'<p class="rv-y">'+y+'</p>':'')+(why?A.qb(why):'')+A.bats(q)+more+'</div>'};
 var recClassic=recoveryCardHtml;
 recoveryCardHtml=A.safe(recClassic,function(rec,full){
   if(full)return A.recFull(rec);
