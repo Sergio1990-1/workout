@@ -3905,10 +3905,13 @@ function plRowsHtml(rows){
    checked from the data: steps from Health (today the app's reading, earlier days «Шаги», else «Apple Health»), alcohol from the
    evening marks, protein and calories from «Питание», sleep from the next morning, the workout from the log.
    Custom tasks are ticked by hand and kept on this phone. */
-function tasksFor(date){var it=(S.boot&&S.boot.ai&&S.boot.ai.items)||[],r=null;
+/* The coach's tasks of a day. Protein and calories are left out: the ring above counts them to the day's own goal, and the coach's number was another one.
+   `all`: with them, for the report to the coach */
+function tasksFor(date,all){var it=(S.boot&&S.boot.ai&&S.boot.ai.items)||[],r=null;
   it.forEach(function(x){if(x.date===date&&(x.type==='day'||x.type==='plan')&&x.data&&Array.isArray(x.data.tasks)&&x.data.tasks.length)r=x});if(!r)return null;
   // a workout put off to another day is not a task of the day it left
-  return TRAIN_SHIFT[date]===0?r.data.tasks.filter(function(x){return x.kind!=='workout'}):r.data.tasks}
+  var T=r.data.tasks.filter(function(x){return !(TRAIN_SHIFT[date]===0&&x.kind==='workout')&&(all||x.kind!=='protein'&&x.kind!=='kcal_max')});
+  return all||T.length?T:null}
 function mealSum(date,k){var s=0,n=0;(S.boot.meals||[]).forEach(function(m){if(m.date===date&&m[k]!=null){s+=m[k];n++}});return n?s:null}
 function nbspNum(s){return String(s).replace(/(\d) (\d{3})/g,'$1\u00a0$2')} // 8 000 never breaks across lines
 function hhmm(ms){var d=new Date(ms);return d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
@@ -3961,7 +3964,7 @@ function tkToggle(i){
 }
 /* the last three days' results for the coach, newest first: he sees what worked, what was easy and what kept failing */
 function tkDone(){var out=[];
-  [1,2,3].forEach(function(k){var d=isoAdd(todayISO(),-k),T=tasksFor(d);if(!T)return;
+  [1,2,3].forEach(function(k){var d=isoAdd(todayISO(),-k),T=tasksFor(d,true);if(!T)return;
     T.forEach(function(x,i){var s=tkState(x,d,i);out.push({date:d,text:x.text,ok:s.st==='ok'?true:s.st==='fail'?false:null,note:s.note||''})})});
   return out.length?out:null}
 /* Each task is a tile like an iPhone widget: what it is, one big number, and its progress ring. Before there is data
