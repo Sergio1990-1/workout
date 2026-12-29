@@ -1376,6 +1376,7 @@ body.resting .wu-bottom{padding-bottom:calc(var(--sb) + 92px)}
 .skin-a .a-num{font-family:var(--d);font-weight:700;letter-spacing:-.045em;word-spacing:var(--a-ws);line-height:1;white-space:nowrap}
 .skin-a .a-num small,.skin-a .a-num u{word-spacing:0}
 .skin-a .a-num small{font-family:var(--f);font-size:15px;font-weight:600;letter-spacing:0;color:var(--a-tx2);margin-left:5px}
+.nw{white-space:nowrap}
 .a-56{font-size:56px}.a-44{font-size:44px}.a-34{font-size:34px}.a-28{font-size:28px}.a-22{font-size:22px}.a-19{font-size:19px}.a-17{font-size:17px}.a-15{font-size:15px}.a-13{font-size:13px}
 .a-h1{word-spacing:var(--a-ws);font-family:var(--d);font-size:28px;font-weight:700;letter-spacing:-.045em;line-height:1.1;margin:0;color:var(--a-tx)}
 .a-h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
@@ -1999,25 +2000,27 @@ button.st{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 .rh-p u{position:absolute;left:0;right:0;height:1px;background:var(--a-line)}
 .rh-p u.t{height:0;background:none;border-top:1.5px dashed rgba(255,255,255,.55);z-index:2}
 .rh-p>span{position:relative}
-.rh-p i{position:absolute;left:50%;width:min(15px,72%);transform:translateX(-50%);border-radius:6px;--c:var(--a-blue);background:linear-gradient(color-mix(in srgb,var(--c) 14%,#090A0D),color-mix(in srgb,var(--c) 48%,#090A0D));box-shadow:inset 0 0 0 1.8px var(--c),0 0 10px -4px var(--c)}
+.rh-p i{position:absolute;left:50%;width:min(15px,72%);transform:translateX(-50%);border-radius:6px;--c:var(--a-org);background:linear-gradient(color-mix(in srgb,var(--c) 14%,#090A0D),color-mix(in srgb,var(--c) 48%,#090A0D));box-shadow:inset 0 0 0 1.8px var(--c),0 0 10px -4px var(--c)}
 .rh-p i.ok{--c:var(--a-volt)}
 .rh-p .on i{box-shadow:inset 0 0 0 1.8px var(--c),0 0 16px -1px var(--c)}
 .hrs{height:130px}
 .rh-x{display:flex;justify-content:space-between;margin-top:8px;padding-left:44px;font-size:13px;color:var(--a-tx3)}.hrs+.rh-x{padding-left:0}
-.hb-lg i.bl{background:#7AA7FF}.hb-lg i.ln{width:14px;height:0;border-top:2px dashed rgba(255,255,255,.6);background:none;border-radius:0;vertical-align:middle}
+.hb-lg i.bl{background:var(--a-org)}.hb-lg i.ln{width:14px;height:0;border-top:2px dashed rgba(255,255,255,.6);background:none;border-radius:0;vertical-align:middle}
 .rc3.two{grid-template-columns:1fr 1fr}
 /* alcohol, habits */
 .al-r .gl{width:30px;flex:none;display:grid;place-items:center}.al-r .gl svg{width:26px;height:34px}
 .al-r.thin{opacity:.62}
-.al-n{display:flex;align-items:center;gap:14px;margin-top:16px}.al-n b{font-size:52px;color:var(--a-volt)}.al-n small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--a-tx3)}.al-n span{font-size:17px;font-weight:600;line-height:1.25;color:var(--a-tx)}.al-r .a-row-v u:first-child{margin:0 6px 0 0}
+.al-n{display:flex;align-items:center;gap:14px;margin-top:16px}.al-n b{font-size:52px;color:var(--a-volt)}.al-n.no b{color:var(--a-tx)}.al-n small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--a-tx3)}.al-n span{font-size:17px;font-weight:600;line-height:1.25;color:var(--a-tx)}.al-r .a-row-v u:first-child{margin:0 6px 0 0}
 .ev-all{margin-top:18px}
 .evs{display:flex;flex-direction:row-reverse;gap:0;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
-.evs::-webkit-scrollbar{display:none}.evs{-webkit-mask:linear-gradient(90deg,transparent,#000 26px);mask:linear-gradient(90deg,transparent,#000 26px)}
+.evs::-webkit-scrollbar{display:none}.evs{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.6),#000 26px);mask:linear-gradient(90deg,rgba(0,0,0,.6),#000 26px)}
 @media (max-width:379px){.st .a-28{font-size:23px}}
-.ev{flex:1 0 44px;padding:6px 0 8px;border-radius:14px;font-size:13px;font-weight:600;color:var(--a-tx3);text-align:center}
+/* the leftmost evening is cut in half: the row goes on */
+.ev{flex:none;width:max(44px,calc(100%/7.5));padding:6px 0 8px;border-radius:14px;font-size:13px;font-weight:600;color:var(--a-tx3);text-align:center}
 .ev .tp{display:flex;align-items:flex-end;justify-content:center;height:40px}
 .ev i{width:14px;border-radius:5px;background:var(--a-org)}.ev i.ok{height:5px;background:var(--a-volt)}.ev i.no{height:5px;background:var(--a-g3)}
 .ev .mo{display:block;width:14px;height:14px;margin:8px auto 7px;border-radius:50%;background:var(--c,transparent);box-shadow:inset 0 0 0 2px var(--c,var(--a-g3))}
+@media (max-width:419px){.ev{width:max(44px,calc(100%/6.5))}}
 .ev.sel{background:var(--a-g2);color:var(--a-tx)}
 .ev-d{margin:10px 0 0;min-height:44px}.ev-d b{color:var(--a-tx);font-weight:700}
 /* evening habits: a tile each, a small sun with its sign, what it does to the sleep */
@@ -2453,7 +2456,7 @@ html.a-dry .fx-full.fx-water,html.a-gone .fx-full.fx-record{visibility:hidden!im
 
 /* how many more could you do */
 .wo-rir{display:flex;align-items:center;gap:12px;padding:6px var(--a-pad) 2px;font-size:15px;font-weight:600;color:var(--a-tx2)}
-.wo-rir>span{flex:1;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--a-tx)}
+.wo-rir>span{flex:1;font-size:17px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--a-tx)} /* two lines beside the buttons, no higher than they are */
 .skin-a .chips5{display:flex;gap:6px;flex:none}
 .skin-a .chips5 button{width:44px;height:44px;border-radius:50%;font-family:var(--d);word-spacing:var(--a-ws,.16em);font-size:16px;font-weight:700;letter-spacing:-.04em;background:var(--a-g2);color:var(--a-tx);box-shadow:inset 0 1px 0 var(--a-edge);transition:transform var(--a-t2) var(--a-spring),background .2s}
 .skin-a .chips5 button:active{transform:scale(.92)}
@@ -2601,7 +2604,7 @@ body.resting .page.src .wo-rir.in-page{display:none}
 html.a-plain #rest{display:flex!important}
 @media (max-height:780px){.wo.r-on:not(.fin) #wo-where,.wo.r-on:not(.fin) #wo-ex:is(.mid,.long)+span{display:none}.wo.r-on:not(.fin) #wo-ex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.wo.r-on:not(.fin) #wo-ex.one{font-size:15.5px}.wo.r-on:not(.fin) #wo-ex.long{font-size:16px}.wo.r-on:not(.fin) #wo-ex.xl{font-size:14.5px;letter-spacing:-.02em}.wo.r-on:not(.fin) .wo-name,.wo.r-on:not(.fin) .wo-segs.wo-segs{display:none}.skin-a .wo.r-on{--clock:clamp(150px,min(calc(100dvh - var(--a-sat) - var(--a-sab) - 370px),calc(100vw - 20px)),400px)}.skin-a .wo.r-on.uni{--clock:clamp(150px,min(calc(100dvh - var(--a-sat) - var(--a-sab) - 426px),calc(100vw - 20px)),400px)}}
 @media (max-height:700px){.wo-name{height:50px;font-size:20px}.wo-name.long{font-size:17px}.wo-name button{min-height:44px}.wo-name span{-webkit-line-clamp:2}.wo-bar{height:46px}.skin-a .segs.wo-segs{height:38px}.wo-heart{inset:-2px 0}}
-@media (max-width:389px){.wo-pen{display:none}}
+@media (max-width:389px){.wo-pen{display:none}.wo-rir{gap:8px}.wo-rir>span{font-size:14px}.skin-a .wo-rir:not(.wo-was) .chips5{gap:4px}}
 @media (max-width:374px){.wo:not(.r-on) .wo-v.ask .wo-fit i,.skin-a.ui-glass .wo:not(.r-on) .wo-card .wo-v.ask input.num.num{font-size:25px}.wo.r-on .wo-v.ask .wo-fit i,.skin-a.ui-glass .wo.r-on .wo-card .wo-v.ask input.num.num{font-size:14px}.wo-row{padding:0 4px}.wo-row-b{gap:5px}.wo-row-b b,.wo-row.done.cur .wo-row-b b{font-size:16px}.wo-row-b em{padding-right:7px;font-size:14px}.wo.r-on .wo-card.set-row{padding-left:6px;padding-right:6px}.skin-a .wo-was .chips5 button{width:46px}.wo-cap{font-size:14px}.wo-15{width:60px}.skin-a .wo-go{font-size:17px}.wo-pm{width:58px}.wo-fit i,.skin-a.ui-glass .wo-card input.num.num{font-size:38px}.wo-lr .wo-pm{width:48px}}
 @media (max-width:380px) and (max-height:780px){.wo.r-on:not(.fin) #wo-ex:not(:empty)+span{display:none}.wo.r-on.r-on:not(.fin) #wo-ex{font-size:14px}.wo.r-on.r-on:not(.fin) #wo-ex.long{font-size:12.5px;line-height:1.14;-webkit-line-clamp:3}}
 
@@ -2917,7 +2920,7 @@ html.a-plain #rest{display:flex!important}
 .sun.chg,.th-e .fl-b .sun.chg{display:grid;align-content:end;justify-items:center;gap:3px;height:44px;border:0;clip-path:none;opacity:1}
 .sun.chg i,.th-e .fl-b .sun.chg i{position:static;width:30px;height:7px;margin:0;border-radius:4px;background:rgba(255,238,215,.10);box-shadow:none}
 .sun.chg i.on,.th-e .fl-b .sun.chg i.on{background:linear-gradient(90deg,#FFB86A,#FFF1D8 50%,#FFB86A);box-shadow:0 0 9px -1px rgba(255,175,95,.75)}
-.sun.chg.lo i.on{background:linear-gradient(90deg,#FF6A3D,#FFC9B4 50%,#FF6A3D);box-shadow:0 0 9px -1px rgba(255,106,61,.75)}
+.sun.chg.lo i.on,.th-e .fl-b .sun.chg.lo i.on{background:linear-gradient(90deg,#FF6A3D,#FFC9B4 50%,#FF6A3D);box-shadow:0 0 9px -1px rgba(255,106,61,.75)}
 .th-e .fl-b{background:linear-gradient(180deg,rgba(255,238,215,.09),rgba(255,238,215,.045))}
 .mw{position:relative;margin:16px 0 12px}.mw-a,.mw-b{position:absolute;top:0;bottom:0;width:var(--w);left:calc(50% - var(--w)*.88)}.mw-b{left:calc(50% - var(--w)*.12)}.mw-f{position:absolute;inset:0}
 .mw>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.mw>div:not([class]){position:absolute;line-height:1.15;white-space:nowrap;pointer-events:none}.mw>div b{display:block;font-weight:700}.mw>div:not([class]) span{font-weight:600;color:#FF8A62}
@@ -2954,6 +2957,8 @@ html.a-plain #rest{display:flex!important}
 .skin-a.th-e .wo-go{border-radius:34px}
 .skin-a.th-e .wo-bottom[data-lk] .wo-go.wo-go{background:linear-gradient(90deg,rgba(255,170,90,.30) var(--wo-f),transparent var(--wo-f)),#060508}
 .skin-a.th-e .wo .wo-heart,.skin-a.th-e .wu .wo-heart{position:absolute;inset:-190px 0 -34px}
+/* the sky of the rest reaches over the name of the exercise: the name stands on it, the header over both when they scroll away. The id is needed against the rule of 50-workout.css */
+.th-e #wo.r-on:not(.fin)>.wo-name{z-index:2;text-shadow:0 0 14px rgba(6,6,10,.95),0 0 4px rgba(6,6,10,.8)}.th-e #wo.r-on:not(.fin)>.wo-top{z-index:3}
 .th-e .wo-top{text-shadow:0 0 16px rgba(6,6,10,.95),0 0 5px rgba(6,6,10,.8)}
 .th-e :is(.soon,.over) .wo-clock>b{color:#FFE4BC}
 .th-e .wo.r-on:not(.fin,.over) .wo-bottom{margin:0 10px max(var(--a-sab),10px);width:auto;align-items:center;padding:9px;gap:12px;border-radius:39px;background:rgba(14,13,17,.92);box-shadow:inset 0 1px 0 rgba(255,226,190,.26),inset 0 0 0 1px rgba(255,226,190,.06)}
@@ -3450,7 +3455,8 @@ function setsStr(sets){return sets.map(function(s){return (s.kg!=null?fmtN(s.kg)
    Light day (bad sleep / feeling / confirmed recovery signals): no progression attempt, one set fewer, RIR 2–3.
    Weight steps are never guessed: the step from «Справочник упражнений», else the smallest jump between weights
    already used on this machine (the same check the coach's numbers pass). */
-function lastRir(prev){var r=null;prev.sets.forEach(function(s){var v=num(s.rir);if(v!=null)r=v});return r}
+/* a rating of the reserve belongs to its own set: only the one of the last set says how the exercise ended, an earlier one says nothing about the sets after it */
+function lastRir(sets){return sets.length?num(sets[sets.length-1].rir):null}
 function stepOf(ex){var m=/^\s*(\d+(?:[.,]\d+)?)/.exec(String((ex.cat&&ex.cat.step)||''));return m?Number(m[1].replace(',','.')):null}
 function topKg(sets){var k=sets.map(function(s){return s.kg}).filter(function(v){return v!=null});return k.length?Math.max.apply(null,k):null}
 function stalled(ex,beforeIso){return stalledN(ex,beforeIso,2)}
@@ -3472,12 +3478,15 @@ function sessMoved(ex,a,b){ // did session a (after b) make progress?
 /* Was the target of session `sess` met? Targets are not stored, so the rule target (normal day) is recomputed from
    the session before it: every set at the target weight (at most, on a counterweight) with at least the target reps
    (both sides on one-arm work). prog: that target asked for more than the session before did.
-   No data to judge by counts as met, so a gap in the log never flags a stall. */
+   No data to judge by counts as met, so a gap in the log never flags a stall. Fewer sets than planned is not the target met: cut=[done, due].
+   The plan of a past session is not stored, so it is short of the smaller of today's plan and the session before; the total is
+   named only when these two agree (due 0: not known), so that the history never contradicts the result screen. */
 function metInfo(ex,sess,prev){
   var r={met:true,prog:false};
   if(!sess||!prev||!sess.sets||!prev.sets||!sess.sets.length||!prev.sets.length)return r;
   var t=coachTarget(ex,prev,'normal',{quiet:1,before:sess.date});
   if(!t||!t.sets)return r;
+  var plan=t.sets.length,was=prev.sets.length;if(sess.sets.length<Math.min(plan,was)){r.met=false;r.cut=[sess.sets.length,plan===was?plan:0]}
   var sideMin=function(x){var lr=ex.unilateral?parseLR(x.note):null;return lr?Math.min(num(lr[0]),num(lr[1])):x.reps};
   for(var i=0;i<Math.min(t.sets.length,sess.sets.length);i++){
     var q=t.sets[i],a=sess.sets[i],p=prev.sets[Math.min(i,prev.sets.length-1)],lr=ex.unilateral?parseLR(a.note):null,
@@ -3509,7 +3518,7 @@ function isoEx(ex){return (ex.repHi||0)>=15||ISO_RE.test(ex.name||'')}
 /* the goal line of a target that is a floor: «60 кг × 11+ / 11+ / 10+» */
 function goalMin(sets,uni){var same=sets.every(function(q){return q.kg===sets[0].kg});
   var rp=sets.map(function(q){return uni?'Л'+q.left+'+ П'+q.right+'+':q.reps+'+'});
-  return same?(sets[0].kg!=null?fmtN(sets[0].kg)+' кг × ':'')+rp.join(' / '):sets.map(function(q,i){return (q.kg!=null?fmtN(q.kg)+'×':'')+rp[i]}).join(', ')}
+  return same?(sets[0].kg!=null?fmtN(sets[0].kg)+' кг × ':'')+rp.join(' / '):sets.map(function(q,i){return (q.kg!=null?fmtN(q.kg)+'\u00a0×\u00a0':'')+rp[i]}).join(', ')}
 /* opt (internal): {quiet:1} skips the stall advice (used to recompute past targets), {before:iso} the session date */
 function coachTarget(ex,prev,mode,opt){
   if(!prev||!prev.sets.length)return {sets:null,text:'Первый раз — подбери вес так, чтобы в запасе оставалось 2–3 повтора.'};
@@ -3519,9 +3528,10 @@ function coachTarget(ex,prev,mode,opt){
   // A set below the range at a weight heavier than any set that made the range (110×4 in 6–10 after 100×6) is not
   // repeated: it drops to that weight with the reps done at it, or one step lower. Below the range at a weight that
   // did make it in another set (47×11 then 47×9) is just fatigue: normal progression brings that set up.
+  // Planned sets only: a light extra set at the end is not a working weight to go back to.
   var lo=ex.repLo,low=[],noKg=[],stp=stepOf(ex)||inferStep(histWeights(ex));
   if(lo&&!ex.unilateral&&!ex.counter){
-    var okSets=prev.sets.filter(function(s){return s.kg>0&&(s.reps||0)>=lo}),
+    var okSets=prev.sets.slice(0,src.length).filter(function(s){return s.kg>0&&(s.reps||0)>=lo}),
         safe=okSets.length?Math.max.apply(null,okSets.map(function(s){return s.kg})):null,
         safeReps=safe!=null?Math.min.apply(null,okSets.filter(function(s){return s.kg===safe}).map(function(s){return s.reps})):null;
     src.forEach(function(q,k){
@@ -3536,14 +3546,16 @@ function coachTarget(ex,prev,mode,opt){
   if(low.length||noKg.length){var all=low.concat(noKg).sort();
     return {sets:src,goal:goalStr(src),text:'В прошлый раз в '+(all.length===1?all[0]+'-м подходе':'подходах '+all.join(', '))+' вышло меньше '+lo+' повторов — это ниже диапазона '+ex.reps+'. '+
       (low.length?'Сбавь вес до того, с которым диапазон получился.':'Сбавь вес на шаг тренажёра и работай от '+lo+' повторов.')+(mode==='light'?' Лёгкий день: запас 2–3 повтора.':'')}}
-  var w=topKg(prev.sets),same=prev.sets.every(function(x){return x.kg===prev.sets[0].kg}),kgTxt=w!=null&&same?fmtN(w)+' кг':'веса как в прошлый раз';
+  // the weight comes from the planned sets only: a heavier extra set at the end is not the working weight
+  var work=prev.sets.slice(0,src.length),w=topKg(work),same=work.every(function(x){return x.kg===work[0].kg}),kgTxt=w!=null&&same?fmtN(w)+' кг':'веса как в прошлый раз';
   // Light day = one cut: the same weight and reps as the last NORMAL session (prevSession never returns a light one
   // while a normal one exists), RIR 2–3, one set fewer (cutPlan, 3+ set exercises). No weight or rep reduction.
   if(mode==='light')return {sets:src,goal:goalStr(src)+', запас 2–3',text:'Лёгкий день: те же вес и повторы, что в обычную тренировку '+fmtShort(prev.date)+', без попытки прогресса, запас 2–3 повтора (RIR 2–3). Подходов на один меньше, если в плане их 3+.'};
   var quiet=!!(opt&&opt.quiet),before=(opt&&opt.before)||(S.session?S.session.date:todayISO());
   var reps=prev.sets.map(function(s){return ex.unilateral?Math.min.apply(null,[s.reps||0].concat((parseLR(s.note)||[]).map(Number))):(s.reps||0)}),
       rs=reps.slice(0,src.length);
-  var top=!!ex.repHi&&rs.length>0&&rs.every(function(r){return r>=ex.repHi}),rir=lastRir(prev),iso=isoEx(ex),t,goal,min=0,prog=0;
+  // fewer sets than planned say nothing about the rest: no weight step from them
+  var full=rs.length>=src.length,top=!!ex.repHi&&full&&rs.every(function(r){return r>=ex.repHi}),rir=lastRir(prev.sets.slice(0,src.length)),iso=isoEx(ex),t,goal,min=0,prog=0;
   // sets below `cap` (the top of the range, or the over-top mark) gain +1 rep; push gives +2 to sets 2+ below it
   var raise=function(cap,push){var n=0;src.forEach(function(q,k){
     var r=reps[k]!=null?reps[k]:reps[reps.length-1],gap=cap?cap-r:1;if(gap<=0)return;
@@ -3576,7 +3588,7 @@ function coachTarget(ex,prev,mode,opt){
     // Double progression, every set that is below the top gains a rep (push: +2 where it is 2+ below the top).
     // The target is a minimum, not a ceiling.
     var gained=raise(ex.repHi,mode==='push');min=1;prog=1;
-    if(!gained){goal=kgTxt+', как в прошлый раз';t='Все подходы уже на верху диапазона — повтори прошлые цифры.';min=0;prog=0}
+    if(!gained){goal=kgTxt+', как в прошлый раз';t=full?'Все подходы уже на верху диапазона — повтори прошлые цифры.':'В прошлый раз подходов было '+rs.length+', по плану '+src.length+'. Сначала сделай все с теми же цифрами, потом шаг веса.';min=0;prog=0}
     else{goal=goalMin(src,ex.unilateral);
       t=mode==='push'
         ?'Много сил: +1 повтор в каждом подходе ниже '+(ex.repHi||'верха')+' и +2 там, где ты на 2+ ниже верха, вес тот же. Без отказа — запас хотя бы 1 повтор.'
@@ -3598,20 +3610,21 @@ function coachTarget(ex,prev,mode,opt){
 function meanOf(arr,k,minN){var v=arr.map(function(x){return x[k]}).filter(function(x){return x!=null});return v.length&&v.length>=(minN||1)?v.reduce(function(a,b){return a+b},0)/v.length:null}
 function stat(arr,k){var v=arr.map(function(x){return x[k]}).filter(function(x){return x!=null});if(!v.length)return null;
   var m=v.reduce(function(a,b){return a+b},0)/v.length;return {m:m,sd:Math.sqrt(v.reduce(function(a,b){return a+(b-m)*(b-m)},0)/v.length),n:v.length}}
-/* «Apple Health» rows; the app's own reading for today (S.hn) fills today's row until the nightly sync writes it */
+/* «Apple Health» rows; the app's own reading for today (S.hn) fills today's row until the nightly sync writes it, and its hours are always the freshest */
 function healthRows(){
   var today=todayISO(),H=(S.boot.health||[]).slice(),n=S.hn;
   if(n&&n.date===today){
     var row=null;H.forEach(function(x){if(x.date===today)row=x});
     if(!row){row={date:today,steps:null,kcal:null,rhr:null,hrv:null,sleep:null};H.push(row)}else{row=Object.assign({},row);H=H.map(function(x){return x.date===today?row:x})}
-    ['sleep','hrv','rhr'].forEach(function(k){if(row[k]==null&&n[k]!=null){row[k]=n[k];row.app=1}});
+    ['sleep','hrv','rhr'].forEach(function(k){if(n[k]!=null&&(row[k]==null||k==='sleep')){if(row[k]==null)row.app=1;row[k]=n[k]}});
   }
-  // nights the app just read: HRV and pulse of the night instead of the day's, hours where the sheet has none (as Code.js does)
-  (S.sn||[]).forEach(function(x){
+  // the hours are those of the night on the tab «Сон» wherever there is one (its window is 15:00 to 15:00, the sheet's a calendar day), so that recovery, debt
+  // and hours never show another number for the same night; HRV and pulse of the night instead of the day's
+  sleepNightsAll().forEach(function(x){
     if(x.date>today||(x.hrv==null&&x.hr==null&&x.asleep==null))return;
     var i=-1;H.forEach(function(r,j){if(r.date===x.date)i=j});
     var r=i<0?{date:x.date,steps:null,kcal:null,rhr:null,hrv:null,sleep:null}:Object.assign({},H[i]);
-    if(x.hrv!=null)r.hrv=x.hrv;if(x.hr!=null)r.rhr=x.hr;if(r.sleep==null&&x.asleep!=null){r.sleep=x.asleep;r.app=1}
+    if(x.hrv!=null)r.hrv=x.hrv;if(x.hr!=null)r.rhr=x.hr;if(x.asleep!=null){if(r.sleep==null)r.app=1;r.sleep=x.asleep}
     if(i<0)H.push(r);else H[i]=r;
   });
   H.sort(function(a,b){return a.date<b.date?-1:1});
@@ -3629,9 +3642,10 @@ function recovery(){
   if(t.hrv&&b.hrv&&b.hrv.n>=7&&t.hrv.m<b.hrv.m-b.hrv.sd)issues.push('HRV ниже твоей нормы');
   if(t.rhr&&b.rhr&&b.rhr.n>=7&&t.rhr.m>b.rhr.m+b.rhr.sd)issues.push('пульс ночью выше нормы');
   if(t.sleep&&b.sleep&&b.sleep.n>=7&&t.sleep.m<b.sleep.m-b.sleep.sd)issues.push('сна меньше нормы');
-  var nightShort=night!=null&&b.sleep&&b.sleep.n>=7&&night<b.sleep.m-b.sleep.sd;
+  // short: under his usual and under the goal too (6 min are forgiven, as in the recovery card): a night over the goal is enough, however long he slept before
+  var isShort=function(h){return !!b.sleep&&b.sleep.n>=7&&h<b.sleep.m-b.sleep.sd&&h<sleepNeed({b:b})-.1},nightShort=night!=null&&isShort(night);
   if(nightShort)notes.push('короткая ночь — '+fmtN(Math.round(night*10)/10)+' ч');
-  else if(night==null&&last.sleep!=null&&b.sleep&&b.sleep.n>=7&&last.sleep<b.sleep.m-b.sleep.sd&&issues.indexOf('сна меньше нормы')<0)notes.push('короткая ночь на '+fmtDay(last.date)+' — '+fmtN(Math.round(last.sleep*10)/10)+' ч');
+  else if(night==null&&last.sleep!=null&&isShort(last.sleep)&&issues.indexOf('сна меньше нормы')<0)notes.push('короткая ночь на '+fmtDay(last.date)+' — '+fmtN(Math.round(last.sleep*10)/10)+' ч');
   return {t:t,b:b,issues:issues,notes:notes,baseDays:base.length,ready:base.length>=28,last:last.date,stale:stale,night:night,nightShort:nightShort,app:!!last.app,ill:illness(),
     level:!issues.length?'good':(issues.length===1?'ok':'warn')};
 }
@@ -3744,7 +3758,7 @@ function isoAdd(iso,n){var d=dObj(iso);d.setDate(d.getDate()+n);return d.getFull
 function histWeights(ex){var w={};histRows(ex).forEach(function(r){if(r.kg!=null)w[Math.round(r.kg*100)/100]=1});return Object.keys(w).map(Number).sort(function(a,b){return a-b})}
 function inferStep(ws){var d=null;for(var i=1;i<ws.length;i++){var x=Math.round((ws[i]-ws[i-1])*100)/100;if(x>=0.5&&(d==null||x<d))d=x}return d}
 function goalStr(sets){var same=sets.every(function(q){return q.kg===sets[0].kg});
-  return same?(sets[0].kg!=null?fmtN(sets[0].kg)+' кг × ':'')+sets.map(function(q){return q.reps}).join(' · '):sets.map(function(q){return (q.kg!=null?fmtN(q.kg)+'×':'')+q.reps}).join(', ')}
+  return same?(sets[0].kg!=null?fmtN(sets[0].kg)+' кг × ':'')+sets.map(function(q){return q.reps}).join(' · '):sets.map(function(q){return (q.kg!=null?fmtN(q.kg)+'\u00a0×\u00a0':'')+q.reps}).join(', ')}
 /* the coach's numbers for this exercise and mode, or {rej:1} when they fail the check, or null when there are none */
 function aiTarget(ex,prev,mode){
   var plan=S.session&&!S.session.backfill?S.session.aiPlan:null;if(!plan)return null;
@@ -3804,7 +3818,9 @@ function restDay(){return !S.session&&!isTrainDay(todayISO())&&!doneToday()}
 /* Today's sleep, HRV and pulse that the app read from Health go with the coach request: the sheet gets today's row only
    at night. Same rule as hnSame_ in Coach.js: when sleep arrives or moves by 15+ minutes, or HRV or pulse appear, the
    morning advice is written again — the server allows at most four answers a day. */
-function hnToday(){var n=S.hn;return n&&n.date===todayISO()&&(n.sleep!=null||n.hrv!=null||n.rhr!=null)?n:null}
+function hnToday(){var t=todayISO(),n=S.hn;if(!n||n.date!==t)return null;
+  var x=sleepNightsAll().filter(function(q){return q.date===t})[0];if(x&&x.asleep!=null)n=Object.assign({},n,{sleep:x.asleep}); // the coach reads the same hours as the tab «Сон»
+  return n.sleep!=null||n.hrv!=null||n.rhr!=null?n:null}
 function hnSig(x){return ''+(x.sleep==null?0:1)+(x.hrv==null?0:1)+(x.rhr==null?0:1)}
 function hnSame(d,x){return !!d&&d.sig===hnSig(x)&&(x.sleep==null||Math.abs((d.sl||0)-x.sleep)<0.25)}
 var aiAsked={};
@@ -4175,9 +4191,8 @@ function workoutsList(){
     .sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0)}));
 }
 function exMetrics(rows,cnt){
-  var top=null,reps=0,e1=0,topReps=0,topSets=0,vol=0,rir=null;
-  rows.forEach(function(r){reps+=rowReps(r);if(r.kg!=null&&(top==null||(cnt?r.kg<top:r.kg>top)))top=r.kg;if(!cnt){e1=Math.max(e1,e1rm(r.kg,r.reps));vol+=(r.kg>0?r.kg:0)*rowReps(r)}
-    var q=num(r.rir);if(q!=null)rir=Math.max(0,Math.min(4,q))}); // RIR is kept on the last set: it applies to every set of the exercise (capped at 4)
+  var top=null,reps=0,e1=0,topReps=0,topSets=0,vol=0,rir=lastRir(rows);if(rir!=null)rir=Math.max(0,Math.min(4,rir)); // the rating of the last set applies to every set of the exercise (capped at 4)
+  rows.forEach(function(r){reps+=rowReps(r);if(r.kg!=null&&(top==null||(cnt?r.kg<top:r.kg>top)))top=r.kg;if(!cnt){e1=Math.max(e1,e1rm(r.kg,r.reps));vol+=(r.kg>0?r.kg:0)*rowReps(r)}});
   var e1r=0,topMin=null;
   rows.forEach(function(r){if(!cnt&&rir!=null)e1r=Math.max(e1r,e1rm(r.kg,(r.reps||0)+rir));
     if(r.kg===top){topReps+=rowReps(r);topSets++;var x=r.reps;if(x!=null&&(topMin==null||x<topMin))topMin=x}});
@@ -4191,12 +4206,13 @@ function exMetrics(rows,cnt){
    90×11, 100×6, 110×4 is more work at the same strength — progress, not a 20 kg drop.
    A drop only when strength fell more than 5% without extra work, or the work fell 10% without extra strength.
    Without weights or with a counterweight (lighter is harder): weight, then sets, then reps, as before.
-   o: {ex: exercise (the range), met, prog} — all optional. */
+   An unfinished exercise (o.cut) without a gain says how much was done: less work is not less strength.
+   o: {ex: exercise (the range), met, prog, cut} — all optional. */
 var ST_SAME=0.025,ST_DROP=0.05,VOL_UP=0.05,VOL_DROP=0.10,E1_UP=0.02;
 function pctTxt(x){return (x>0?'+':'−')+Math.round(Math.abs(x)*100)+'%'}
 function exStatus(c,p,cnt,o){
   if(!p)return {k:'new',t:'впервые'};
-  o=o||{};
+  o=o||{};var cut=o.cut&&(o.cut[1]?'сделано '+o.cut[0]+' из '+o.cut[1]:(o.cut[0]===1?'сделан ':'сделано ')+plural(o.cut[0],'подход','подхода','подходов'));
   if(!cnt&&c.e1>0&&p.e1>0&&c.vol>0&&p.vol>0){
     var ce=c.rir!=null&&p.rir!=null?c.e1r:c.e1,pe=c.rir!=null&&p.rir!=null?p.e1r:p.e1,
         de=c.e1/p.e1-1,dr=ce/pe-1,dv=c.vol/p.vol-1,dvTxt='объём '+pctTxt(dv),at0=c.top>0?' с '+fmtN(c.top)+' кг':'';
@@ -4207,12 +4223,14 @@ function exStatus(c,p,cnt,o){
     if(o.met&&o.prog)return {k:'up',t:'цель выполнена'};
     if(de>=ST_SAME)return {k:'up',t:'сила '+pctTxt(de)+(dv>=VOL_UP?', '+dvTxt:'')};
     if(dv>=VOL_UP&&de>-ST_DROP)return {k:'up',t:dvTxt+(de>-ST_SAME?', сила на уровне':', сила '+pctTxt(de))};
+    if(cut)return {k:de<=-ST_DROP?'down':'same',t:cut};
     if(de<=-ST_DROP&&dv<VOL_DROP)return {k:'down',t:'сила '+pctTxt(de)+(dv<=-VOL_UP?', '+dvTxt:'')};
     if(dv<=-VOL_DROP)return {k:'down',t:dvTxt+(de>-ST_SAME?', сила на уровне':', сила '+pctTxt(de))};
     return {k:'same',t:de<=-ST_DROP?'легче, но '+dvTxt:'на уровне прошлого раза'};
   }
   if(c.top!=null&&p.top!=null&&c.top!==p.top){var d=c.top-p.top;return {k:(cnt?d<0:d>0)?'up':'down',t:(d>0?'+':'−')+fmtN(Math.abs(d))+' кг'+(cnt?' противовеса':'')}}
   var at=c.top>0?' с '+fmtN(c.top)+' кг':'',ds=c.top!=null?c.topSets-p.topSets:0;
+  if(cut)return {k:'same',t:cut};
   if(ds)return {k:ds>0?'up':'down',t:(ds>0?'+':'−')+plural(Math.abs(ds),'подход','подхода','подходов')+at};
   var dr2=(c.top!=null?c.topReps:c.reps)-(p.top!=null?p.topReps:p.reps);
   if(dr2>0)return {k:'up',t:'+'+plural(dr2,'повтор','повтора','повторов')+at};
@@ -4230,7 +4248,7 @@ function wkStats(w){
         mi=prev?metInfo(h,{date:w.date,sets:rows},prev):{},wm=sessMode(w.date,w.workout);
     var best=bestE1(h,w.date),th=historyList(h,w.date,6).reverse(),trend=th.map(function(x){var m=exMetrics(x.sets,cnt);return m.e1||m.reps}),here=cur.e1||cur.reps;
     if(!(wm==='light'||wm==='deload')||!trend.length||here>trend[trend.length-1]){th.push({date:w.date,sets:rows});trend.push(here);if(th.length>6){th.shift();trend.shift()}}
-    return {name:n,rows:rows,prev:prev,cur:cur,st:wm==='light'||wm==='deload'?{k:'same',t:wm==='light'?'лёгкий день':'разгрузка'}:exStatus(cur,pm,cnt,{ex:h,met:mi.met,prog:mi.prog}),pr:!cnt&&!!prev&&best>0&&cur.e1>best+0.01,trend:trend,trendFrom:th.length?th[0].date:null,counter:cnt};
+    return {name:n,rows:rows,prev:prev,cur:cur,st:wm==='light'||wm==='deload'?{k:'same',t:wm==='light'?'лёгкий день':'разгрузка'}:exStatus(cur,pm,cnt,{ex:h,met:mi.met,prog:mi.prog,cut:mi.cut}),pr:!cnt&&!!prev&&best>0&&cur.e1>best+0.01,trend:trend,trendFrom:th.length?th[0].date:null,counter:cnt};
   });
   var c={up:0,same:0,down:0,'new':0};list.forEach(function(x){c[x.st.k]++});
   return (w._st={list:list,ton:ton,sets:w.rows.length,count:c,prs:list.filter(function(x){return x.pr}).length});
@@ -4292,8 +4310,8 @@ function renderHist(){
   if(win.length>1){var mx=Math.max.apply(null,win.map(function(x){return wkStats(x).ton}))||1;
     h+='<div class="sec"><h2>Динамика</h2><span>тоннаж, тонн</span></div><div class="glass"><div class="vbars">'+win.map(function(x){var t=wkStats(x).ton;return '<button class="vb'+(x===w?' on':'')+'" data-act="hist-go" data-key="'+esc(x.key)+'"><em>'+fmtT(t)+'</em><i style="height:'+Math.max(6,Math.round(t/mx*112))+'px"></i><small>'+esc(dayLetter(x.name))+'<br>'+fmtShort(x.date)+'</small></button>'}).join('')+'</div></div>'}
   // recovery that morning against the norm of the days before
-  var hr=(S.boot.health||[]).filter(function(x){return x.date===w.date})[0];
-  if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var base=(S.boot.health||[]).filter(function(x){return x.date<w.date});
+  var HR=healthRows(),hr=HR.filter(function(x){return x.date===w.date})[0];
+  if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var base=HR.filter(function(x){return x.date<w.date});
     var bs=function(k){var t=stat(base,k);return t&&t.n>=5?t:null};
     h+='<div class="sec"><h2>Восстановление</h2><span>утро тренировки</span></div><div class="glass"><div class="gauges">'+gauge('Сон',hr.sleep,'ч',1,bs('sleep'),true)+gauge('HRV',hr.hrv,'мс',0,bs('hrv'),true)+gauge('Пульс ночью',hr.rhr,'',0,bs('rhr'),false)+'</div><div class="note-s" style="margin-top:14px">Риска сверху — твоя норма за прошлые дни.</div></div>'}
   h+='<div style="height:32px"></div></div></div></div>';
@@ -4362,7 +4380,7 @@ function renderWeek(){
   h+='<div class="lux hx"><div class="eyebrow hot">'+(isCur?'Эта неделя':'Неделя')+'</div><div class="wk-top" style="margin-top:14px">'+rings([{p:wd.list.length/plan,c:'heat'}],116,'<b>'+wd.list.length+'<small style="font-size:15px;color:var(--mu)">/'+plan+'</small></b><span>тренировки</span>')+'<div class="tx"><div class="big" style="font-size:40px">'+fmtT(wd.ton)+'<small>т</small></div><div style="font-size:13px;color:var(--mu);margin-top:6px">тоннаж за неделю</div>'+(dT!=null?'<div class="row" style="margin-top:10px"><span class="chip '+(Math.abs(dT)<3?'':(dT>0?'up':'down'))+'">'+(Math.abs(dT)<3?'= как прошлая':(dT>0?'↑ +':'↓ −')+Math.abs(dT)+'% к прошлой')+'</span></div>':'')+'</div></div>';
   h+='<div class="tiles"><div class="tile"><b>'+wd.sets+'</b><span>подходов</span></div><div class="tile"><b>'+wd.cnt.up+'</b><span>в плюсе</span></div><div class="tile"><b>'+wd.prs+'</b><span>рекордов</span></div></div></div>';
   // days: trainings on top, sleep under each day
-  var H=S.boot.health||[],base=H.filter(function(x){return x.date<ws}).slice(-21),bs=function(k){var t=stat(base,k);return t&&t.n>=5?t:null};
+  var H=healthRows(),base=H.filter(function(x){return x.date<ws}).slice(-21),bs=function(k){var t=stat(base,k);return t&&t.n>=5?t:null};
   h+='<div class="gap"></div><div class="glass"><div class="eyebrow">Тренировки и сон</div><div class="ctitle" style="margin-bottom:16px">'+(wd.list.length>=plan?'План недели выполнен':wd.list.length+' из '+plan+' по плану')+'</div>'+dayCaps(wd,true);
   h+='<div class="days" style="margin-top:14px">'+[0,1,2,3,4,5,6].map(function(i){var d=isoAdd(ws,i),r=H.filter(function(x){return x.date===d})[0],sl=r&&r.sleep;
     var col=sl==null?'transparent':(sl>=7?'linear-gradient(180deg,#FFC878,rgba(255,200,120,.35))':(sl>=6?'linear-gradient(180deg,#8A8A93,rgba(138,138,147,.3))':'linear-gradient(180deg,#FF6A3D,rgba(255,106,61,.35))'));
@@ -4535,7 +4553,7 @@ function payloadFor(ex,n){
   if(ex.was)notes.push('вместо «'+ex.was+'»');
   if(S.session.notes[ex.id])notes.push(S.session.notes[ex.id]);
   return {date:S.session.date,workout:S.session.workout,exercise:ex.name,setNo:n,kg:num(s.kg),reps:repsOf(ex,s),
-    rir:(n===last&&S.session.rir[ex.id]!=null)?S.session.rir[ex.id]:null,note:notes.join('; '),feeling:''};
+    rir:num(n===last?S.session.rir[ex.id]:s.rir),note:notes.join('; '),feeling:''};
 }
 function resaveExercise(ex){doneSets(ex).forEach(function(n){enqueue('saveSet',payloadFor(ex,n))})}
 /* minutes of training up to `end`: a break of two hours and more between two marks (left open overnight) is not training */
@@ -4798,7 +4816,7 @@ function blkLastEnd(today){
 }
 /* the block card appears once the block is over and stays for two weeks */
 function blkDueEnd(){var t=todayISO(),e=blkLastEnd(t);return e&&t<=isoAdd(e,BLK_SHOW)?e:null}
-function blkR1(v){return Math.round(v*10)/10}
+function blkR1(v){return Math.round(v*10)/10} // a difference is taken from the rounded numbers: it has to agree with the two on the screen
 function blockStats(end){
   var W=4,from=isoAdd(end,-(BLK_DAYS-1)),pFrom=isoAdd(end,-(2*BLK_DAYS-1)),pTo=isoAdd(end,-BLK_DAYS);
   var rows=(S.boot.log||[]).filter(function(r){return r.date&&r.date<=end&&r.exercise&&r.setNo&&(rowReps(r)>0||r.kg>0)});
@@ -4808,10 +4826,10 @@ function blockStats(end){
     return {name:m.name,cur:c,prev:p,lo:mmLo(i),hi:mmHi(i),flag:c<mmLo(i)?'low':(c>mmHi(i)?'high':'')}});
   var all={},ex={};
   rows.forEach(function(r){var e=all[r.exercise]||(all[r.exercise]={});(e[r.date]=e[r.date]||[]).push(r)});
-  /* RIR is kept on the last set of an exercise in a session (capped at 4): it applies to every set of that session.
+  /* The RIR of the last set of an exercise in a session (capped at 4) applies to every set of that session; a rating of an earlier set is left out.
      Epley on reps alone undercounts sets that stopped short of failure, so a set counts as reps+RIR reps. */
-  var rirOf={};
-  cur.forEach(function(r){var v=num(r.rir);if(v!=null)rirOf[r.exercise+'|'+r.date]=Math.max(0,Math.min(4,v))});
+  var rirOf={},lastNo={};
+  cur.forEach(function(r){var k=r.exercise+'|'+r.date,v=num(r.rir);if(r.setNo<lastNo[k])return;lastNo[k]=r.setNo;rirOf[k]=v==null?null:Math.max(0,Math.min(4,v))});
   var usedRir=false;
   cur.forEach(function(r){var e=ex[r.exercise]||(ex[r.exercise]={sets:0,d:{}});e.sets++;
     if(isCounter(r.exercise)||!(r.kg>0&&r.reps>0))return;
@@ -4840,10 +4858,10 @@ function blockStats(end){
   tr.forEach(function(x){if(x.date<from)a=x;if(x.date<=end)b=x});
   if(!a)tr.forEach(function(x){if(!a&&x.date>=from&&x.date<=end)a=x});
   if(a&&b&&b.date>a.date&&b.date>=from){var wk=Math.max(1,(dObj(b.date)-dObj(a.date))/6048e5);
-    body.weight={from:blkR1(a.kg),to:blkR1(b.kg),delta:blkR1(b.kg-a.kg),pctWeek:Math.round((b.kg/a.kg-1)*100/wk*100)/100}}
+    body.weight={from:blkR1(a.kg),to:blkR1(b.kg),delta:blkR1(blkR1(b.kg)-blkR1(a.kg)),pctWeek:Math.round((b.kg/a.kg-1)*100/wk*100)/100}}
   var ms=(S.boot.measures||[]).filter(function(x){return x.date>=from&&x.date<=end});
   MEAS.forEach(function(m){var L=ms.filter(function(x){return x[m[0]]!=null});
-    if(L.length>=2){var f=L[0][m[0]],l=L[L.length-1][m[0]];body.measures.push({key:m[0],name:m[1],from:blkR1(f),to:blkR1(l),delta:blkR1(l-f)})}});
+    if(L.length>=2){var f=L[0][m[0]],l=L[L.length-1][m[0]];body.measures.push({key:m[0],name:m[1],from:blkR1(f),to:blkR1(l),delta:blkR1(blkR1(l)-blkR1(f))})}});
   return {end:end,from:from,weeks:W,ok:cur.length>0,muscles:muscles,e1rm:e1,e1rmRir:usedRir,stalled:stalled,adherence:adherence,body:body};
 }
 function blkD(iso){return iso.slice(8)+'.'+iso.slice(5,7)}
@@ -5173,6 +5191,8 @@ function sleepClean(x){
 }
 function sleepNightsAll(){
   var by={};((S.boot&&S.boot.sleep)||[]).forEach(function(x){by[x.date]=x});(S.sn||[]).forEach(function(x){by[x.date]=x});
+  // S.hn has the freshest hours of today: recovery() repeats while the app is open, sleep() writes its own there too. A copy: the table gets a night only as Health gave it
+  var n=S.hn,x=n&&n.date===todayISO()&&n.sleep!=null&&by[n.date];if(x&&x.asleep!==n.sleep)by[n.date]=Object.assign({},x,{asleep:n.sleep});
   return Object.keys(by).sort().map(function(d){return by[d]});
 }
 /* minutes from the evening's midnight: 23:40 → 1420, 00:50 → 1490 (times before 15:00 belong to the morning) */
@@ -6291,7 +6311,7 @@ document.addEventListener('click',function(e){
     case 'wu-tread':wuTread(+a.dataset.i);break;
     case 'wu-done':wuFinish('done');break;
     case 'wu-skip':wuFinish('skip');break;
-    case 'rir':{var ex2=exById(exId),v=+a.dataset.v;S.session.rir[exId]=S.session.rir[exId]===v?null:v;saveSession();var ln=doneSets(ex2).slice(-1)[0];if(ln)enqueue('saveSet',payloadFor(ex2,ln));$$('.chips5 button',a.parentNode).forEach(function(b){b.classList.toggle('on',S.session.rir[exId]===+b.dataset.v)});break}
+    case 'rir':{var ex2=exById(exId),v=+a.dataset.v;S.session.rir[exId]=S.session.rir[exId]===v?null:v;var ln=doneSets(ex2).slice(-1)[0];if(ln)setObj(ex2,ln).rir=S.session.rir[exId];saveSession();if(ln)enqueue('saveSet',payloadFor(ex2,ln));$$('.chips5 button',a.parentNode).forEach(function(b){b.classList.toggle('on',S.session.rir[exId]===+b.dataset.v)});break}
     case 'addset':addSet(exId);break;
     case 'swap':openSwap(exId);break;
     case 'swap-pick':swapEx(S.swapFor,a.dataset.name);closeSheet();break;
@@ -6371,8 +6391,10 @@ document.addEventListener('input',function(e){
   // carry a new weight / rep count down to the following sets that still hold last time's value
   if(!o.done)for(var m=n+1;m<=setCount(ex);m++){var q=setObj(ex,m);if(!q.done&&q['a_'+f]){q[f]=val;var inp=$('.set-row[data-ex="'+ex.id+'"][data-n="'+m+'"] input[data-f="'+f+'"]');if(inp)inp.value=val}}
   saveSession();
-  var sid=S.session.id;
-  if(o.done)debounce('set'+ex.id+n,function(){if(S.session&&S.session.id===sid&&setObj(ex,n).done)enqueue('saveSet',payloadFor(ex,n))},700);
+  // a corrected set goes into the stored queue at once (the page may be killed any moment); only a field left empty for a moment waits for its number
+  var sid=S.session.id,key='set'+ex.id+n;if(!o.done)return;cancelTimer(key);
+  if(nbFilled(ex,o))enqueue('saveSet',payloadFor(ex,n));
+  else debounce(key,function(){if(S.session&&S.session.id===sid&&setObj(ex,n).done)enqueue('saveSet',payloadFor(ex,n))},700);
 });
 document.addEventListener('focusin',function(e){
   var el=e.target;
@@ -6464,9 +6486,14 @@ function restoreDraft(){
     var o=setObj(ex,r.setNo);o.kg=str(r.kg);o.a_kg=0;
     if(ex.unilateral){var lr=parseLR(r.note);o.left=lr?lr[0]:str(r.reps);o.right=lr?lr[1]:str(r.reps);o.a_left=o.a_right=0}else{o.reps=str(r.reps);o.a_reps=0}
     o.done=true;
-    if(r.rir!=null)S.session.rir[ex.id]=r.rir;
+    o.rir=r.rir;
     var free=userNote(r.note);if(free)S.session.notes[ex.id]=free;
   });
+  exs.forEach(function(x){var l=doneSets(x).slice(-1)[0],v=l&&setObj(x,l).rir;if(v!=null)S.session.rir[x.id]=v});
+  // the deload is known from the calendar: its halved plan, targets and mode come back too (cutPlan keeps every set already done)
+  // Not when he had made it an ordinary day: then a set over the half is in the table and is not marked as an extra one
+  var full=d.rows.some(function(r){var x=exs.filter(function(q){return q.name===r.exercise})[0];return !!x&&r.setNo>x.sets-Math.floor(x.sets/2)&&String(r.note||'').indexOf('дополнительный подход')<0});
+  if(deloadWeek(todayISO())&&!full){S.session.coach={mode:'deload',why:[deloadWhy(todayISO())]};cutPlan('deload');prefill();exs=exList()}
   var fi=exs.findIndex(function(x){return doneSets(x).length<x.sets});S.session.page=fi<0?exs.length:fi;
   saveSession();S.view='workout';render();keepAwake();toast('Восстановлено из таблицы: '+plural(d.rows.length,'подход','подхода','подходов'),'volt');
 }
@@ -6475,10 +6502,15 @@ function toggleSet(exId,n){
   var ex=exById(exId),o=setObj(ex,n),row=$('.set-row[data-ex="'+exId+'"][data-n="'+n+'"]');
   if(o.done){
     cancelTimer('set'+exId+n);
-    o.done=false;saveSession();
+    o.done=false;
+    // its rating goes with it, and the set that is the last one now gets its own back
+    var nl=doneSets(ex).slice(-1)[0]||0,nr=nl?setObj(ex,nl).rir:null,
+        old=nl&&nl<n&&!('rir' in o)&&nr==null&&S.session.rir[ex.id]!=null; // a draft of the page before this one: its only rating stays on the screen, so the table gets it with the set that is the last one now
+    if(nl<n&&(o.rir!=null||nr!=null))S.session.rir[ex.id]=nr==null?null:nr;
+    o.rir=null;saveSession();
     if(S.session.rest&&S.session.rest.src===exId+'#'+n)stopRest(); // the rest belonged to the set just unticked
     enqueue('deleteSet',{date:S.session.date,workout:S.session.workout,exercise:ex.name,setNo:n});
-    var nl=doneSets(ex).slice(-1)[0];if(nl&&nl<n&&S.session.rir[ex.id]!=null)enqueue('saveSet',payloadFor(ex,nl));
+    if(old)enqueue('saveSet',payloadFor(ex,nl));
     rerenderEx(exId);return;
   }
   var okKg=num(o.kg)!=null,okR=ex.unilateral?(num(o.left)!=null&&num(o.right)!=null):num(o.reps)!=null;
@@ -6488,10 +6520,11 @@ function toggleSet(exId,n){
   }
   var prevLast=doneSets(ex).slice(-1)[0]||0;
   if(wuOpen())wuFinish(Object.keys(S.session.wup.items).length?'done':'skip',true); // a set ticked (maybe from the watch): the warm-up is over
+  // a new last set starts unrated: the rating stays with the set it was given for, here and in its row of the table
+  if(prevLast&&prevLast<n){if(S.session.rir[ex.id]!=null)setObj(ex,prevLast).rir=S.session.rir[ex.id];S.session.rir[ex.id]=null}
   o.done=true;o.doneAt=Date.now();saveSession();
   var best=bestE1(ex,S.session.date);
   enqueue('saveSet',payloadFor(ex,n));
-  if(S.session.rir[ex.id]!=null&&prevLast&&prevLast<n)enqueue('saveSet',payloadFor(ex,prevLast)); // RIR moves to the new last set
   if(!ex.counter&&best>0&&e1rm(num(o.kg),repsOf(ex,o))>best)toast('Новый рекорд: '+short(ex.name),'volt');
   rerenderEx(exId);
   var remaining=doneSets(ex).length<ex.sets,partner=ssNext(ex);
@@ -6805,7 +6838,8 @@ function saveFinish(endAt){
   enqueue('finishSession',{date:s.date,workout:s.workout,setsDone:t.done,setsPlanned:t.planned,minutes:s.minutes,energy:s.energy||'',feeling:s.feeling,mode:mode,backfill:!!s.backfill,subs:subs,notes:[coachLine(s),wuLine(s),s.comment].filter(String).join('; ')});
   flushNow();
   S.fin.push(s.date+'|'+s.workout);S.fin=S.fin.slice(-30);lsSet(LS.fin,S.fin);
-  S.lastDone={report:report(),totals:t,minutes:s.minutes,date:s.date,workout:s.workout,prs:prList()};lsSet(LS.last,S.lastDone);
+  var cut={};exList().forEach(function(x){var d=doneSets(x).length;if(d&&d<x.sets)cut[x.name]=[d,x.sets]}); // unfinished: [done, planned]
+  S.lastDone={report:report(),cut:cut,totals:t,minutes:s.minutes,date:s.date,workout:s.workout,prs:prList()};lsSet(LS.last,S.lastDone);
   stopRest();S.session=null;saveSession();S.view='done';render();letSleep();
 }
 /* the finished session as the next bootstrap will return it, so targets stop using a light day as the baseline at once */
@@ -6981,6 +7015,9 @@ function nbTick(force){
   }else nbDone=-1;
 }
 function nbApplied(){return lsGet(LS.nbApplied,[])}
+/* A tap from the watch may arrive late, when the rest of a newer set already runs: that rest stays (the 2 s are for the two clocks) */
+function nbLate(at){var r=S.session.rest;return r&&r.kind!=='tread'&&r.endAt-r.total*1000>at+2000?r:null}
+function nbKeep(r,ex){var nx=nextTarget(ex);if(!nx)return;if(S.session.rest)r.label=S.session.rest.label;S.session.rest=r;saveSession();runRest()} // nothing left to do: no rest either
 function nbRun(a){
   var s=S.session;if(!s)throw new Error('тренировка уже закрыта');
   if(a.sid!==s.startedAt)throw new Error('отметка из другой тренировки — пропущена');
@@ -6992,22 +7029,24 @@ function nbRun(a){
     var wi=exList().findIndex(function(x){return x.id===a.exId});
     if(wi>=0&&s.page!==wi){s.page=wi;goTo(wi,false)}
     if(S.view!=='workout'){S.view='workout';render()}
-    toggleWarm(a.exId,a.n);
+    var lw=nbLate(a.at);toggleWarm(a.exId,a.n);
     ow=s.wu&&s.wu[a.exId]&&s.wu[a.exId].s[a.n];
     if(!ow||!ow.done)throw new Error(short(exw.name)+', разминочный: не отмечен — нет веса или повторов');
     ow.doneAt=a.at;
-    if(s.rest&&s.rest.src==='w:'+a.exId+'#'+a.n)s.rest.endAt=a.at+s.rest.total*1000;
+    if(lw)nbKeep(lw,exw);
+    else if(s.rest&&s.rest.src==='w:'+a.exId+'#'+a.n)s.rest.endAt=a.at+s.rest.total*1000;
     saveSession();
   }else if(a.type==='done'){
     var ex=exById(a.exId);if(!ex)throw new Error('упражнение не найдено');
     var key=a.exId+'#'+a.n,o=s.sets[key];
     if(o&&o.done)return;
     if(S.view!=='workout'){S.view='workout';render()}
-    toggleSet(a.exId,a.n);
+    var late=nbLate(a.at);toggleSet(a.exId,a.n);
     o=s.sets[key];
     if(!o||!o.done)throw new Error(short(ex.name)+', подход '+a.n+': не отмечен — нет веса или повторов');
     o.doneAt=a.at;
-    if(s.rest&&s.rest.src===key)s.rest.endAt=a.at+s.rest.total*1000; // the rest began at the tap, not when the app opened
+    if(late)nbKeep(late,ex);
+    else if(s.rest&&s.rest.src===key)s.rest.endAt=a.at+s.rest.total*1000; // the rest began at the tap, not when the app opened
     saveSession();
     // toggleSet moves on to the next exercise after an animation; do it now so the next snapshot names the right set
     var partner=ssNext(ex),remaining=doneSets(ex).length<ex.sets,nx=partner?null:nextTarget(ex);
@@ -7031,6 +7070,24 @@ var NB=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandle
 // A light tap on every button press, inside the app only (Safari gives a page no haptics).
 if(NB)document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('button,[role="button"],.choice,label,input[type="checkbox"],input[type="radio"]'))nbPost({type:'haptic',kind:'tap'})},true);
 if(NB)document.documentElement.classList.add('in-app');
+/* fresh numbers of the app on the home screen: never drawn under the fingers in a field, but then with the next numbers (recovery() comes every minute) */
+var hnDue=false;
+function hnDraw(moved){
+  hnDue=S.view==='home'&&(hnDue||moved);
+  if(!hnDue||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))return;
+  hnDue=false;render();
+}
+/* today's hours asleep as the page shows them */
+function hnHours(){var t=todayISO(),x=(S.sn||[]).filter(function(q){return q.date===t})[0];return S.hn&&S.hn.date===t&&S.hn.sleep!=null?S.hn.sleep:x?x.asleep:null}
+/* recovery() brought other hours than the night with stages has: ask the app for the nights again, once per number.
+   Not at once: when the app opens, sleep() is already on its way */
+var snAsked='',snWait=0;
+function snAsk(){
+  var t=todayISO(),h=S.hn.sleep,x=(S.sn||[]).filter(function(q){return q.date===t})[0],k=t+'|'+h;
+  if(h==null||S.session||(x&&x.asleep===h)||snAsked===k||snWait)return;
+  // asked only once it is really sent: a skipped request is made again with the next numbers
+  snWait=setTimeout(function(){snWait=0;var y=(S.sn||[]).filter(function(q){return q.date===t})[0];if(!S.session&&S.hn.date===t&&S.hn.sleep===h&&!(y&&y.asleep===h)){snAsked=k;nbPost({type:'ready'})}},15000);
+}
 if(NB){
   window.wbNative={
     apply:function(actions){
@@ -7083,7 +7140,7 @@ if(NB){
       var same=o.date===hn.date&&o.sleep===hn.sleep&&o.hrv===hn.hrv&&o.rhr===hn.rhr&&o.steps===hn.steps;
       S.hn=hn;lsSet(LS.hn,S.hn);
       // the app sends this every minute while open: redraw only when a number moved, never under the fingers
-      if(S.view==='home'&&!same&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))render();
+      hnDraw(!same);snAsk();
       if(S.boot)setTimeout(aiEnsure,0); // fresh sleep may change the morning advice
       bedtimeSync();
     },
@@ -7114,8 +7171,13 @@ if(NB){
     // the last nights from Health with stages; the newest may carry its stage timeline (segs)
     sleep:function(list){
       if(!Array.isArray(list))return;
+      var was=hnHours(),t=todayISO();
       S.sn=list.map(sleepClean).filter(Boolean).slice(-90);lsSet(LS.sn,S.sn);
-      if(S.view==='home'&&S.tab==='sleep')render();
+      // this night is the newest reading: every tab, the recovery and the coach take its hours from S.hn
+      var x=S.sn.filter(function(q){return q.date===t})[0];if(x&&S.hn&&S.hn.date===t&&S.hn.sleep!==x.asleep){S.hn.sleep=x.asleep;lsSet(LS.hn,S.hn)}
+      var moved=hnHours()!==was;
+      hnDraw(moved||S.tab==='sleep');
+      if(moved&&S.boot&&hnToday())setTimeout(aiEnsure,0); // without today's numbers recovery() is on its way and asks itself
       sleepSync();bedtimeSync();
     }
   };
@@ -9233,7 +9295,9 @@ tasksCardHtml=A.safe(tasksCardHtml,function(){
 /* ---------- morning mark: the engine's pad with its ids ---------- */
 wbCardHtml=A.safe(wbCardHtml,function(){
   var d=wbDate();if(!d||!S.boot)return '';
-  if(S.wbJust===d||wbToday())return wbDoneHtml();
+  if(S.wbEdit&&S.wbEdit!==d)S.wb=null; // a correction left open yesterday is not the answer of today
+  if(!S.wb)S.wbEdit=null; // wbSave empties the pad: the correction is written
+  if(S.wbEdit!==d&&(S.wbJust===d||wbToday()))return wbDoneHtml();
   if(A.late()&&S.wbOpen!==d)return A.call({ic:A.ic.sun,c:'var(--a-volt)',t:'Отметь утро',s:'Силы и настроение',btn:'<button class="a-btn volt sm" data-a="wb-open">Отметить</button>'});
   var st=wbState(),s=wbScore(st.x,st.y),t=wbTexts(st);A.set('wb-dawn',{x:st.x,y:st.y,on:st.touched});
   var chips=function(kind,list,cur){return list.map(function(w){return '<button class="hab-c'+(cur===w[0]?' on':'')+'" data-act="wb-'+kind+'" data-k="'+w[0]+'">'+w[1]+'</button>'}).join('')};
@@ -9255,12 +9319,14 @@ var wbPlace0=wbPlace;wbPlace=function(snap){wbPlace0(snap);var st=wbState(),p=$(
 A.wbText=function(w){return WB_EN[w.energy-1]+', настроение '+WB_MO[w.mood-1]+(w.mood<=2&&w.why?', '+wbWhy(w.why):'')+(w.ill?', '+wbIll(w.ill):'')};
 A.late=function(){return new Date().getHours()>=14};
 A.act('wb-open',function(){S.wbOpen=todayISO();wbRefresh();bring('#wb-card')});
+/* the same form with the saved answer in it; the table writes over the row of the day */
+A.act('wb-edit',function(){var w=wbToday();if(!w||!wbDate())return;S.wb={x:(w.mood-1)/4,y:1-(w.energy-1)/4,touched:true,why:w.why||'',body:w.body||'',ill:w.ill||''};S.wbEdit=S.wbOpen=todayISO();A.hap('tick');wbRefresh();bring('#wb-card')});
 wbDoneHtml=A.safe(wbDoneHtml,function(){
   var t=todayISO(),by={},w=wbToday(),days='';
   if(w&&A.late()&&S.wbOpen!==t)return A.call({tag:'button',attr:'data-a="wb-open"',ic:I.check,c:'var(--a-volt)',t:esc(WB_EN[w.energy-1]+', настроение '+WB_MO[w.mood-1]),s:'Утро отмечено'});((S.boot&&S.boot.wellbeing)||[]).forEach(function(x){by[x.date]=x});
   for(var i=-6;i<=0;i++){var d=isoAdd(t,i),x=by[d];days+='<div class="wb-day'+(i===0?' now':'')+'">'+(x?A.sun(x.energy,x.mood):'<span class="sun no"></span>')+WD2[dObj(d).getDay()]+'</div>'}
   var txt=w?A.wbText(w):'Утро отмечено';
-  return card('wb','<div class="wb-ok"><span class="ok">'+I.check+'</span><div class="a-say">'+esc(txt)+'</div></div><div class="a-lbl wb-wl">7 дней: чем выше, тем больше сил</div><div class="wb-week">'+days+'</div>'+alcMorningHtml())});
+  return card('wb','<div class="wb-ok"><span class="ok">'+I.check+'</span><div class="a-say">'+esc(txt)+'</div>'+(w?'<button class="a-btn sm" data-a="wb-edit">Изменить</button>':'')+'</div><div class="a-lbl wb-wl">7 дней: чем выше, тем больше сил</div><div class="wb-week">'+days+'</div>'+alcMorningHtml())});
 
 /* ---------- the evening ---------- */
 habStrip=A.safe(habStrip,function(d){var H={},o='';(S.boot.habits||[]).forEach(function(x){H[x.date]=x.tags||[]});
@@ -9340,7 +9406,8 @@ function bring(q,low){
   if(low){if(r.bottom>bot)y=r.bottom-bot}else if(r.top<top||r.bottom>bot)y=r.top-top;
   if(Math.abs(y)>2)s.scrollTo({top:s.scrollTop+y,behavior:low&&!A.still()?'smooth':'auto'})}
 document.addEventListener('pointerup',function(e){if(e.target.closest&&e.target.closest('#wb-pad'))setTimeout(function(){bring('#wb-save',true)},420)});
-var wbR0=wbRefresh;wbRefresh=function(){var form=$('#wb-save');wbR0();if(form&&!$('#wb-save'))bring('#wb-card')};
+/* the words of recovery stand on the morning answer: they change with it, and before the scroll, as the card may change its height */
+var wbR0=wbRefresh;wbRefresh=function(){var form=$('#wb-save');wbR0();if(!form||$('#wb-save'))return;try{A.nights()}catch(e){skinFail(e,'nights')}bring('#wb-card')};
 /* opened straight into a workout and cancelled it: nobody had asked the coach for today yet. aiEnsure itself knows when there is nothing to ask */
 var can0=cancelSession;cancelSession=function(){can0.apply(this,arguments);try{aiEnsure()}catch(e){skinFail(e,'10-today')}};
 var habR0=habRefresh;habRefresh=function(){var form=$('#hab-card .hab-g');habR0();if(form&&!$('#hab-card .hab-g'))bring('#hab-card')};
@@ -9463,7 +9530,7 @@ planList=A.safe(planList,function(day){
   var exs=buildDay(day),p=A.plan(day),nd=nextDay(),now=day===nd&&!restDay()&&!doneToday()||p.run,less=p.mode==='light'||p.mode==='deload';
   var from=less?'подходов меньше обычного':p.ai?'считал тренер':S.aiBusy&&S.aiBusy.plan&&now?'тренер ещё считает':'по прошлым тренировкам';
   return '<div class="pl-h"><span class="a-cap">'+(now?'Веса на сегодня':'Веса на день\u00a0'+day)+'</span><span class="a-note">'+from+'</span></div>'+(day===nd&&!S.session&&!A.feelOn()?modeNote():'')+exs.map(function(e,i){var pv=exs[i-1],nx=exs[i+1],ss=e.superset?(pv&&pv.superset===e.superset?'':' s1')+' ss'+(nx&&nx.superset===e.superset?'':' s9'):'',t=A.today(e,p),n=A.sets(e,p);
-    return '<button class="a-row ex'+ss+'" data-act="detail" data-ex="'+e.id+'" data-day="'+day+'">'+(A.wo&&A.wo.th&&A.wo.th(e)||'<i class="ex-n a-num">'+(i+1)+'</i>')+'<span class="a-row-t">'+esc(short(e.name))+'<small>'+plural(n,'подход','подхода','подходов')+' по '+esc(e.reps)+(ss?', суперсет':'')+'</small></span>'+
+    return '<button class="a-row ex'+ss+'" data-act="detail" data-ex="'+e.id+'" data-day="'+day+'">'+(A.wo&&A.wo.th&&A.wo.th(e)||'<i class="ex-n a-num">'+(i+1)+'</i>')+'<span class="a-row-t">'+esc(short(e.name))+'<small>'+plural(n,'подход','подхода','подходов')+' по <span class="nw">'+esc(e.reps)+'</span>'+(ss?', суперсет':'')+'</small></span>'+
       '<span class="a-row-v">'+(t.big?'<b class="a-num a-22">'+t.big+'<u>'+t.u+'</u></b>':'')+'<small'+(t.up?' class="c-volt"':'')+'>'+t.why+'</small></span></button>'}).join('')+(doneToday()&&!S.session?'<button class="a-btn" style="margin:12px 0" data-act="start">Начать день\u00a0'+day+'</button>':'')});
 /* the coach's plan has come: the weights in the list change in place */
 var aiR1=aiRefresh;aiRefresh=function(){aiR1();if(S.view!=='home'||S.tab!=='train')return;try{var l=$('#plist'),t=$('#dy-t');if(l)l.innerHTML=planList(A.shown());if(t)t.innerHTML=dayText(A.shown());var f=$('#fl-s');if(f)f.innerHTML=A.feelSay()}catch(e){skinFail(e,'plan')}};
@@ -9552,7 +9619,7 @@ muscleCardHtml=A.safe(muscleCardHtml,function(){
   h+=A.figure('a-holo-week',on,low,{cls:'mus-fig'});
   h+='<div class="hb-lg mus-lg"><span><i></i>хватает</span><span><i class="al"></i>мало</span><span><i class="no"></i>не было</span></div>';
   h+='<div class="a-list mus">'+MM.map(function(g,i){var x=Math.round(m.v[i]*2)/2,lo=mmLo(i),hi=mmHi(i),ok=x>=lo;
-    return '<button class="a-row" data-a="dive" data-i="'+i+'" style="--c:'+(ok?'var(--a-volt)':'var(--a-org)')+'"><span class="a-row-t">'+A.MS[i]+''+A.setRow(x,lo,hi)+'</span><span class="a-row-v a-num a-19'+(ok?'':x?' c-org':' c-3')+'">'+fmtN(x)+'<small>'+(x%1?'подхода':plural(x,'подход','подхода','подходов').replace(/^\S+\s/,''))+'</small></span>'+I.fwd.replace('<svg','<svg class="a-go"')+'</button>'}).join('')+'</div>';
+    return '<button class="a-row" data-a="dive" data-i="'+i+'" style="--c:'+(ok?'var(--a-volt)':'var(--a-org)')+'"><span class="a-row-t">'+A.MS[i]+''+A.setRow(x,lo,hi)+'</span><span class="a-row-v a-num a-19'+(ok?'':' c-org')+'">'+fmtN(x)+'<small>'+(x%1?'подхода':plural(x,'подход','подхода','подходов').replace(/^\S+\s/,''))+'</small></span>'+I.fwd.replace('<svg','<svg class="a-go"')+'</button>'}).join('')+'</div>';
   return card('mus-card',h)});
 /* inside a muscle: what fed it this week and how its strength has grown */
 A.muscleInfo=function(i){
@@ -9572,7 +9639,7 @@ A.dive=function(i){
   if(!A.has('dive'))A.event('dive');
   var say=x>hi?'Уже больше нормы, прибавлять не нужно':x>=lo?'Норма недели есть':x?'До нормы не хватает '+plural(Math.ceil(lo-x),'подхода','подходов','подходов'):'В последних тренировках не работала';
   var h='<div class="dv">'+(A.has('dive')?A.scene('dive','a-dive',{muscle:A.MB[i][0],thick:1,tired:last&&last.d>=isoAdd(todayISO(),-1)?.55:.12,c:x>=lo?'volt':'hot',inside:false},'dv-s'):A.figure('a-holo-one',x>=lo?[i]:[],x>=lo?[]:[i],{cls:'dv-s'}))+(A.has('dive')&&!A.still()?mini(i,x>=lo?'hi':'low'):'')+'<div class="dv-h"><h3>'+A.MS[i]+'</h3><div class="'+(x>=lo?'c-volt':'c-org')+'">'+say+'</div></div></div>';
-  h+='<div class="a-tiles"><div class="a-tile"><span class="a-cap">Подходов</span><b class="a-num a-28">'+fmtN(x)+'</b><small>из '+lo+'–'+hi+' нормы</small></div><div class="a-tile"><span class="a-cap">Сила</span>'+(P.length>1?'<b class="a-num a-28 '+(g>0?'c-volt':'')+'">'+(g>0?'+':g<0?'−':'')+Math.abs(g)+'%</b><small>с '+esc(fmtDay(P[0].d))+'</small>':'<b class="a-19">Скоро</b><small>после второй тренировки</small>')+'</div></div>';
+  h+='<div class="a-tiles"><div class="a-tile"><span class="a-cap">Подходов</span><b class="a-num a-28">'+fmtN(x)+'</b><small>норма <span class="nw">'+lo+'–'+hi+'</span></small></div><div class="a-tile"><span class="a-cap">Сила</span>'+(P.length>1?'<b class="a-num a-28 '+(g>0?'c-volt':'')+'">'+(g>0?'+':g<0?'−':'')+Math.abs(g)+'%</b><small>с '+esc(fmtDay(P[0].d))+'</small>':'<b class="a-19">Скоро</b><small>после второй тренировки</small>')+'</div></div>';
   if(P.length>2){h+='<label class="dv-r"><span class="a-cap">Как росла сила</span><output id="dv-o"></output><input type="range" id="dv-i" min="0" max="'+(P.length-1)+'" value="'+(P.length-1)+'" aria-label="Тренировка"></label>'}
   if(inf.ex.length)h+='<div class="a-lbl">Что её загружало</div><div class="a-list">'+inf.ex.map(function(q){return '<div class="a-row"><span class="a-row-t">'+esc(q[0])+'</span><span class="a-row-v a-num a-19">'+fmtN(q[1])+'</span></div>'}).join('')+'</div>';
   else{var t=A.musTip(muscleWeek().v.map(function(v,k){return k===i?v:99}));if(t&&t.pick)h+='<p class="a-note" style="margin-top:18px">Ближайшее упражнение: '+esc(short(t.pick.name))+', день '+t.pick.d+'.</p>'}
@@ -9668,11 +9735,11 @@ A.foodSay=function(){
 A.cloud=function(key,data,cls){return cls&&A.has('coach')?A.scene('coach',key,data||{},cls):'<span class="cl-i '+(cls||'')+(data&&data.state==='think'?' think':'')+'"><i></i></span>'}; // the living cloud needs room; a small one is a plain orb
 mealAiHtml=A.safe(mealAiHtml,function(){
   if(!aiOn())return '';
+  var F=A.food();if(F.gk&&F.k>=F.gk)return ''; // first of all: the kept advice knows nothing of a goal lowered after it
   var x=aiGet('meal',todayISO(),mealSig());
   if(x&&x.data&&x.data.options)return card('ma','<div class="a-cap">Что съесть дальше</div><div class="a-say">'+esc(String(x.data.title||x.text).replace(/~\s*/g,'около '))+'</div><div class="a-list" style="margin-top:8px">'+
     x.data.options.map(function(q){return '<div class="a-row"><span class="a-row-t">'+esc(q.dish)+(q.portions&&q.portions!==1?' <span class="c-2">×'+fmtN(q.portions)+'</span>':'')+'<small>'+esc(q.why)+'</small></span><span class="a-row-v a-num a-19">'+fmtK(q.kcal)+'<u>ккал</u><small class="c-volt">'+fmtK(q.p)+' г белка</small></span></div>'}).join('')+'</div>');
   if(S.aiBusy.meal)return '<div class="a-card a-ask">'+A.cloud('a-ask',{state:'think',shape:'food'})+'<span class="tx"><b>Подбираю</b><span>Смотрю, что ты уже съел и что обычно ешь</span></span></div>';
-  var F=A.food();if(F.gk&&F.k>=F.gk)return '';
   return '<button class="a-card a-ask a-press" data-act="meal-ai">'+A.cloud('a-ask',{state:'idle',shape:'food'})+'<span class="tx"><b>Что съесть дальше?</b><span>'+(S.aiErr.meal?(S.aiNet.meal||A.noNet()?'Нет сети':'Тренер не ответил')+'. Нажми, чтобы повторить':'Подберу из твоих обычных блюд')+'</span></span>'+I.fwd.replace('<svg','<svg class="a-go"')+'</button>'});
 
 mealsCardHtml=A.safe(mealsCardHtml,function(){
@@ -9748,12 +9815,14 @@ tdeeHtml=A.safe(tdeeHtml,function(W){
   if(r.paused)return card('','<div class="a-cap">Сколько ты тратишь</div><div class="a-say">Коплю утренние взвешивания</div><p class="a-note" style="margin:8px 0 0">Прошло '+plural(r.passed,'день','дня','дней')+' из '+WF_WAIT+'. До этого цель по калориям не меняю.</p>'+weighFromHtml(true));
   if(!r.ok){var need=[];if(r.weighs<TDEE_WEIGHS||r.span<TDEE_SPAN)need.push([r.weighs,TDEE_WEIGHS,'взвешиваний за две недели']);if(r.food<10)need.push([r.food,10,'дней с записями еды']);if(!need.length)return '';
     return card('','<div class="a-cap">Сколько ты тратишь</div><div class="a-say">Посчитаю, когда накопятся данные</div><div class="a-list" style="margin-top:8px">'+need.map(function(q){return '<div class="a-row"><span class="a-row-t">'+capFirst(q[2])+'<span class="a-bar" style="margin-top:9px"><i style="--v:'+Math.min(100,q[0]/q[1]*100)+'%"></i></span></span><span class="a-row-v a-num a-19">'+q[0]+'<u>из '+q[1]+'</u></span></div>'}).join('')+'</div>'+weighFromHtml())}
-  var wk=Math.round(r.week*10)/10,wc=waistChange();
+  var wk=Math.round(r.week*10)/10,wc=waistChange(),gk=A.food().gk; // the goal of the ring above, so that the two numbers explain each other
   var why='За '+r.days+' дней ты ел в среднем '+r50(r.intake)+' ккал, а '+(wk===0?'вес стоял на месте':'вес '+(wk<0?'снижался':'рос')+' на '+f1(Math.abs(wk))+' кг в неделю')+'. Для мышц хватает '+f2(r.pace)+' кг в неделю. Взял '+plural(r.food,'день','дня','дней')+' с едой и '+plural(r.weighs,'взвешивание','взвешивания','взвешиваний')+'. Если записываешь не всю еду, расход на самом деле выше.';
-  return card('','<div class="a-cap">Сколько ты тратишь'+A.q+'</div>'+A.qb(why)+'<div class="gl-n"><b class="a-num a-44">'+r50(r.tdee)+'</b><span>ккал<br>в день</span></div><div class="a-say" style="margin-top:14px">Чтобы расти, ешь около <span class="c-volt a-num">'+r50(r.eat)+'</span></div>'+
+  return card('','<div class="a-cap">Сколько ты тратишь'+A.q+'</div>'+A.qb(why)+'<div class="gl-n"><b class="a-num a-44">'+r50(r.tdee)+'</b><span>ккал<br>в день</span></div><div class="a-say" style="margin-top:14px;font-size:19px">По расчёту для роста <span class="nw">около <span class="c-volt a-num">'+r50(r.eat)+'</span>'+(gk?',</span> <span class="nw">цель сейчас <span class="a-num">'+fmtK(gk)+'</span>':'')+'</span></div>'+
     (wc&&wc.cm>=1?'<p class="a-note c-org" style="margin:8px 0 0">Талия +'+f1(wc.cm)+' см за месяц, калории пока не повышаю.</p>':'')+
     weighFromHtml())});
 
+/* a new goal is also the goal of the ring, the macros and the meal advice: the whole tab, its scroll stays */
+var gr0=goalRefresh;goalRefresh=function(){if(S.view==='home'&&S.tab==='food')render();else gr0()};
 homeFood=A.safe(homeFood,function(){
   var n=nutriCardHtml(),m=mealsCardHtml(),w=weightCardHtml(),F=A.food();
   var h='<div class="a-hero fd">'+'<div class="a-top"><h1 class="a-h1">Питание</h1><span class="a-tr"><span id="wt-chip">'+wtChipHtml()+'</span>'+A.gear()+'</span></div>'+(F.gk?n:'')+'</div><div class="td-list">'+(F.gk?'':n);
@@ -9821,7 +9890,8 @@ sleepLastHtml=A.safe(sleepLastHtml,function(rec){
   var x=A.night(),t=todayISO();
   if(!x)return A.scene('sky','a-nsky',{hour:23.4,fade:120,text:{x:0,y:0,w:innerWidth,h:A.sat()+66}},'nt-sky')+A.noNight(true);
   var need=sleepNeed(rec),gap=x.asleep-need,g=A.segs(x);
-  var say=gap>=-.1?(gap>.5?'Выспался с запасом':'Выспался'):gap>-1?'Немного недоспал':'Мало сна';
+  /* the same steps as in A.recThree: one night has one verdict everywhere */
+  var say=gap>=-.1?(gap>.5?'Выспался с запасом':'Выспался'):gap>-.45?'Почти выспался':gap>-1?'Немного недоспал':'Мало сна';
   var cap=x.date===t?'':'<div class="a-cap">Ночь на '+esc(fmtDay(x.date))+'</div>'; // only an older night needs its name
   var h='<div class="nt-tx">'+cap+'<div class="nt-n"><b class="a-num">'+A.hm(x.asleep)+'</b><span class="'+(gap>=-.1?'c-volt':'c-org')+'">'+say+(gap<-.1?'<small>не хватило '+fmtHM(-gap)+'</small>':'')+'</span></div></div>';
   var clk=S.ntV==='dial'&&x.bed&&x.wake&&dial(x,g);
@@ -9885,7 +9955,7 @@ function hours(rec){
   var t=todayISO(),from=isoAdd(t,-13),H=healthRows().filter(function(x){return x.date>=from&&x.date<=t&&x.sleep!=null}),need=sleepNeed(rec),by={};if(H.length<3)return null;H.forEach(function(x){by[x.date]=x.sleep});
   var mx=Math.max(9,Math.max.apply(null,H.map(function(x){return x.sleep}))),avg=H.reduce(function(a,x){return a+x.sleep},0)/H.length,ok=H.filter(function(x){return x.sleep>=need-.1}).length,g='<div class="rh hrs"><div class="rh-p"><u class="t" style="top:'+((1-need/mx)*100).toFixed(1)+'%"></u>';
   for(var i=0;i<14;i++){var v=by[isoAdd(from,i)];g+='<span class="'+(i===13?'on':'')+'">'+(v!=null?'<i class="'+(v>=need-.1?'ok':'')+'" style="bottom:0;top:'+((1-v/mx)*100).toFixed(1)+'%"></i>':'')+'</span>'}
-  return {say:ok?plural(ok,'ночь','ночи','ночей')+' из '+H.length+' с целью':'Цель пока не взята ни разу',c:ok>=H.length*.6?'c-volt':'',g:g+'</div></div><div class="rh-x"><span>'+esc(fmtDay(from))+'</span><span>эта ночь</span></div><div class="hb-lg"><span><i></i>сон от '+fmtHM(need)+'</span><span><i class="bl"></i>меньше</span></div>',n:'<div class="rc3 two"><div><s>В среднем</s><b class="a-num">'+A.hmh(avg)+'</b></div><div><s>Цель</s><b class="a-num">'+A.hmh(need)+'</b></div></div>',w:''}}
+  return {say:ok?'Выспался '+plural(ok,'ночь','ночи','ночей')+' из '+H.length:'Пока ни разу не выспался',c:ok>=H.length*.6?'c-volt':'',g:g+'</div></div><div class="rh-x"><span>'+esc(fmtDay(from))+'</span><span>эта ночь</span></div><div class="hb-lg"><span><i></i>сон от '+fmtHM(need)+'</span><span><i class="bl"></i>меньше</span></div>',n:'<div class="rc3 two"><div><s>В среднем</s><b class="a-num">'+A.hmh(avg)+'</b></div><div><s>Цель</s><b class="a-num">'+A.hmh(need)+'</b></div></div>',w:''}}
 function two(rec){
   var r=rhythm(rec),q=hours(rec);if(!r&&!q)return '';var v=S.slView==='clock'&&r||!q?r:q;
   return '<div class="a-cap">Две недели</div><div class="a-say '+v.c+'">'+v.say+'</div>'+(r&&q?'<div class="a-seg" style="margin-top:14px"><button data-a="sl" data-k="clock" class="'+(v===r?'on':'')+'">Режим</button><button data-a="sl" data-k="hours" class="'+(v===q?'on':'')+'">Часы сна</button></div>':'')+v.g+v.n+(v.w?'<p class="a-note" style="margin:14px 0 0">'+v.w+'</p>':'')}
@@ -9929,9 +9999,10 @@ alcCardHtml=A.safe(alcCardHtml,function(){
   var G=[0,1,2,3].map(function(g){return D.filter(function(x){return x.g===g&&x.score!=null})}),unk=D.filter(function(x){return x.g===-1&&x.score!=null}),y=isoAdd(todayISO(),-1),hv=null,g,base=G[0].length>=3?meanOf(G[0],'score'):null;
   for(g=3;g>=1&&!hv;g--)if(G[g].length>=3)hv=g;
   var h='<div class="a-cap">Алкоголь и следующее утро</div>',de=hv&&base!=null?base-meanOf(G[hv],'score'):null;
-  h+='<div class="a-say">'+(de==null?'Коплю утра для сравнения':de>=.5?'После «'+ALC_WORD[hv]+'» утро слабее на <span class="c-org">'+alcF1(de)+'</span> из 10':de<=-.5?'После «'+ALC_WORD[hv]+'» утро даже лучше':'После «'+ALC_WORD[hv]+'» утро почти такое же')+'</div>';
+  h+='<div class="a-say">'+(de==null?'Пока мало данных':de>=.5?'После «'+ALC_WORD[hv]+'» утро слабее на <span class="c-org">'+alcF1(de)+'</span> из 10':de<=-.5?'После «'+ALC_WORD[hv]+'» утро даже лучше':'После «'+ALC_WORD[hv]+'» утро почти такое же')+'</div>';
   var sb=A.sober(D,y),nn=sb.n,nm=sb.miss.length,can=sb.miss.filter(function(d){return d>=evOld()}).length;
-  if(nn)h+='<div class="al-n"><b class="a-num">'+nn+'</b><span>'+plural(nn,'вечер','вечера','вечеров').replace(/^\S+\s/,'')+' подряд<br>без алкоголя'+(nm?'<small>'+(nm===nn?'но ты их не отмечал':'не отмечено: '+nm)+'</small>':'')+'</span></div>'+
+  /* not one of them marked: nothing is known about them, so it is a plain count, not a success */
+  if(nn)h+='<div class="al-n'+(nm===nn?' no':'')+'"><b class="a-num">'+nn+'</b><span>'+plural(nn,'вечер','вечера','вечеров').replace(/^\S+\s/,'')+(nm===nn?'<br>без отметки':(nn>1?' подряд':'')+'<br>без алкоголя'+(nm?'<small>не отмечено: '+nm+'</small>':''))+'</span></div>'+
     (can?'<button class="a-btn ev-all" data-a="ev-all">'+(can===1?'Отметить пропуск чистым':'Отметить '+plural(can,'вечер','вечера','вечеров')+' чистыми')+'</button>':'');
   var rows=G.map(function(l,k){return [l,k,ALC_GRP[k]]});if(unk.length)rows.push([unk,2,'Выпил, сколько не\u00a0отмечено']);
   h+='<div class="a-list" style="margin-top:8px">'+rows.filter(function(r){return r[0].length}).map(function(r){var mu=meanOf(r[0],'score'),ok=r[0].length>=3;
@@ -10051,7 +10122,7 @@ weekCardHtml=A.safe(weekCardHtml,function(){
 blkStatsHtml=A.safe(blkStatsHtml,function(st){
   var h='',ad=st.adherence,bd=st.body,row=function(n,s,v,u,c){return '<div class="a-row"><span class="a-row-t">'+n+(s?'<small>'+s+'</small>':'')+'</span><span class="a-row-v a-num a-19 '+(c||'')+'">'+v+(u?'<u>'+u+'</u>':'')+'</span></div>'};
   h+='<div class="rc3 two"><div><s>Тренировок</s><b class="a-num">'+ad.sessions+'<small>из '+ad.plannedSessions+'</small></b></div><div><s>Подходов</s><b class="a-num">'+ad.sets+(ad.plannedSets?'<small>из '+ad.plannedSets+'</small>':'')+'</b></div></div>';
-  if(st.e1rm.length)h+='<div class="a-lbl">Как выросла сила</div><div class="a-list">'+st.e1rm.map(function(x){return row(esc(short(x.name)),'максимум '+fmtN(x.first)+' → '+fmtN(x.last)+' кг',(x.pct>0?'+':x.pct<0?'−':'')+Math.abs(x.pct)+'%','',x.pct>0?'c-volt':x.pct<0?'c-org':'')}).join('')+'</div>';
+  if(st.e1rm.length)h+='<div class="a-lbl">Как менялась сила</div><p class="a-note" style="margin:-6px 0 0">Расчётный максимум на один повтор</p><div class="a-list">'+st.e1rm.map(function(x){return row(esc(short(x.name)),fmtN(x.first)+' → '+fmtN(x.last)+' кг',(x.pct>0?'+':x.pct<0?'−':'')+Math.abs(x.pct)+'%','',x.pct>0?'c-volt':x.pct<0?'c-org':'')}).join('')+'</div>';
   if(st.stalled.length)h+='<div class="a-lbl">Стоят на месте</div><p class="a-note" style="margin:0">'+st.stalled.map(function(x){return esc(short(x.name))}).join(', ')+'. Цель не выполнена три раза подряд.</p>';
   h+='<div class="a-lbl">Подходов в неделю</div><div class="hb-lg" style="margin:0 0 4px"><span><i class="nm"></i>норма</span></div><div class="a-list mus">'+st.muscles.map(function(m,i){var ok=!m.flag;return '<div class="a-row" style="--c:'+(ok?'var(--a-volt)':'var(--a-org)')+'"><span class="a-row-t">'+esc(A.MS[i])+''+A.setRow(m.cur,m.lo,m.hi)+'</span><span class="a-row-v a-num a-19'+(ok?'':' c-org')+'">'+fmtN(m.cur)+(m.prev>0&&Math.abs(m.cur-m.prev)>=1?'<small>было '+fmtN(m.prev)+'</small>':'')+'</span></div>'}).join('')+'</div>';
   if(bd.weight||bd.measures.length)h+='<div class="a-lbl">Тело</div><div class="a-list">'+(bd.weight?row('Вес',fmtN(bd.weight.from)+' → '+fmtN(bd.weight.to)+' кг',blkSgn(bd.weight.delta).replace('±',''),'кг'):'')+bd.measures.map(function(m){return row(esc(m.name),fmtN(m.from)+' → '+fmtN(m.to)+' см',blkSgn(m.delta).replace('±',''),'см',m.key==='waist'&&m.delta>=1?'c-org':'')}).join('')+'</div>';
@@ -10146,8 +10217,8 @@ renderHist=A.safe(renderHist,function(){
   var ch=all.slice().reverse(),ix=ch.indexOf(w),end=Math.min(ch.length,Math.max(ix+3,7)),nb=innerWidth<380?5:innerWidth<420?6:7,win=ch.slice(Math.max(0,Math.min(end-nb,ix)),Math.max(0,Math.min(end-nb,ix))+nb);
   if(win.length>1){var mx=Math.max.apply(null,win.map(function(x){return wkStats(x).ton}))||1;
     h+=card('','<div class="a-cap">Тоннаж по тренировкам</div><div class="tb tb-w" style="grid-template-columns:repeat('+win.length+',minmax(0,1fr))">'+win.map(function(x){var t=wkStats(x).ton;return '<button class="'+(x===w?'on':'')+'" data-act="hist-go" data-key="'+esc(x.key)+'" aria-label="День '+esc(dayLetter(x.name))+', '+esc(fmtDay(x.date))+', '+fmtT(t)+' т"><b>'+fmtT(t)+'</b>'+A.xt(1,x===w?'var(--a-volt)':'rgba(255,255,255,.34)','','--h:'+Math.max(.06,t/mx).toFixed(3))+'<small>'+esc(dayLetter(x.name))+'<br>'+(+x.date.slice(8))+'</small></button>'}).join('')+'</div>')}
-  var hr=(S.boot.health||[]).filter(function(x){return x.date===w.date})[0];
-  if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var B=(S.boot.health||[]).filter(function(x){return x.date<w.date});var q=A.batsOf(function(k){return hr[k]},function(k){var t=stat(B,k);return t&&t.n>=5?t:null});h+=card('rv '+q.c,'<div class="rv-h"><span class="a-cap">Утро этого дня</span><b>'+q.say+'</b></div>'+A.bats(q.q))}
+  var HR=healthRows(),hr=HR.filter(function(x){return x.date===w.date})[0]; // the same hours as on «Сон»
+  if(hr&&(hr.sleep!=null||hr.hrv!=null||hr.rhr!=null)){var B=HR.filter(function(x){return x.date<w.date});var q=A.batsOf(function(k){return hr[k]},function(k){var t=stat(B,k);return t&&t.n>=5?t:null});h+=card('rv '+q.c,'<div class="rv-h"><span class="a-cap">Утро этого дня</span><b>'+q.say+'</b></div>'+A.bats(q.q))}
   $('#app').innerHTML=h+'</div></div></div></div>'});
 
 renderWeek=A.safe(renderWeek,function(){
@@ -10160,7 +10231,7 @@ renderWeek=A.safe(renderWeek,function(){
   if(n){var mv=muscleVol(ws,cur?t:wd.we).v,mp=pw.list.length?muscleVol(isoAdd(ws,-7),cur?isoAdd(t,-7):isoAdd(ws,-1)).v:null,full=n>=plan;
     h+=card('mus-card','<div class="a-cap">Подходов на мышцы</div>'+(mp&&cur?'<p class="a-tiny" style="margin:6px 0 0">«Было»: к '+WDK[dObj(t).getDay()]+' прошлой недели</p>':'')+'<div class="a-list mus" style="margin-top:4px">'+MM.map(function(g,i){var x=Math.round(mv[i]*2)/2,p=mp?Math.round(mp[i]*2)/2:null,ok=x>=mmLo(i)||!full; // a week still going is not «too little» yet
       return '<div class="a-row" style="--c:'+(ok?'var(--a-volt)':'var(--a-org)')+'"><span class="a-row-t">'+A.MS[i]+A.setRow(x,mmLo(i),mmHi(i))+'</span><span class="a-row-v a-num a-19'+(ok?x?'':' c-3':' c-org')+'">'+fmtN(x)+'<small>'+(p!=null&&p!==x?'было '+fmtN(p):x%1?'подхода':plural(x,'подход','подхода','подходов').replace(/^\S+\s/,''))+'</small></span></div>'}).join('')+'</div>')}
-  var H=S.boot.health||[],WH=H.filter(function(x){return x.date>=ws&&x.date<=wd.we}),N=(S.boot.nutrition||[]).filter(function(x){return x.date>=ws&&x.date<=wd.we&&x.kcal!=null});
+  var H=healthRows(),WH=H.filter(function(x){return x.date>=ws&&x.date<=wd.we}),N=(S.boot.nutrition||[]).filter(function(x){return x.date>=ws&&x.date<=wd.we&&x.kcal!=null});
   var bars=function(get,goal,f){var V=[0,1,2,3,4,5,6].map(function(i){return get(isoAdd(ws,i))}),mx=Math.max.apply(null,V.map(function(v){return v?v[0]:0}).concat([goal*1.12]));
     return '<div class="gb"><u style="bottom:calc(26px + '+(goal/mx*100).toFixed(1)+'*(100% - 26px)/100)"></u>'+V.map(function(v,i){return '<span><i style="height:'+(v?Math.max(4,v[0]/mx*100).toFixed(0):0)+'%;--c:'+(v?v[1]:'none')+'"></i><b>'+(v?f(v[0]):'')+'</b><small>'+WD2[(i+1)%7]+'</small></span>'}).join('')+'</div>'};
   if(N.length){var g=N[N.length-1],D=N.filter(function(x){return x.date<t}),av=function(k){return D.length?meanOf(D,k):null},kc=av('kcal'),G=g.kcalGoal,d=G?kc-G:0;
@@ -10329,7 +10400,7 @@ A.recWhy=function(rec){
   if(hr&&(tag('alcohol')||tag('sauna')))y=tag('alcohol')&&tag('sauna')?'Вчера баня и алкоголь.':tag('alcohol')?'Вчера был алкоголь.':'Вчера была баня.';
   else if(sl)y='Недоспал '+tm(Math.max(.1,sleepNeed(rec)-(rec.night!=null?rec.night:rec.t.sleep.m)))+'.';
   else if(tired)y='Ты отметил это утром.';
-  else if(hr)y=act?'Похоже, ты устал.':'Сна хватило. Похоже, ты устал.';
+  else if(hr)y=(!act&&q[0].tone==='top'?'Сна хватило. ':'')+'Похоже, ты устал.';
   else y=debt||'Последние 3\u00a0дня ты спал меньше обычного.';
   return act?y+' '+act:y};
 A.bats=function(q){return '<div class="rv-g">'+q.map(function(x){
@@ -10920,7 +10991,7 @@ A.act('blk',function(b){if(!show(b))review(b)});
 A.act('peaks',function(b){if(!show(b))review(b)});
 /* the card with the columns opens the same range */
 coachHeroHtml=(function(old){return A.safe(old,function(){var h=old.apply(this,arguments);if(!h||!window.DecompressionStream||!weeks8())return h;
-  return h.replace(/<\/div>$/,'<button class="a-more go pk-go" data-a="peaks"><span>Посмотреть горами</span>'+I.fwd+'</button></div>')})})(coachHeroHtml);
+  return h.replace(/<\/div>$/,'<button class="a-more go pk-go" data-a="peaks"><span>Показать в виде гор</span>'+I.fwd+'</button></div>')})})(coachHeroHtml);
 A.peaks=function(){return O};
 })()}catch(e){skinFail(e,'20-peaks')}
 
@@ -11575,7 +11646,7 @@ W.cmp=function(ex){
 };
 W.rirHtml=function(ex,cls){
   var v=S.session.rir[ex.id];
-  return '<div class="wo-rir '+(cls||'')+'"><span>RIR</span><div class="chips5">'+[0,1,2,3,4].map(function(x){return '<button data-act="rir" data-ex="'+ex.id+'" data-v="'+x+'" class="'+(v===x?'on':'')+'" aria-label="RIR, в запасе '+x+(x===4?' и больше':'')+'">'+(x===4?'4+':x)+'</button>'}).join('')+'</div></div>';
+  return '<div class="wo-rir '+(cls||'')+'"><span>Запас повторов</span><div class="chips5">'+[0,1,2,3,4].map(function(x){return '<button data-act="rir" data-ex="'+ex.id+'" data-v="'+x+'" class="'+(v===x?'on':'')+'" aria-label="В запасе '+x+(x===4?' и больше':'')+'">'+(x===4?'4+':x)+'</button>'}).join('')+'</div></div>';
 };
 
 /* ---------- a page ---------- */
@@ -11971,7 +12042,7 @@ function rate(r){
     var here=exList()[curPage()],c=W.cur(ex),fix=here===ex&&c&&c.n===n,v=repsOf(ex,o),best=bestE1(ex,S.session.date),pr=!ex.counter&&best>0&&e1rm(num(o.kg),v)>best,t=W.txt(ex,o,ex.unilateral);
     if(fix){var a=Math.max(1,v-4),q=[];for(var i=a;i<a+6;i++)q.push(i);
       h='<div class="wo-just fix"><span>Подход '+n+', сколько '+(ex.unilateral?'на каждую руку':'вышло')+'?</span></div><div class="wo-rir wo-was"><div class="chips5">'+q.map(function(x){return '<button data-a="wo-reps" data-ex="'+ex.id+'" data-n="'+n+'" data-v="'+x+'"'+(x===v?' class="on"':'')+' aria-label="'+x+' '+plural(x,'раз','раза','раз').replace(/^\S+\s/,'')+'">'+x+'</button>'}).join('')+'</div></div>'}
-    else h='<div class="wo-just'+(pr?' pr':'')+(W.fresh===r.src?' fresh':'')+'"><i>'+I.check+'</i><span>'+(here&&here!==ex?'<u class="nm">'+W.name(ex.name):'<u>'+(pr?'Рекорд':'Подход '+n))+'</u><b>'+t+'</b></span><button data-a="wo-fix" data-ex="'+ex.id+'" data-n="'+n+'">Поправить</button></div>'+W.rirHtml(ex)}
+    else h='<div class="wo-just'+(pr?' pr':'')+(W.fresh===r.src?' fresh':'')+'"><i>'+I.check+'</i><span>'+(here&&here!==ex?'<u class="nm">'+W.name(ex.name):'<u>'+(pr?'Рекорд':'Подход '+n))+'</u><b>'+t+'</b></span><button data-a="wo-fix" data-ex="'+ex.id+'" data-n="'+n+'">Поправить</button></div>'+(n===doneSets(ex).slice(-1)[0]?W.rirHtml(ex):'')} // the strip rates the last set: under an earlier one, done out of turn, it would be about another set
   if(h!==rateHtml||!e.firstChild){rateHtml=h;e.innerHTML=h}
   $$('.page.src').forEach(function(p){p.classList.remove('src')});var pg=ex&&$('#pg-'+ex.id);if(pg)pg.classList.add('src');
 }
@@ -12468,13 +12539,14 @@ function compare(d){
   var st=wkStats(w),n=st.list.length,seen=n-st.count['new'];if(!n)return '';
   /* better means better to the eye too: a lighter weight than last time is not counted, whatever the formula says */
   var was=function(x){var m=x.prev&&exMetrics(x.prev.sets,x.counter);return m&&m.top!=null?m.top:null},less=function(x){var p=was(x);return p!=null&&x.cur.top!=null&&(x.counter?x.cur.top>p:x.cur.top<p)},
-      good=function(x){return x.st.k==='up'&&!less(x)},up=st.list.filter(good).length;
+      part=function(x){return d.cut&&d.cut[x.name]}, // an unfinished exercise: [done, planned], the same words as on the page before
+      good=function(x){return x.st.k==='up'&&!less(x)&&!(part(x)&&x.st.t==='цель выполнена')},up=st.list.filter(good).length;
   var easy=st.list.every(function(x){return x.st.t==='лёгкий день'||x.st.t==='разгрузка'});
-  var say=easy?capFirst(st.list[0].st.t)+' по плану':!seen?'Всё это впервые':up?(up===n?'Всё лучше прошлого раза':up+' из '+n+' лучше прошлого раза'):st.count.down>seen/2?'Сегодня легче, чем в прошлый раз':'Всё на уровне прошлого раза';
+  var say=easy?capFirst(st.list[0].st.t)+' по плану':!seen?'Всё это впервые':up?(up===n?'Всё лучше прошлого раза':up+' из '+n+' лучше прошлого раза'):st.count.down>seen/2?'Сегодня легче, чем в прошлый раз':st.list.some(part)?'Сделано не всё':'Всё на уровне прошлого раза';
   return '<section class="a-card dn-cmp"><div class="a-h2">'+say+'</div><div class="dn-rows">'+st.list.map(function(x){
     var top=x.cur.top>0?fmtN(x.cur.top)+' кг':'';
-    var g=good(x),k=g?'up':x.st.k==='up'?'same':x.st.k;
-    return '<div class="dn-row '+k+'"><i>'+(k==='new'?I.plus:k==='same'?EQ:UP)+'</i><span>'+W.name(x.name)+''+(easy?'':'<small>'+esc(capFirst(x.st.t))+(less(x)?', раньше '+fmtN(was(x))+' кг':'')+'</small>')+'</span>'+(top?'<b class="a-num">'+top+'</b>':'')+'</div>'}).join('')+'</div>'+
+    var g=good(x),p=part(x),t=p?'сделано '+p[0]+' из '+p[1]+(g||x.st.k==='new'?', '+x.st.t:''):x.st.t,k=g?'up':x.st.k==='up'?'same':x.st.k;
+    return '<div class="dn-row '+k+'"><i>'+(k==='new'?I.plus:k==='same'?EQ:UP)+'</i><span>'+W.name(x.name)+''+(easy?'':'<small>'+esc(capFirst(t))+(less(x)?', раньше '+fmtN(was(x))+' кг':'')+'</small>')+'</span>'+(top?'<b class="a-num">'+top+'</b>':'')+'</div>'}).join('')+'</div>'+
     '<button class="a-link" data-act="hist" data-key="'+esc(k)+'">Графики по упражнениям'+I.fwd+'</button></section>';
 }
 var _aiReviewHtml=aiReviewHtml;
@@ -12683,7 +12755,7 @@ aiCardHtml=A.safe(aiCardHtml,function(){
   if(!w||!b)return h;
   return h.replace('</div>','</div><div class="co-2"><span><i>'+WALK+'</i><span>Прогулка<b><b class="a-num">'+w[1]+'</b> мин</b></span></span><span><i class="b">'+BED+'</i><span>Отбой<b>до <b class="a-num">'+b[1]+'</b></b></span></span></div>').replace('td-co','td-co two')});
 /* how much strength there is: a charge of bars, the more, the better. The question has four answers, the mark of a morning has five steps */
-A.sun=function(e,m){var n=m==null?4:5,k=m==null&&e>1?e-1:e,h='';for(var i=n;i>0;i--)h+='<i'+(i<=k?' class="on"':'')+'></i>';return '<span class="sun chg'+(m!=null&&e<3?' lo':'')+'" aria-hidden="true">'+h+'</span>'};
+A.sun=function(e,m){var n=m==null?4:5,k=m==null&&e>1?e-1:e,h='';for(var i=n;i>0;i--)h+='<i'+(i<=k?' class="on"':'')+'></i>';return '<span class="sun chg'+(e<3?' lo':'')+'" aria-hidden="true">'+h+'</span>'};
 /* recovery: three small eclipses, the corona goes as far round as all is well */
 A.bats=function(q){return '<div class="rv-g ec">'+q.map(function(x){
   var r=15.5,L=6.28318*r,a='<circle cx="25" cy="25" r="'+r+'" fill="none" transform="rotate(-90 25 25)"',d=' stroke-dasharray="'+(L*x.k).toFixed(1)+' '+L.toFixed(1)+'"',o=x.k>0;
